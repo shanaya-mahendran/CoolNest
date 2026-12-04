@@ -1,0 +1,7 @@
+scenario,policy,metric,mean,ci_low,ci_high,n_seeds
+B,P3,batch_hours_out_band,0.0,0.0,0.0,20
+B,P3,overshoot_ticks,0.0,0.0,0.0,20
+B,P3,stage_changes,739.75,718.8352563248834,760.6647436751166,20
+B,P3h,batch_hours_out_band,3.2875,1.5382956411156348,5.036704358884365,20
+B,P3h,overshoot_ticks,1.55,0.9722942298854039,2.1277057701145963,20
+B,P3h,stage_changes,601.4,593.8239163415075,608.9760836584925,20

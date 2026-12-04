@@ -1,0 +1,13 @@
+scenario,policy,filter_input,kpi,mean,ci_low,ci_high,n_seeds
+F,P4,realised mean (shipped),spoilage_rate,0.2065202848502572,0.186900480264275,0.2261400894362394,20
+F,P4,realised mean (shipped),cost_per_tonne_lkr,2439.1851355862023,2380.480823688813,2497.8894474835915,20
+F,P4,realised mean (shipped),peak_share,0.15652448288244697,0.1556848234648651,0.15736414230002885,20
+F,P4,realised mean (shipped),batch_hours_out_band,6.025,3.683112037627662,8.366887962372338,20
+F,P4,realised mean (shipped),stage_changes,2104.25,2079.1342277234744,2129.3657722765256,20
+F,P4,realised mean (shipped),overrides,230.45,223.4577974993767,237.44220250062327,20
+F,P4,nominal setpoint (no measurement),spoilage_rate,0.2065202848502572,0.186900480264275,0.2261400894362394,20
+F,P4,nominal setpoint (no measurement),cost_per_tonne_lkr,2439.1851355862023,2380.480823688813,2497.8894474835915,20
+F,P4,nominal setpoint (no measurement),peak_share,0.15652448288244697,0.1556848234648651,0.15736414230002885,20
+F,P4,nominal setpoint (no measurement),batch_hours_out_band,6.025,3.683112037627662,8.366887962372338,20
+F,P4,nominal setpoint (no measurement),stage_changes,2104.25,2079.1342277234744,2129.3657722765256,20
+F,P4,nominal setpoint (no measurement),overrides,230.45,223.4577974993767,237.44220250062327,20
