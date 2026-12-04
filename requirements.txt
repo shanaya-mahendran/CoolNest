@@ -1,0 +1,8 @@
+# CoolNest Round 2 -- permitted dependencies only (prompt §1 rule 9)
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+PyYAML>=6.0
+streamlit>=1.33
+plotly>=5.20
+pytest>=8.0

@@ -1,0 +1,15 @@
+# CoolNest -- ignore rules (Round 2 v3)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.freebuff/
+.cloud-attachments/
+.frozen_env.txt
+install.log
+streamlit.log
+*.egg-info/
+.DS_Store
+Thumbs.db
+# Local-only scratch
+scratch/

@@ -1,0 +1,218 @@
+# CoolNest Round 2 configuration registry.
+# RULE: every leaf value MUST carry tag: SOURCE (with ref) or tag: ASSUMPTION (with note).
+# params.py fails loudly on any untagged value, so nothing here is unattributed.
+
+sim:
+  tick_h: {value: 0.25, unit: h, tag: SOURCE, ref: "Round 1 proposal, section 2 run settings (15-minute ticks)"}
+  days: {value: 14, unit: days, tag: SOURCE, ref: "Round 1 proposal, section 2 run settings"}
+  seeds: {value: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], unit: seed, tag: SOURCE, ref: "Round 1 proposal, section 2 (seeds 1-20)"}
+  confidence: {value: 0.95, unit: probability, tag: SOURCE, ref: "Round 1 proposal, section 2 (95% t-interval)"}
+  start_hour: {value: 0.0, unit: clock hour, tag: ASSUMPTION, note: "runs start at midnight and wrap over 14 days"}
+
+tariff:
+  peak_start_h: {value: 18.5, unit: clock hour, tag: SOURCE, ref: "Round 1 proposal, section 2 PUCSL peak 18:30-22:30"}
+  peak_end_h: {value: 22.5, unit: clock hour, tag: SOURCE, ref: "Round 1 proposal, section 2 PUCSL peak 18:30-22:30"}
+  day_start_h: {value: 5.5, unit: clock hour, tag: SOURCE, ref: "Round 1 proposal, section 2 PUCSL day 05:30-18:30"}
+  day_end_h: {value: 18.5, unit: clock hour, tag: SOURCE, ref: "Round 1 proposal, section 2 PUCSL day 05:30-18:30"}
+  offpeak_start_h: {value: 22.5, unit: clock hour, tag: SOURCE, ref: "Round 1 proposal, section 2 PUCSL off-peak 22:30-05:30"}
+  offpeak_end_h: {value: 5.5, unit: clock hour, tag: SOURCE, ref: "Round 1 proposal, section 2 PUCSL off-peak 22:30-05:30"}
+  ratio_day: {value: 1.0, unit: "-", tag: SOURCE, ref: "Round 1 proposal, section 2 base ratios 1 : 1.2 : 0.5"}
+  ratio_peak: {value: 1.2, unit: "-", tag: SOURCE, ref: "Round 1 proposal, section 2 base ratios 1 : 1.2 : 0.5"}
+  ratio_offpeak: {value: 0.5, unit: "-", tag: SOURCE, ref: "Round 1 proposal, section 2 base ratios 1 : 1.2 : 0.5"}
+  ratio_peak_stress: {value: 2.0, unit: "-", tag: SOURCE, ref: "Round 1 proposal, section 2 stress ratios 1 : 2 : 0.5"}
+  price_day_lkr_per_kwh: {value: 29.0, unit: LKR/kWh, tag: SOURCE, ref: "proposal s5 ref [22]: 2022 industrial day rate Rs 29.00/kWh; 2026 PUCSL rate to be re-checked"}
+  price_check_note: {value: "2026 tariff not yet verified", unit: note, tag: ASSUMPTION, note: "2022 revision used as the price level; re-check against PUCSL before field use"}
+
+weather:
+  mean_c: {value: 28.5, unit: degC, tag: ASSUMPTION, note: "Colombo-style diurnal outside air; public data (Open-Meteo/NASA POWER) can replace it"}
+  amplitude_c: {value: 3.2, unit: degC, tag: ASSUMPTION, note: "day-night swing; public weather data can replace it"}
+  peak_hour: {value: 15.0, unit: clock hour, tag: ASSUMPTION, note: "warmest around 15:00"}
+  hot_spell_offset_c: {value: 4.0, unit: degC, tag: ASSUMPTION, note: "scenario E upward offset"}
+
+life:
+  # FROZEN by gate G3: calibrated once so P0 spoilage in A over seeds 1-20
+  # sits inside the 5-25% window (measured 10.6%, interval 9.2-12.0%).
+  # Never tune this again: frozen after the one-time gate G3 calibration.
+  life_scale: {value: 0.25, unit: "-", tag: ASSUMPTION, note: "single calibration knob on reference life; calibrated once in gate G3 and frozen thereafter"}
+  calibration_target_low: {value: 0.05, unit: fraction, tag: SOURCE, ref: "Round 1 proposal, section 2 KPI 1 window 5-25%"}
+  calibration_target_high: {value: 0.25, unit: fraction, tag: SOURCE, ref: "Round 1 proposal, section 2 KPI 1 window 5-25%"}
+  ripeness_damage: {value: [0.0, 0.2, 0.4], unit: "-", tag: ASSUMPTION, note: "ripeness 1/2/3 start damage"}
+  # Chilling injury (v2 model). Flag off = v1 (Q10 only); flag on = v2, where
+  # a batch below its crop's chilling threshold accumulates damage faster.
+  # Every result CSV carries both versions side by side.
+  chilling:
+    enabled: {value: false, unit: flag, tag: ASSUMPTION, note: "chilling-injury term; off = v1, on = v2 (both are reported)"}
+    multiplier: {value: 2.5, unit: "-", tag: ASSUMPTION, note: "damage-rate multiplier below the crop's chilling threshold; applied only when chilling.enabled is true"}
+
+crops:
+  banana:
+    safe_min_c: {value: 13.0, unit: degC, tag: ASSUMPTION, note: "banana injured below about 13 C (proposal [7]); check [6][8][21]"}
+    safe_max_c: {value: 15.0, unit: degC, tag: ASSUMPTION, note: "upper safe band; check crop tables [6][21]"}
+    ethylene_producer: {value: high, unit: class, tag: ASSUMPTION, note: "proposal [8][21]"}
+    ethylene_sensitive: {value: high, unit: class, tag: ASSUMPTION, note: "proposal [8][21]"}
+    q10: {value: 2.0, unit: "-", tag: ASSUMPTION, note: "Q10 typically 1.5-3 [4]; starting value"}
+    ref_life_h: {value: 240.0, unit: h, tag: ASSUMPTION, note: "reference life at 14 C; check proposal refs [6][7][8][21]"}
+    ref_temp_c: {value: 14.0, unit: degC, tag: ASSUMPTION, note: "reference temperature for ref_life_h"}
+    chill_max_c: {value: 13.0, unit: degC, tag: ASSUMPTION, note: "chilling injury starts below the safe band floor; check the crop table"}
+  papaya:
+    safe_min_c: {value: 10.0, unit: degC, tag: ASSUMPTION, note: "check crop tables [6][21]"}
+    safe_max_c: {value: 13.0, unit: degC, tag: ASSUMPTION, note: "check crop tables [6][21]"}
+    ethylene_producer: {value: medium, unit: class, tag: ASSUMPTION, note: "proposal [8][21]"}
+    ethylene_sensitive: {value: high, unit: class, tag: ASSUMPTION, note: "proposal [8][21]"}
+    q10: {value: 2.0, unit: "-", tag: ASSUMPTION, note: "Q10 typically 1.5-3 [4]"}
+    ref_life_h: {value: 168.0, unit: h, tag: ASSUMPTION, note: "reference life at 12 C; check [6][8][21]"}
+    ref_temp_c: {value: 12.0, unit: degC, tag: ASSUMPTION, note: "reference temperature"}
+    chill_max_c: {value: 10.0, unit: degC, tag: ASSUMPTION, note: "chilling injury below the safe band floor; check the crop table"}
+  tomato:
+    safe_min_c: {value: 10.0, unit: degC, tag: ASSUMPTION, note: "check crop tables [6][21]"}
+    safe_max_c: {value: 13.0, unit: degC, tag: ASSUMPTION, note: "check crop tables [6][21]"}
+    ethylene_producer: {value: medium, unit: class, tag: ASSUMPTION, note: "proposal [8][21]"}
+    ethylene_sensitive: {value: low, unit: class, tag: ASSUMPTION, note: "proposal [8][21]"}
+    q10: {value: 2.0, unit: "-", tag: ASSUMPTION, note: "Q10 typically 1.5-3 [4]"}
+    ref_life_h: {value: 288.0, unit: h, tag: ASSUMPTION, note: "reference life at 12 C; check [6][8][21]"}
+    ref_temp_c: {value: 12.0, unit: degC, tag: ASSUMPTION, note: "reference temperature"}
+    chill_max_c: {value: 10.0, unit: degC, tag: ASSUMPTION, note: "chilling injury below the safe band floor; check the crop table"}
+  okra:
+    safe_min_c: {value: 7.0, unit: degC, tag: ASSUMPTION, note: "check crop tables [6][21]"}
+    safe_max_c: {value: 10.0, unit: degC, tag: ASSUMPTION, note: "check crop tables [6][21]"}
+    ethylene_producer: {value: low, unit: class, tag: ASSUMPTION, note: "proposal [8][21]"}
+    ethylene_sensitive: {value: medium, unit: class, tag: ASSUMPTION, note: "proposal [8][21]"}
+    q10: {value: 2.0, unit: "-", tag: ASSUMPTION, note: "Q10 typically 1.5-3 [4]"}
+    ref_life_h: {value: 144.0, unit: h, tag: ASSUMPTION, note: "reference life at 9 C; check [6][8][21]"}
+    ref_temp_c: {value: 9.0, unit: degC, tag: ASSUMPTION, note: "reference temperature"}
+    chill_max_c: {value: 7.0, unit: degC, tag: ASSUMPTION, note: "chilling injury below the safe band floor; check the crop table"}
+
+zones:
+  A:
+    - id: {value: zone1, unit: label, tag: SOURCE, ref: "Round 1 proposal, section 2 Zone 1 identifier"}
+      name: {value: cool, unit: label, tag: ASSUMPTION, note: "cool room now holds okra only; tomato and papaya move to the mild room because the realised-mean rule needs a room at 10-13 C"}
+      area_m2: {value: 250.0, unit: m2, tag: ASSUMPTION, note: "share of the 800 m2 cold zone in the 8000 m2 building; three rooms of 250/270/280 m2"}
+      band_min_c: {value: 8.0, unit: degC, tag: ASSUMPTION, note: "narrowed from the proposal's 8-11 C: this room must not serve tomato or papaya, whose bands start at 10 C"}
+      band_max_c: {value: 10.0, unit: degC, tag: ASSUMPTION, note: "narrowed from the proposal's 8-11 C so the okra room's realised mean can sit inside okra's 7-10 C band"}
+      setpoint_c: {value: 9.2, unit: degC, tag: ASSUMPTION, note: "set so the measured realised mean (about 9.7 C in the P0 reference pass) sits inside okra's 7-10 C band"}
+      hysteresis_c: {value: 0.5, unit: degC, tag: SOURCE, ref: "Round 1 proposal, section 2 +/-0.5 C hysteresis"}
+      ua_w_per_k: {value: 700.0, unit: W/K, tag: ASSUMPTION, note: "room plus product envelope; sized so C/UA is about 8 h"}
+      thermal_capacity_j_per_k: {value: 20160000.0, unit: J/K, tag: ASSUMPTION, note: "room + stored product; C/UA = 8 h"}
+      stage_capacities_w: {value: [11000.0, 11000.0], unit: W, tag: ASSUMPTION, note: "two stages; holds 9.2 C at 35 C outside with the okra respiration load"}
+      door_openings_per_h: {value: 4.0, unit: 1/h, tag: ASSUMPTION, note: "random door-opening pulses"}
+      door_heat_j: {value: 900000.0, unit: J, tag: ASSUMPTION, note: "heat admitted per door opening"}
+      product_heat_w: {value: 200.0, unit: W, tag: ASSUMPTION, note: "respiration heat of the okra in this room"}
+      slots_rows: {value: 6, unit: rows, tag: ASSUMPTION, note: "storage map layout; mockup numbers are placeholders"}
+      slots_cols: {value: 10, unit: cols, tag: ASSUMPTION, note: "door on column 0"}
+    - id: {value: zone2, unit: label, tag: SOURCE, ref: "Round 1 proposal, section 2 Zone 2 identifier"}
+      name: {value: mild, unit: label, tag: ASSUMPTION, note: "mild room now holds tomato and papaya; banana moves to the warm room because a 13.3 C room is outside both of their 10-13 C bands"}
+      area_m2: {value: 270.0, unit: m2, tag: ASSUMPTION, note: "share of the 800 m2 cold zone"}
+      band_min_c: {value: 11.0, unit: degC, tag: ASSUMPTION, note: "proposal band 12-14 C lowered so the realised mean stays below 13 C, the top of the tomato and papaya bands"}
+      band_max_c: {value: 13.0, unit: degC, tag: ASSUMPTION, note: "proposal band 12-14 C lowered to 13 C so tomato and papaya are never stored above their band top"}
+      setpoint_c: {value: 11.7, unit: degC, tag: ASSUMPTION, note: "set so the measured realised mean (about 12.2 C in the P0 reference pass) sits inside the 10-13 C tomato and papaya bands"}
+      hysteresis_c: {value: 0.5, unit: degC, tag: SOURCE, ref: "Round 1 proposal, section 2 +/-0.5 C hysteresis"}
+      ua_w_per_k: {value: 1100.0, unit: W/K, tag: ASSUMPTION, note: "C/UA = 8 h"}
+      thermal_capacity_j_per_k: {value: 31680000.0, unit: J/K, tag: ASSUMPTION, note: "room + stored product; C/UA = 8 h"}
+      stage_capacities_w: {value: [15000.0, 15000.0], unit: W, tag: ASSUMPTION, note: "two stages; holds 11.7 C at 35 C outside with the produce respiration load"}
+      door_openings_per_h: {value: 3.0, unit: 1/h, tag: ASSUMPTION, note: "random door-opening pulses"}
+      door_heat_j: {value: 1200000.0, unit: J, tag: ASSUMPTION, note: "heat admitted per door opening"}
+      product_heat_w: {value: 350.0, unit: W, tag: ASSUMPTION, note: "respiration heat of the tomato and papaya in this room"}
+      slots_rows: {value: 9, unit: rows, tag: ASSUMPTION, note: "storage map layout"}
+      slots_cols: {value: 10, unit: cols, tag: ASSUMPTION, note: "door on column 0"}
+    - id: {value: zone3, unit: label, tag: ASSUMPTION, note: "third room added in the gate G2 spec fix: no two-room layout can hold okra (7-10 C), tomato/papaya (10-13 C) and banana (13-15 C) at once"}
+      name: {value: warm, unit: label, tag: ASSUMPTION, note: "warm room holds banana only; its safe band is 13-15 C"}
+      area_m2: {value: 280.0, unit: m2, tag: ASSUMPTION, note: "share of the 800 m2 cold zone"}
+      band_min_c: {value: 13.1, unit: degC, tag: ASSUMPTION, note: "above banana's 13 C floor so cooling can never chill the fruit"}
+      band_max_c: {value: 15.0, unit: degC, tag: ASSUMPTION, note: "banana safe band top"}
+      setpoint_c: {value: 13.6, unit: degC, tag: ASSUMPTION, note: "set so the measured realised mean (about 13.9 C in the P0 reference pass) sits inside banana's 13-15 C band"}
+      hysteresis_c: {value: 0.5, unit: degC, tag: ASSUMPTION, note: "same +/-0.5 C hysteresis as the other rooms"}
+      ua_w_per_k: {value: 900.0, unit: W/K, tag: ASSUMPTION, note: "room plus product envelope; C/UA = 8 h"}
+      thermal_capacity_j_per_k: {value: 25920000.0, unit: J/K, tag: ASSUMPTION, note: "room + stored product; C/UA = 8 h"}
+      stage_capacities_w: {value: [12000.0, 12000.0], unit: W, tag: ASSUMPTION, note: "two stages; holds 13.6 C at 35 C outside with the banana respiration load"}
+      door_openings_per_h: {value: 4.0, unit: 1/h, tag: ASSUMPTION, note: "random door-opening pulses"}
+      door_heat_j: {value: 1000000.0, unit: J, tag: ASSUMPTION, note: "heat admitted per door opening"}
+      product_heat_w: {value: 300.0, unit: W, tag: ASSUMPTION, note: "respiration heat of the banana in this room"}
+      slots_rows: {value: 8, unit: rows, tag: ASSUMPTION, note: "storage map layout"}
+      slots_cols: {value: 10, unit: cols, tag: ASSUMPTION, note: "door on column 0"}
+  B:
+    - id: {value: zone1, unit: label, tag: ASSUMPTION, note: "single shared room in scenario B"}
+      name: {value: shared, unit: label, tag: SOURCE, ref: "Round 1 proposal, section 2 scenario B small shared room"}
+      area_m2: {value: 120.0, unit: m2, tag: SOURCE, ref: "Round 1 proposal, section 2 scenario B about 120 m2"}
+      band_min_c: {value: 11.0, unit: degC, tag: ASSUMPTION, note: "shared mild room; the band is set so the realised mean lands inside both papaya and tomato's 10-13 C bands"}
+      band_max_c: {value: 13.0, unit: degC, tag: ASSUMPTION, note: "shared mild room; top equals the top of both crops' safe bands"}
+      setpoint_c: {value: 11.7, unit: degC, tag: ASSUMPTION, note: "shared mild room target, giving depth both ways for pre-cool and coast"}
+      hysteresis_c: {value: 0.5, unit: degC, tag: SOURCE, ref: "Round 1 proposal, section 2 +/-0.5 C hysteresis"}
+      ua_w_per_k: {value: 300.0, unit: W/K, tag: ASSUMPTION, note: "C/UA = 8 h for the shared room"}
+      thermal_capacity_j_per_k: {value: 8640000.0, unit: J/K, tag: ASSUMPTION, note: "C/UA = 8 h"}
+      stage_capacities_w: {value: [5000.0, 4000.0], unit: W, tag: ASSUMPTION, note: "one compressor with two cooling stages (Round 1 proposal, section 2 scenario B)"}
+      door_openings_per_h: {value: 10.0, unit: 1/h, tag: ASSUMPTION, note: "heavier door traffic in scenario B"}
+      door_heat_j: {value: 600000.0, unit: J, tag: ASSUMPTION, note: "heat admitted per door opening"}
+      product_heat_w: {value: 120.0, unit: W, tag: ASSUMPTION, note: "respiration heat"}
+      slots_rows: {value: 8, unit: rows, tag: ASSUMPTION, note: "storage map layout"}
+      slots_cols: {value: 8, unit: cols, tag: ASSUMPTION, note: "door on column 0"}
+
+thermal:
+  cop_ref: {value: 3.2, unit: "-", tag: ASSUMPTION, note: "COP at 25 C outside; falls linearly as it gets hotter"}
+  cop_ref_temp_c: {value: 25.0, unit: degC, tag: ASSUMPTION, note: "reference outside temperature for COP"}
+  cop_slope_per_k: {value: 0.09, unit: 1/K, tag: ASSUMPTION, note: "linear COP fall with outside temperature"}
+  cop_min: {value: 1.2, unit: "-", tag: ASSUMPTION, note: "floor on compressor efficiency"}
+  cooling_floor_margin_c: {value: 0.0, unit: degC, tag: ASSUMPTION, note: "no cooling is allowed below the hard floor"}
+  override_damage: {value: 0.9, unit: "-", tag: SOURCE, ref: "Round 1 proposal, section 3 safety override D > 0.9"}
+  override_band_margin_c: {value: 0.3, unit: degC, tag: SOURCE, ref: "Round 1 proposal, section 3 safety override zone T >= band max - 0.3"}
+
+arrivals:
+  kg_per_day: {value: 6000.0, unit: kg/day, tag: ASSUMPTION, note: "receipts into the 800 m2 cold zone; synthetic, tuned to a wholesale pattern"}
+  batches_per_day: {value: 20.0, unit: 1/day, tag: ASSUMPTION, note: "synthetic arrival count; midpoint batch size x count matches kg_per_day"}
+  kg_min: {value: 150.0, unit: kg, tag: ASSUMPTION, note: "batch size range; midpoint 300 kg"}
+  kg_max: {value: 450.0, unit: kg, tag: ASSUMPTION, note: "batch size range; midpoint 300 kg"}
+  supply_mix: {value: {banana: 0.30, papaya: 0.25, tomato: 0.30, okra: 0.15}, unit: fraction, tag: ASSUMPTION, note: "synthetic crop mix"}
+  ripeness_probs: {value: [0.5, 0.3, 0.2], unit: fraction, tag: ASSUMPTION, note: "ripeness 1/2/3 probabilities"}
+
+orders:
+  kg_per_day: {value: 5400.0, unit: kg/day, tag: ASSUMPTION, note: "buyer demand; 90% of receipts so surplus builds"}
+  orders_per_day: {value: 13.5, unit: 1/day, tag: ASSUMPTION, note: "synthetic buyer order rate"}
+  kg_min: {value: 250.0, unit: kg, tag: ASSUMPTION, note: "buyer order size range; midpoint 400 kg"}
+  kg_max: {value: 550.0, unit: kg, tag: ASSUMPTION, note: "buyer order size range; midpoint 400 kg"}
+  demand_mix: {value: {banana: 0.30, papaya: 0.25, tomato: 0.35, okra: 0.10}, unit: fraction, tag: ASSUMPTION, note: "demand mix differs from supply"}
+  deadline_min_h: {value: 12.0, unit: h, tag: ASSUMPTION, note: "buyer pickup deadline after order arrival"}
+  deadline_max_h: {value: 72.0, unit: h, tag: ASSUMPTION, note: "buyer pickup deadline after order arrival"}
+
+slotting:
+  urgency_weight: {value: 1.0, unit: "-", tag: ASSUMPTION, note: "weight on urgency (low remaining life)"}
+  door_weight: {value: 0.5, unit: "-", tag: ASSUMPTION, note: "weight on door-distance fit"}
+  compatibility_weight: {value: 1.0, unit: "-", tag: ASSUMPTION, note: "weight on the band-fit compatibility penalty"}
+  slot_band_tolerance_c: {value: 0.0, unit: degC, tag: ASSUMPTION, note: "the zone setpoint must lie inside the crop safe band (no tolerance)"}
+  physical_min_overlap_c: {value: 1.0, unit: degC, tag: ASSUMPTION, note: "engine rule: a crop is only ever placed where its safe band overlaps the zone band"}
+  producer_classes: {value: [high], unit: class, tag: ASSUMPTION, note: "only high ethylene producers are separated; medium/low producers are not"}
+  sensitive_classes: {value: [high, medium], unit: class, tag: ASSUMPTION, note: "crops treated as ethylene sensitive"}
+
+agents:
+  n_agents: {value: 5, unit: agents, tag: SOURCE, ref: "Round 1 proposal, section 3 N = 5 per zone"}
+  theta_min: {value: 0.6, unit: "-", tag: SOURCE, ref: "Round 1 proposal, section 3 thresholds spread over [0.6, 1.4]"}
+  theta_max: {value: 1.4, unit: "-", tag: SOURCE, ref: "Round 1 proposal, section 3 thresholds spread over [0.6, 1.4]"}
+  theta_p3h: {value: 1.0, unit: "-", tag: SOURCE, ref: "Round 1 proposal, section 3 P3h identical thresholds theta = 1.0"}
+  stochastic: {value: false, unit: flag, tag: SOURCE, ref: "Round 1 proposal, section 3 stochastic variant behind a config flag (default: deterministic)"}
+  steepness_n: {value: 4.0, unit: "-", tag: SOURCE, ref: "Round 1 proposal, section 3 stochastic variant P_i = s^n/(s^n + (theta*pi)^n), n = 4"}
+  closeness_span_c: {value: 1.0, unit: degC, tag: ASSUMPTION, note: "closeness rises inside 1 C of the zone band top"}
+
+learning:
+  alpha: {value: 0.2, unit: "-", tag: SOURCE, ref: "Round 1 proposal, section 3 exponential smoothing alpha 0.2"}
+  true_decay_multiplier: {value: 1.6, unit: "-", tag: ASSUMPTION, note: "injected hidden true decay rate for the convergence test only"}
+  convergence_tolerance: {value: 0.02, unit: "-", tag: ASSUMPTION, note: "|estimate - true| the convergence test must reach"}
+
+kpis:
+  spoilage_target_reduction: {value: 0.25, unit: fraction, tag: SOURCE, ref: "Round 1 proposal, section 2 KPI 1 (P4 at least 25% below P0)"}
+  cost_target_base: {value: 0.05, unit: fraction, tag: SOURCE, ref: "Round 1 proposal, section 2 KPI 2 (base tariff at least 5% below P0)"}
+  cost_target_stress: {value: 0.10, unit: fraction, tag: SOURCE, ref: "Round 1 proposal, section 2 KPI 2 (stress tariff at least 10% below P0)"}
+  peak_share_target_reduction: {value: 0.30, unit: fraction, tag: SOURCE, ref: "Round 1 proposal, section 2 KPI 3 (peak-period cooling energy at least 30% below P0)"}
+
+scenarios:
+  C_arrival_multiplier: {value: 2.0, unit: "-", tag: SOURCE, ref: "Round 1 proposal, section 2 scenario C (arrivals doubled)"}
+  C_start_day: {value: 4.0, unit: day index, tag: ASSUMPTION, note: "peak demand begins on day 4 and lasts three days"}
+  C_days: {value: 3.0, unit: days, tag: SOURCE, ref: "Round 1 proposal, section 2 scenario C (three days)"}
+  D_day: {value: 5.0, unit: day index, tag: ASSUMPTION, note: "outage on day 5 overlapping the evening peak"}
+  D_start_h: {value: 18.5, unit: clock hour, tag: ASSUMPTION, note: "outage runs over the 18:30-22:30 peak"}
+  D_duration_h: {value: 4.0, unit: h, tag: SOURCE, ref: "Round 1 proposal, section 2 scenario D (four-hour outage)"}
+  B_tariff_case: {value: stress, unit: case, tag: ASSUMPTION, note: "scenario B runs base AND stress; this sets the default view"}
+  B_crops: {value: [papaya, tomato], unit: crops, tag: ASSUMPTION, note: "shared mild room holds the compatible pair papaya and tomato"}
+  B_supply_mix: {value: {papaya: 0.5, tomato: 0.5}, unit: fraction, tag: ASSUMPTION, note: "shared-room receipts are the crops the room can hold"}
+  B_demand_mix: {value: {papaya: 0.5, tomato: 0.5}, unit: fraction, tag: ASSUMPTION, note: "shared-room demand follows its receipts mix"}
+
+calibration:
+  frozen: {value: true, unit: flag, tag: ASSUMPTION, note: "gate G3 calibration complete on 2026-12-02; life_scale is frozen and never tuned again"}
+  p0_mean_spoilage: {value: 0.106, unit: fraction, tag: ASSUMPTION, note: "measured P0 mean spoilage in A over seeds 1-20 at the frozen calibration"}
