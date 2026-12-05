@@ -68,6 +68,17 @@ def pct(value: float, digits: int = 1) -> str:
     return f"{100.0 * value:.{digits}f}%"
 
 
+def fmt_kpi(value: float, kpi: str) -> str:
+    """Units per KPI: cost is LKR/t, never a percentage."""
+    if kpi in ("spoilage_rate", "peak_share"):
+        return f"{100.0 * value:.1f}%"
+    if kpi == "cost_per_tonne_lkr":
+        return f"{value:,.0f} LKR/t"
+    if kpi == "kwh_per_tonne":
+        return f"{value:,.1f} kWh/t"
+    return f"{value:,.1f} h"
+
+
 def change_text(value: float) -> str:
     """A relative change, or n/a when the baseline is zero (P4's own guardrail)."""
     return "n/a" if value != value else f"{100.0 * value:+.1f}%"
@@ -147,23 +158,22 @@ def build() -> str:
                 "T1",
                 scenario,
                 label,
-                pct(mean(summary, scenario, "P0m", kpi)),
-                pct(mean(summary, scenario, "P0", kpi)),
-                pct(mean(summary, scenario, "P4", kpi)),
+                fmt_kpi(mean(summary, scenario, "P0m", kpi), kpi),
+                fmt_kpi(mean(summary, scenario, "P0", kpi), kpi),
+                fmt_kpi(mean(summary, scenario, "P4", kpi), kpi),
                 change_text(change(scenario, kpi)),
             ]
         )
     for scenario in ("C", "D", "E", "F", "G"):
         for kpi, label in (("spoilage_rate", "spoilage"), ("batch_hours_out_band", "out-of-band h")):
-            fmt = (lambda v: pct(v)) if kpi == "spoilage_rate" else (lambda v: f"{v:.1f}")
             t_rows.append(
                 [
                     "T2",
                     scenario,
                     label,
-                    fmt(mean(summary, scenario, "P0m", kpi)),
-                    fmt(mean(summary, scenario, "P0", kpi)),
-                    fmt(mean(summary, scenario, "P4", kpi)),
+                    fmt_kpi(mean(summary, scenario, "P0m", kpi), kpi),
+                    fmt_kpi(mean(summary, scenario, "P0", kpi), kpi),
+                    fmt_kpi(mean(summary, scenario, "P4", kpi), kpi),
                     change_text(change(scenario, kpi)),
                 ]
             )
@@ -199,13 +209,18 @@ def build() -> str:
                 if not len(match):
                     continue
                 item = match.iloc[0]
+                rel = (
+                    "n/a"
+                    if abs(float(item.v2_mean)) < 1e-9
+                    else f"{100 * item.change_fraction:+.1f}%"
+                )
                 v_rows.append(
                     [
                         scenario,
                         label,
-                        f"{item.v2_mean:.1f}",
-                        f"{item.v3_mean:.1f}",
-                        f"{100 * item.change_fraction:+.1f}%",
+                        f"{item.v2_mean:,.1f}",
+                        f"{item.v3_mean:,.1f}",
+                        rel,
                     ]
                 )
     comparison_table = table(["Scenario", "Metric (P4)", "v2", "v3", "Δ"], v_rows)

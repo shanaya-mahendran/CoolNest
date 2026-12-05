@@ -39,6 +39,21 @@ PAGES = (
 WIDTHS = (1440, 820)
 
 
+def settle(page) -> None:
+    """Wait until no spinner has been visible for 2.5 s.
+
+    Streamlit swaps placeholder nodes while a script reruns, so a single check can
+    catch the gap between two runs and shoot a half-drawn page.
+    """
+    for _ in range(120):
+        if page.query_selector('[data-testid="stSpinner"]') is None:
+            page.wait_for_timeout(2_500)
+            if page.query_selector('[data-testid="stSpinner"]') is None:
+                return
+        else:
+            page.wait_for_timeout(1_000)
+
+
 def free_port() -> int:
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
@@ -46,7 +61,14 @@ def free_port() -> int:
 
 
 def main() -> int:
+    import argparse
+
     from playwright.sync_api import sync_playwright
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only", nargs="*", help="page slugs to shoot (default: all)")
+    args = parser.parse_args()
+    pages = [item for item in PAGES if not args.only or item[0] in args.only]
 
     port = free_port()
     process = subprocess.Popen(
@@ -80,7 +102,7 @@ def main() -> int:
             browser = playwright.chromium.launch()
             for width in WIDTHS:
                 page = browser.new_page(viewport={"width": width, "height": 1000})
-                for name, path in PAGES:
+                for name, path in pages:
                     page.goto(f"{base}{path}", wait_until="load", timeout=120_000)
                     # The websocket has to connect and the script has to run before
                     # anything is painted: wait for the nav, then for real text.
@@ -95,10 +117,13 @@ def main() -> int:
                         page.wait_for_selector('[data-testid="stSpinner"]', timeout=8_000)
                     except Exception:
                         pass
-                    for _ in range(90):
-                        if page.query_selector('[data-testid="stSpinner"]') is None:
-                            break
-                        page.wait_for_timeout(1_000)
+                    settle(page)
+                    # Plotly paints its SVG after the container exists; without this a
+                    # chart page can be shot as an empty box.
+                    try:
+                        page.wait_for_selector(".js-plotly-plot .main-svg", timeout=15_000)
+                    except Exception:
+                        pass
                     page.wait_for_function(
                         "() => (document.querySelector('[data-testid=\"stMain\"]')"
                         "?.innerText || '').trim().length > 120",

@@ -1,0 +1,16 @@
+v3 grid: 8 scenarios x 9 policies x 20 seeds
+  A: 180 runs in 471 s
+  B: 180 runs in 254 s
+  B-stress: 180 runs in 258 s
+  C: 180 runs in 602 s
+  D: 180 runs in 490 s
+  E: 180 runs in 781 s
+  F: 180 runs in 326 s
+  G: 180 runs in 398 s
+v2 arm (A, B, B-stress)
+  A: 180 runs in 181 s
+  B: 180 runs in 172 s
+  B-stress: 180 runs in 161 s
+capacity x tariff sweep
+occupancy sensitivity
+wrote C:\dev\coolnest\results\v3\RESULTS.md

@@ -46,10 +46,9 @@ with right:
         rows.append(
             {
                 "Policy": key,
-                "Out-of-band (batch-h)": round(kpis["batch_hours_out_band"], 1),
+                "Out-of-band h": f"{kpis['batch_hours_out_band']:,.1f}",
                 "Spoilage": f"{100 * kpis['spoilage_rate']:.1f}%",
-                "kWh/t": round(kpis["kwh_per_tonne"], 1),
-                "Overrides": int(kpis["overrides"]),
+                "kWh/t": f"{kpis['kwh_per_tonne']:,.1f}",
             }
         )
     st.dataframe(rows, hide_index=True, width="stretch")
@@ -127,9 +126,17 @@ with left:
                     hovertext=f"flagged at {row.t_h:.1f} h",
                 )
             )
-    ui.chart_style(figure, f"Zone {chosen}: truth, reading and control temperature", "°C", height=420)
+    # Six traces need a legend, and a legend on top would sit on the chart title, so
+    # the title is dropped (the caption under the chart names it) and the legend goes
+    # in one row above the plot area.
+    ui.chart_style(figure, "", "°C", height=430)
+    figure.update_layout(
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0, font=dict(size=10)),
+        margin=dict(t=78, b=10),
+    )
     figure.update_yaxes(title_text="°C")
     st.plotly_chart(figure, width="stretch")
+    st.markdown(f"**Zone {chosen}: true temperature, sensor reading and each policy's control temperature**")
     st.caption(
         "Shaded windows are ground-truth faults; ✕ marks a tick where the validation "
         "layer did not trust the reading. During a dropout the reading is absent, so "
