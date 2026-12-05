@@ -54,14 +54,30 @@ def test_scenario_e_raises_outside_temperature(short_config):
     assert hot.hot_offset_c > 0.0
 
 
-def test_scenario_f_combines_arrivals_hot_spell_and_stress_tariff(short_config):
+def test_scenario_f_is_layout_a_plus_the_sensor_model(short_config):
+    """v3 redefines F: layout A with the WP1 sensor model and faults, no stress overlay.
+
+    v2's F was "combined stress" (C + E + stress tariff). The brief moves F to the
+    sensor case; the three stress ingredients stay covered by C, E and B-stress.
+    """
     plain = build_scenario("A", short_config)
-    peak = build_scenario("C", short_config)
-    combined = build_scenario("F", short_config)
-    assert combined.tariff_case == "stress"
-    assert combined.hot_offset_c > plain.hot_offset_c
-    start, end, factor = combined.arrival_windows[0]
-    assert (start, end, factor) == peak.arrival_windows[0]
+    faults = build_scenario("F", short_config)
+    assert faults.zone_set == plain.zone_set == "A"
+    assert faults.tariff_case == plain.tariff_case
+    assert faults.hot_offset_c == plain.hot_offset_c == 0.0
+    assert faults.arrival_windows == plain.arrival_windows == ()
+    assert faults.sensor_faults is True
+    assert faults.sensor_noise_c > 0.0
+    assert plain.sensor_faults is False and plain.sensor_noise_c == 0.0
+
+
+def test_scenario_g_is_layout_a_with_missing_records(short_config):
+    records = build_scenario("G", short_config)
+    assert records.zone_set == "A"
+    assert records.missing_records is True
+    assert records.sensor_faults is False
+    out = build_scenario("A", short_config)
+    assert out.missing_records is False
 
 
 def test_scenario_b_runs_both_tariff_cases(short_config):

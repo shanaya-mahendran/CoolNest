@@ -12,6 +12,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 import policies
+import sensors
 import ui
 from liveroom import LiveSession
 
@@ -58,6 +59,74 @@ summary = session.summary()
 clock = st.columns(5)
 clock[0].metric("Simulated time", f"{session.elapsed_h:,.2f} h")
 clock[1].metric("Tick", f"{max(0, session.tick + 1):,} / {session.total_ticks:,}")
+
+# -- live sensor status -----------------------------------------------------
+zone_cards = st.columns(max(1, len(session.state.zones)))
+for column, zone in zip(zone_cards, session.state.zones.values()):
+    status = zone.sensor_status
+    if status in ("FAULT-SUSPECT", "ESTIMATE"):
+        colour, label = ui.COLOURS["critical"], f"not trusted: {status.lower()}"
+    elif zone.sensor_c is not None:
+        colour = ui.COLOURS["safe"]
+        label = "reading ok" if status in ("OK", "RAW") else "sensor"
+    else:
+        colour, label = ui.COLOURS["muted"], "no sensor fault injected"
+    seen = "—" if zone.sensor_c is None else f"{zone.sensor_c:.2f} °C"
+    column.markdown(
+        "<div style='background:#FFFFFF;border:1px solid #D5E0DB;"
+        f"border-left:4px solid {colour};border-radius:10px;padding:10px 12px'>"
+        f"<p style='margin:0;font-weight:600;color:#17324D'>{zone.id}</p>"
+        f"<p style='margin:2px 0;font-size:20px;color:#12261E'>{zone.temp_c:.2f} °C</p>"
+        f"<p style='margin:0;font-size:12px;color:#5B6F66'>controller sees {seen}</p>"
+        f"<p style='margin:0;font-size:12px;color:{colour}'>{label}</p></div>",
+        unsafe_allow_html=True,
+    )
+
+with st.expander("Inject a sensor fault (the demo trick)"):
+    st.caption(
+        "One fault window added to this run and nothing else. The session restarts at "
+        "t = 0 with the window in place and replays to the current clock, so the "
+        "temperatures you already watched do not change. With P0 the naive thermostat "
+        "holds the last reading; with P4f/P4 the fail-safe or the estimate takes over."
+    )
+    inject = st.columns([1, 1, 1, 1])
+    fault_kind = inject[0].selectbox("Fault", ["dropout", "stuck", "spike"])
+    fault_zone = inject[1].selectbox("Zone", sorted(session.state.zones))
+    default_length = {
+        "dropout": float(config.get("v3.sensors.dropout_h")),
+        "stuck": float(config.get("v3.sensors.stuck_h")),
+        "spike": float(config.get("v3.sensors.spike_window_h")),
+    }[fault_kind]
+    length_h = inject[2].number_input(
+        "Length (h)", min_value=0.25, max_value=48.0, value=default_length, step=0.25
+    )
+    if inject[3].button("Inject now", width="stretch"):
+        fault = sensors.Fault(
+            kind=fault_kind,
+            zone_id=fault_zone,
+            start_h=session.elapsed_h,
+            end_h=session.elapsed_h + float(length_h),
+        )
+        replay = LiveSession(
+            config,
+            scenario,
+            int(seed),
+            policy,
+            extra_faults=session.extra_faults + (fault,),
+        )
+        replay.step(int(round(session.elapsed_h / replay.dt_h)))
+        st.session_state["live"] = replay
+        st.session_state["live_receipt"] = None
+        st.session_state["live_order_preview"] = None
+        st.rerun()
+    if session.extra_faults:
+        st.caption(
+            "Injected: "
+            + ", ".join(
+                f"{fault.kind} on {fault.zone_id} {fault.start_h:.2f}-{fault.end_h:.2f} h"
+                for fault in session.extra_faults
+            )
+        )
 clock[2].metric("In the room", f"{summary['stored']}")
 clock[3].metric("Staged (no safe slot)", f"{summary['staged']}")
 clock[4].metric("Clock state", "finished" if session.finished else "running")

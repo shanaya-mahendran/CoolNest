@@ -10,14 +10,17 @@ from sim import Simulator
 
 
 def test_labels_are_exact():
+    # v3 adds the two new baselines P0f (fail-safe heuristic) and P4nv (ablation).
     assert [policies.POLICY_LABELS[key] for key in policies.POLICY_ORDER] == [
         "P0m mixed storage",
         "P0s safety-checked baseline",
+        "P0f fail-safe heuristic",
         "P1 rules",
         "P2 price rule",
         "P3 zone agents",
         "P3h ablation",
         "P4 CoolNest",
+        "P4nv no sensor validation",
     ]
 
 
@@ -25,11 +28,13 @@ def test_policy_entries_match_the_fixed_table():
     expected = {
         "P0m": ("random_free", "fifo", "fixed_setpoint"),
         "P0": ("first_free", "fifo", "fixed_setpoint"),
+        "P0f": ("first_free", "fifo", "fixed_setpoint_failsafe"),
         "P1": ("fefo_rules", "fefo", "fixed_setpoint"),
         "P2": ("first_free", "fifo", "price_threshold"),
         "P3": ("first_free", "fifo", "agents_spread"),
         "P3h": ("first_free", "fifo", "agents_identical"),
         "P4": ("fefo_rules", "fefo", "agents_spread"),
+        "P4nv": ("fefo_rules", "fefo", "agents_spread"),
     }
     assert set(expected) == set(policies.POLICY_ORDER)
     for key, expected_functions in expected.items():

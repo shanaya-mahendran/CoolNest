@@ -85,9 +85,17 @@ class LiveSession:
     """A stepped run of the real engine plus the operator decisions around it."""
 
     def __init__(
-        self, config: Config, scenario_name: str, seed: int, policy_key: str
+        self,
+        config: Config,
+        scenario_name: str,
+        seed: int,
+        policy_key: str,
+        extra_faults: tuple = (),
     ) -> None:
         self.config = config
+        # WP8: a fault the operator injects live. It is merged with the scenario's
+        # own schedule inside the engine, so nothing else about the run changes.
+        self.extra_faults = tuple(extra_faults)
         self.scenario_name = scenario_name
         self.seed = int(seed)
         self.policy_key = policy_key
@@ -103,7 +111,9 @@ class LiveSession:
         self.total_ticks = self.simulator.n_ticks
         self.dt_h = self.simulator.dt_h
 
-        self._stream = self.simulator.stream(policy_key, self.seed)
+        self._stream = self.simulator.stream(
+            policy_key, self.seed, extra_faults=self.extra_faults
+        )
         self._tick, self.t_h, self.state, self.events = next(self._stream)
         self.finished = False
         # The RunResult the drained generator returns, kept when the clock ends so

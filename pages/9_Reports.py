@@ -34,11 +34,11 @@ summary = ui.load_results("summary.csv")
 if summary is None:
     st.warning("No results/summary.csv yet, so no headline can be quoted.")
 else:
-    match = summary[
-        (summary["scenario"] == "A")
-        & (summary["policy"] == "P0")
-        & (summary["kpi"] == "spoilage_rate")
-        & (summary["version"] == "v2")
+    latest = ui.latest_model(summary)
+    match = latest[
+        (latest["scenario"] == "A")
+        & (latest["policy"] == "P0")
+        & (latest["kpi"] == "spoilage_rate")
     ]
     if not match.empty:
         mean = float(match["mean"].iloc[0])

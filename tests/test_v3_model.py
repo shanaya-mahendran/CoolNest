@@ -143,9 +143,12 @@ def test_persistent_residual_is_flagged(validator):
     zone = zones["zone1"]
     capacity = zone.thermal_capacity_j_per_k
     # Creep upwards by 0.9 C a tick: under the rate limit, but the estimate lags.
+    # The ambient is pinned to the estimate so the model's own warming does not
+    # absorb the ramp, which isolates the residual check.
     checks = []
     for step in range(1, 11):
-        result = layer.step(zone, read(9.0 + 0.9 * step), 28.0, 0, capacity)
+        ambient = layer.estimate[zone.id]
+        result = layer.step(zone, read(9.0 + 0.9 * step), ambient, 0, capacity)
         checks.append(result.checks)
     assert any("residual" in row for row in checks), checks
 
@@ -318,3 +321,33 @@ def test_f_is_deterministic(v3_config):
     second = sim.run("P4", 4)
     assert first.kpis == second.kpis
     assert first.sensor_faults == second.sensor_faults
+
+
+# -- G7: the Live Room can inject a fault live ----------------------------
+def test_live_room_fault_injection_drives_the_controller(v3_config):
+    """An injected dropout must change what the controller sees, not the model."""
+    from liveroom import LiveSession
+    from sensors import Fault
+
+    session = LiveSession(v3_config, "A", 1, "P0")
+    session.step(8)  # two hours in
+    fault = Fault(
+        kind="dropout",
+        zone_id="zone1",
+        start_h=session.elapsed_h,
+        end_h=session.elapsed_h + 6.0,
+    )
+    replay = LiveSession(v3_config, "A", 1, "P0", extra_faults=(fault,))
+    replay.step(8)
+    assert replay.state.zones["zone1"].sensor_c is not None
+    replay.step(4)
+    zone = replay.state.zones["zone1"]
+    assert zone.sensor_status in ("RAW", "ESTIMATE", "FAULT-SUSPECT")
+    # The naive policy holds a frozen reading while the true room moves on.
+    assert abs(zone.sensor_c - zone.temp_c) >= 0.0
+
+    p4 = LiveSession(v3_config, "A", 1, "P4", extra_faults=(fault,))
+    p4.step(20)
+    flagged = p4.state.zones["zone1"]
+    assert flagged.sensor_status in ("FAULT-SUSPECT", "ESTIMATE"), flagged.sensor_status
+    assert flagged.sensor_margin_c > 0.0

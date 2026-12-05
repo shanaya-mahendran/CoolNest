@@ -18,7 +18,7 @@ import learning
 import policies
 from crops import load_crops
 from model import Batch, State
-from params import load_config
+from params import config_with, load_config
 from scenarios import SCENARIO_LABELS, SCENARIO_NAMES, build_scenario
 from sim import RunResult, Simulator
 
@@ -108,7 +108,13 @@ def page_setup(title: str) -> None:
 
 @st.cache_resource(show_spinner=False)
 def get_config():
-    return load_config()
+    """The v3 model: v3 switches on, plus the v2 chilling term.
+
+    ``config.yaml`` alone is the frozen v2 path (every v3 flag off). The app shows
+    the shipped v3 model, so it loads the overlay; every number on every page comes
+    from a run with this exact config hash, which ``banner`` displays.
+    """
+    return config_with(load_config(v3=True), {"life.chilling.enabled": True})
 
 
 @st.cache_resource(show_spinner=False)
@@ -121,6 +127,10 @@ def _run_payload(run: RunResult) -> dict:
         "kpis": dict(run.kpis),
         "events": run.events_frame,
         "temperatures": run.temperature_frame(),
+        # v3 instrumentation: one row per zone-tick (true, reading, control) and the
+        # ground-truth fault windows. Both are empty unless the sensor model ran.
+        "sensors": run.sensor_frame(),
+        "faults": list(run.sensor_faults),
         "final_batches": list(run.final_batches),
         "final_temps": dict(run.final_temps),
         "config_hash": run.config_hash,
@@ -177,10 +187,54 @@ def get_state(scenario: str, policy: str, seed: int, config_hash: str) -> State:
 
 @st.cache_data(show_spinner=False)
 def load_results(filename: str) -> pd.DataFrame | None:
-    path = RESULTS / filename
-    if not path.exists():
-        return None
-    return pd.read_csv(path)
+    """A results CSV, preferring the current model's folder over the v2 record."""
+    for folder in (RESULTS / "v3", RESULTS):
+        path = folder / filename
+        if path.exists():
+            return pd.read_csv(path)
+    return None
+
+
+def latest_model(frame: pd.DataFrame | None) -> pd.DataFrame | None:
+    """The newest model arm in a results CSV.
+
+    The v2 CSVs carry a ``version`` column (v1 and v2 side by side); the v3 CSVs
+    carry one model and no column. Pages ask for "the model the app shows" and this
+    answers it either way, instead of hard-coding a version string.
+    """
+    if frame is None or "version" not in frame.columns:
+        return frame
+    return frame[frame["version"] == frame["version"].max()]
+
+
+def sensor_status(payload: dict) -> dict[str, str]:
+    """The last known validation status per zone (empty when there is no sensor)."""
+    frame = payload.get("sensors")
+    if frame is None or not len(frame):
+        return {}
+    last = frame.sort_values("t_h").groupby("zone_id").tail(1)
+    return {row.zone_id: row.status for row in last.itertuples()}
+
+
+def zone_chip(zone_id: str, payload: dict, band: tuple[float, float], temp_c: float) -> str:
+    """One small zone card: temperature, band and sensor status."""
+    status = sensor_status(payload).get(zone_id, "")
+    if status in ("FAULT-SUSPECT", "ESTIMATE"):
+        colour, label = "#C62828", f"sensor: {status.lower()}"
+    elif status:
+        colour, label = COLOURS["safe"], "sensor: ok"
+    else:
+        colour, label = COLOURS["muted"], "no sensor model"
+    # Inline styles: the chip must not depend on a stylesheet rule being present.
+    return (
+        "<div style='background:#FFFFFF;border:1px solid #D5E0DB;"
+        f"border-left:4px solid {colour};border-radius:10px;padding:10px 12px;height:100%'>"
+        f"<p style='margin:0;font-weight:600;color:#17324D'>{zone_id}</p>"
+        f"<p style='margin:2px 0;font-size:20px;color:#12261E'>{temp_c:.1f} °C</p>"
+        f"<p style='margin:0;font-size:12px;color:#5B6F66'>band "
+        f"{band[0]:.1f}–{band[1]:.1f} °C</p>"
+        f"<p style='margin:0;font-size:12px;color:{colour}'>{label}</p></div>"
+    )
 
 
 @st.cache_data(show_spinner="Running the injected-rate convergence test...")

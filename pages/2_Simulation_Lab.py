@@ -109,13 +109,13 @@ with tabs[0]:
     )
 
     if summary_csv is not None:
-        stored = summary_csv[
-            (summary_csv["scenario"] == lab_scenario)
-            & (summary_csv["policy"].isin(lab_policies))
-            & (summary_csv["version"] == "v2")
+        stored = ui.latest_model(summary_csv)
+        stored = stored[
+            (stored["scenario"] == lab_scenario)
+            & (stored["policy"].isin(lab_policies))
         ]
         if not stored.empty:
-            st.markdown("### Stored 20-seed means with 95% intervals (v2 model)")
+            st.markdown("### Stored 20-seed means with 95% intervals (shipped model)")
             table_rows: dict[str, dict[str, str]] = {}
             for key in lab_policies:
                 subset = stored[stored["policy"] == key]

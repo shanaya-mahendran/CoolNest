@@ -353,3 +353,92 @@ with high:
         "Every value here is read from this run's event log, never typed in. "
         "Assumptions and sources are on the Assumptions page."
     )
+
+# ---------------------------------------------------------------------------
+# v3 instrumentation (scenario F). In every other scenario there is no sensor
+# model, so the chips say so and the section does not appear.
+# ---------------------------------------------------------------------------
+st.write("")
+st.markdown("## Zone status")
+zone_columns = st.columns(max(1, len(run["final_temps"])))
+for column, (zone_id, temperature) in zip(zone_columns, sorted(run["final_temps"].items())):
+    low_band, high_band, _name = bands[zone_id]
+    column.markdown(
+        ui.zone_chip(zone_id, run, (low_band, high_band), float(temperature)),
+        unsafe_allow_html=True,
+    )
+
+sensor_frame = run.get("sensors")
+if sensor_frame is not None and len(sensor_frame):
+    st.write("")
+    st.markdown("## Instrumentation — what the controller saw")
+    st.caption(
+        "Scenario F adds a sensor layer: 0.15 °C noise and, in every zone, one dropout, "
+        "one stuck reading and one spike window. Shaded bands are ground-truth faults; "
+        "✕ marks a tick P4's validation layer did not trust. KPIs always use the true "
+        "line, never the reading."
+    )
+    fault_zones = sorted({zone for _kind, zone, _start, _end in run.get("faults", [])})
+    chosen_zone = st.selectbox(
+        "Zone to inspect",
+        fault_zones or sorted(sensor_frame["zone_id"].unique()),
+        index=0,
+        key="instrument-zone",
+    )
+    subset = sensor_frame[sensor_frame["zone_id"] == chosen_zone]
+    figure = go.Figure()
+    figure.add_trace(
+        go.Scatter(
+            x=subset["t_h"], y=subset["true_c"], name="true temperature",
+            line=dict(color="#0B1F33", width=3),
+        )
+    )
+    figure.add_trace(
+        go.Scatter(
+            x=subset["t_h"], y=subset["reading_c"], name="sensor reading",
+            line=dict(color="#C23B3B", width=1, dash="dot"),
+        )
+    )
+    figure.add_trace(
+        go.Scatter(
+            x=subset["t_h"], y=subset["control_c"], name="control temperature",
+            line=dict(color=policies.POLICY_COLOURS["P4"], width=2),
+        )
+    )
+    for kind, zone, start_h, end_h in run.get("faults", []):
+        if zone == chosen_zone:
+            figure.add_vrect(
+                x0=start_h, x1=end_h, fillcolor="#C23B3B", opacity=0.10,
+                line_width=0, annotation_text=kind, annotation_position="top left",
+            )
+    flagged = subset[subset["status"].isin(["FAULT-SUSPECT", "ESTIMATE"])]
+    if len(flagged):
+        figure.add_trace(
+            go.Scatter(
+                x=flagged["t_h"], y=flagged["true_c"], mode="markers",
+                name="not trusted", marker=dict(symbol="x", size=6, color="#C23B3B"),
+            )
+        )
+    ui.chart_style(figure, f"Zone {chosen_zone}: truth, reading and control", "°C", height=360)
+    figure.update_yaxes(title_text="°C")
+    st.plotly_chart(figure, width="stretch")
+
+    flags_seen = run["events"][run["events"]["type"] == "sensor_flag"]
+    if len(flags_seen):
+        st.markdown("### Sensor-fault alerts")
+        st.caption("Every alert carries the check that raised it, so it can be argued with.")
+        for row in flags_seen.head(6).itertuples():
+            st.markdown(
+                f"<div class='cn-decision' style='border-left-color:{ui.COLOURS['critical']}'>"
+                f"<p><span class='level'>Watch</span> · Zone {row.zone_id} at "
+                f"{row.t_h:.1f} h — {row.detail}</p>"
+                f"<p class='why'>Why: the layer stopped trusting this zone's reading, so "
+                f"the controller runs on the thermal-model estimate with a 0.5 °C safety "
+                f"margin until four consecutive readings agree again.</p></div>",
+                unsafe_allow_html=True,
+            )
+    else:
+        st.caption(
+            "No sensor flag on this run. Select scenario F in the sidebar to see the "
+            "validation layer work."
+        )

@@ -18,6 +18,7 @@ PAGES = (
     "pages/6_Shelf_Life.py",
     "pages/7_Live_Room.py",
     "pages/8_Test_Results.py",
+    "pages/11_Fault_Demo.py",
     "pages/9_Reports.py",
     "pages/10_Settings.py",
 )
