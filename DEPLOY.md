@@ -7,14 +7,16 @@ Tested environment (this is what `requirements.txt` pins):
 
 | Package | Version |
 | --- | --- |
-| Python | 3.14.2 locally; `runtime.txt` asks the host for `python-3.13` |
+| Python | 3.14.2 locally; **choose 3.13 on the host** (see §2) |
 | streamlit | 1.68.0 |
 | pandas | 3.1.2 |
 | numpy | 2.5.5 |
 | scipy | 1.18.1 |
 | plotly | 7.2.0 |
 
-`requirements.lock.txt` has the full transitive freeze.
+`requirements.txt` is the complete deploy set: direct dependencies only, every one with
+Linux wheels. The full transitive freeze of the Windows development machine is in
+`dev/requirements.lock.txt`, which no host installs.
 
 ---
 
@@ -61,7 +63,8 @@ settings → Tokens (classic) → `repo` scope).
 - `results/v3/*.csv` and `results/v2/*.csv`: the read-only pages (Test Results,
   Reports) load their tables from these files. Missing CSVs make those pages show a
   clear error, not wrong numbers.
-- `requirements.txt`, `runtime.txt`.
+- `requirements.txt` (the only file the host installs), and `cache/` for the fast
+  first page. `requirements-dev.txt` and `dev/` are for the team, not the host.
 
 **What must not be in it**: `.venv/`, `__pycache__/`, `.env`, any token. The
 `.gitignore` already handles the first two.
@@ -76,7 +79,8 @@ settings → Tokens (classic) → `repo` scope).
    - Repository: `YOUR-USERNAME/coolnest`
    - Branch: `main`
    - Main file path: `app.py`
-   - Advanced settings → Python version: **3.13**
+   - Advanced settings → Python version: **3.13** — Streamlit Community Cloud reads
+     this dropdown at deploy time. It does not read a `runtime.txt`; there is none.
 4. **Deploy**. The first build takes 2-5 minutes.
 5. When it is up, open **the app's ⋮ menu → Settings → Sharing** and make sure it is
    public (anyone with the link), because the submission must open without a login.
@@ -106,7 +110,7 @@ sidebar once.
 | Test Results says the CSV is missing | `results/v3/*.csv` not committed | commit them, reboot |
 | App killed / "out of memory" | the free tier gives ~1 GB | see the memory note below |
 | Blank page, no error | browser cache | hard refresh, or reboot the app |
-| Build fails on Python version | `runtime.txt` mismatch | set the same version in Advanced settings |
+| Build fails on Python version | the Advanced-settings version was not set | edit the app, pick 3.13 under Advanced settings, reboot |
 
 **Memory.** The free tier allows about 1 GB per app. CoolNest holds one 14-day run
 in memory per (scenario, policy, seed) it displays, cached. If a page is killed:
@@ -158,10 +162,11 @@ Streamlit's free tier and sleeps after inactivity, so the first load is slower.
 
 | Check | Result | Target |
 | --- | --- | --- |
-| Health endpoint after `streamlit run app.py` | 1.5 s | under 5 s |
-| Root page response | HTTP 200, 7.9 KB | 200 |
-| `pytest` | green (see the final message) | green |
-| Peak memory, one page | not measured reliably here (the Windows process query reported the launcher, not the server) — run `scripts/measure_startup.py` on the host | under 800 MB |
+| Server health after `streamlit run app.py` | 1.12 s | under 5 s |
+| First dashboard paint, cold start | **1.83 s** | under 3 s |
+| Peak resident memory (process tree, psutil) | **241 MB** | under 800 MB |
+| Root page response | HTTP 200 | 200 |
+| `pytest` | green | green |
 
 Regenerate the numbers with:
 

@@ -39,8 +39,9 @@ Every deliverable of Round 2, where it lives, and its status. Status words:
 
 | Deliverable | Where | Status |
 | --- | --- | --- |
-| Pinned dependencies | `requirements.txt`, `requirements.lock.txt` | done |
-| Python version for the host | `runtime.txt` | done |
+| Pinned dependencies | `requirements.txt` (runtime, Linux), `dev/requirements.lock.txt` (Windows freeze, never deployed) | done |
+| Python version for the host | 3.13, chosen in Advanced settings at deploy time — see `DEPLOY.md` §2 | done |
+| Fast first load | `cache/` precomputed runs, 1.83 s to first paint | done |
 | Deployment guide | `DEPLOY.md` | done |
 | Public URL smoke check | `scripts/smoke_url.py` | done (script); needs a live URL to run |
 | Start-up and memory measured | `scripts/measure_startup.py` | done — 1.4 s to health |

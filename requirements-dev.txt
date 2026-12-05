@@ -1,0 +1,6 @@
+# Development and verification tools. Never installed by the host: the app, the engine
+# and every test except the screenshot ones work without them.
+-r requirements.txt
+pytest==9.2.0
+psutil==7.2.2
+playwright==1.65.3

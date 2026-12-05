@@ -272,3 +272,29 @@ before the run plus an occupancy sensitivity — is in `PREREG_v3.md` §1 (WP7).
 readings = 2.0 h at the 0.25 h tick, while H-F2 asks for detection within 1.0 h.
 The conflict is recorded in `PREREG_v3.md` before the run: the measured rate and
 latency are reported as they fall, and the window is not widened afterwards.
+
+**2026-12-06 — WP7 is engine-wide and P0 moved with it (not WP6).** A reviewer asked
+why P0's out-of-band hours in B fell from 6.51 (v2) to 0.01 (v3) when WP6 was scoped to
+P2, P3, P3h and P4. Code path check: `_ceiling_c` is called only from
+`cool_price_threshold` (P2) and `_cool_with_agents` (P3, P3h, P4);
+`cool_fixed_setpoint`, which P0 and P1 use, reads only `_floor_c` and `_thermostat`. So
+WP6 never touches P0. The cause is WP7, the product thermal mass, which is engine-wide
+by design and by pre-registration. Diagnostic (20 seeds of B, P0, everything else
+identical): with `v3.product_thermal_mass.enabled` off the mean out-of-band is 6.513
+batch-h — the v2 value — and with it on, 0.013. Documented in `results/v3/RESULTS.md`
+("Why the naive baseline moved too") and in the report.
+
+**2026-12-06 — H-F2 post-hoc window amendment.** The 1 h window is unattainable for the
+stuck rule by construction. Rather than move the pre-registered threshold, an amendment
+appends a labelled 3 h row measured on the same runs (`PREREG_v3.md`,
+`scripts/posthoc_detection.py`). H-F2 stays FAIL; the amendment exists so the report can
+say stuck faults are fully caught at 3 h (median 1.63 h) while spikes are mostly missed
+at any window. Recomputing the flags was necessary because they are not persisted; no
+model, parameter or seed changed and the 1 h column matches `detection.csv`.
+
+**2026-12-06 — precomputed default runs.** The dashboard's opening run and the four
+Fault Demo runs now ship as hash-stamped pickles in `cache/`, built by
+`scripts/precompute.py`, so a cold start reads a file instead of stepping the engine
+(first paint 1.83 s, peak 241 MB, measured with psutil). They are a cache, not a source
+of truth: a config-hash mismatch makes the app ignore the file and run the engine, and a
+test checks the pickle against a live run.

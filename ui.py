@@ -7,11 +7,15 @@ slotting functions, and the result CSVs, then render what comes back.
 from __future__ import annotations
 
 import copy
+import pickle
 from pathlib import Path
 
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+
+# Precomputed default runs, built by scripts/precompute.py and shipped with the app.
+CACHE_DIR = Path(__file__).resolve().with_name("cache")
 
 import kpis
 import learning
@@ -140,9 +144,31 @@ def _run_payload(run: RunResult) -> dict:
     }
 
 
+def _precomputed(scenario: str, policy: str, seed: int, config_hash: str) -> dict | None:
+    """A run built ahead of time by ``scripts/precompute.py`` and committed.
+
+    The default pages (dashboard, and the four Fault Demo policies) are the slow part
+    of a cold start. Their payloads ship in ``cache/`` keyed by the config hash, so a
+    first visit reads a pickle instead of stepping the engine; anything else still
+    runs live and is cached in memory by ``get_run`` below.
+    """
+    path = CACHE_DIR / f"{scenario}_{policy}_{int(seed)}.pkl"
+    try:
+        with path.open("rb") as handle:
+            blob = pickle.load(handle)
+    except (OSError, pickle.UnpicklingError, EOFError, AttributeError):
+        return None
+    if blob.get("config_hash") != config_hash:
+        return None
+    return blob.get("payload")
+
+
 @st.cache_data(show_spinner="Running the simulation for this seed...")
 def get_run(scenario: str, policy: str, seed: int, config_hash: str) -> dict:
     """One live engine run, cached on scenario, policy, seed and config hash."""
+    cached = _precomputed(scenario, policy, seed, config_hash)
+    if cached is not None:
+        return cached
     config = get_config()
     simulator = Simulator(config, build_scenario(scenario, config))
     return _run_payload(simulator.run(policy, int(seed)))

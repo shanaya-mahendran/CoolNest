@@ -1,10 +1,9 @@
-# CoolNest -- pinned to the environment the results were produced in.
-# Full transitive freeze (every package and version) is in requirements.lock.txt;
-# this file lists the direct dependencies at the same exact versions.
+# Runtime dependencies for the deployed app -- direct, pinned, and all with Linux
+# wheels. Deployment installs this file and nothing else; the Windows full freeze and
+# the test tools live in dev/ and requirements-dev.txt.
 numpy==2.5.5
 pandas==3.1.2
 scipy==1.18.1
 PyYAML==6.0.4
 streamlit==1.68.0
 plotly==7.2.0
-pytest==9.2.0

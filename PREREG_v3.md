@@ -212,3 +212,33 @@ reported as a FAIL.
 ## Amendments
 
 (none yet)
+
+---
+
+## Amendment 1 — 2026-12-06
+
+**Appended after the run. Sections 1–5 above are unchanged, including the pre-registered
+H-F2 thresholds and the note that the stuck rule cannot meet a 1 h window. Nothing here
+restates a verdict: H-F2 remains FAIL.**
+
+**The conflict.** H-F2 asked for 90 % stuck detection inside a 1 h window while the
+stuck rule needs 8 identical readings — 2.0 h at a 0.25 h tick. The conflict was
+registered before the run; the run measured 0 % inside 1 h, as the rule predicts.
+
+**Post-hoc row (labelled, not pre-registered).** Scenario F, policy P4, the same 20
+seeds, the same engine and config; `results/v3/detection_posthoc.csv`, produced by
+`scripts/posthoc_detection.py`. Deviation to state plainly: the per-tick flags are not
+persisted in the result CSVs, so the flags were recomputed for those 20 seeds to allow
+a 3 h window. No parameter, threshold or seed changed, and the 1 h column reproduces
+`detection.csv` exactly (100 / 0 / 8 %, 0.12 / — / 0.61 h).
+
+| Window | Dropout | Stuck | Spike |
+| --- | --- | --- | --- |
+| 1 h (pre-registered) | 60/60 (100 %), 0.12 h | 0/60 (0 %), — | 5/60 (8 %), 0.61 h |
+| 3 h (post-hoc) | 60/60 (100 %), 0.12 h | 60/60 (100 %), 1.63 h | 10/60 (17 %), 1.31 h |
+
+**Reading it.** Stuck detection is a question of window, not of capability: given 3 h
+every fault is caught, median 1.63 h. Spikes are mostly missed either way — a
+single-tick 1.0 °C excursion sits at the derived rate bound and below the 1.5 °C
+residual limit — so the honest claim is that this layer is blind to short spikes, not
+that it needs more time.

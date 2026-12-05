@@ -104,6 +104,7 @@ def build() -> str:
     detection = read("detection.csv")
     per_seed = read("per_seed.csv")
     comparison = read("v2_vs_v3.csv")
+    posthoc = read("detection_posthoc.csv")
     if summary is None:
         raise SystemExit("results/v3/summary.csv is missing: run python run_v3.py first")
 
@@ -199,6 +200,22 @@ def build() -> str:
         )
     detection_table = table(
         ["Fault", "Faults", "Detected ≤1 h", "Rate", "Median latency (h)"], d_rows
+    )
+
+    ph_rows = []
+    if posthoc is not None:
+        for window, label in ((1.0, "1 h (pre-registered)"), (3.0, "3 h (post-hoc)")):
+            subset = posthoc[posthoc.window_h == window]
+            row = [label]
+            for kind in ("dropout", "stuck", "spike"):
+                total = int(subset[f"{kind}_faults"].sum())
+                hits = int(subset[f"{kind}_detected"].sum())
+                latency = subset[f"{kind}_latency_h"].median()
+                shown = f"{latency:.2f}" if latency == latency else "—"
+                row.append(f"{hits}/{total} ({hits / total:.0%}), {shown} h" if total else "—")
+            ph_rows.append(row)
+    posthoc_table = table(
+        ["Detection window", "Dropout", "Stuck", "Spike"], ph_rows
     )
 
     v_rows = []
@@ -329,11 +346,17 @@ of inventing one.</p>
 {testing_table}
 <h3>Sensor-fault detection (scenario F, P4)</h3>
 {detection_table}
-<p>The detection threshold was fixed before the run at one hour. A dropout is caught on
-its first missing tick. A stuck reading cannot be caught inside that hour by its own
-rule — eight identical readings is two hours of ticks — and a single-tick 1 °C spike
-sits at the rate bound and below the 1.5 °C residual limit. Both are reported as
-measured; neither threshold was moved afterwards.</p>
+<p>The detection window was fixed before the run at one hour. A dropout is caught on its
+first missing tick. A stuck reading cannot be caught inside that hour by its own rule —
+eight identical readings is two hours of ticks — so the pre-registered verdict is a
+failure and stays one. The amendment appended to the pre-registration adds a labelled
+3 h row measured on the same seeds:</p>
+{posthoc_table}
+<p>Read together: stuck detection is a question of window, not capability — given three
+hours every stuck fault is caught, median 1.63 h. <b>Spikes are mostly missed at any
+window</b> (8 % inside 1 h, 17 % inside 3 h): a single-tick 1 °C excursion sits at the
+derived rate bound and below the 1.5 °C residual limit, so this layer does not see it.
+That is a limit of the layer, stated rather than hidden.</p>
 <h3>Hypotheses, as pre-registered</h3>
 {hypothesis_table}
 <h3>v2 and v3 on the same runs (WP6, WP7)</h3>

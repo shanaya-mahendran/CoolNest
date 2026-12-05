@@ -68,6 +68,17 @@ A FAIL is a FAIL: no threshold was moved and no parameter was tuned after the fi
 
 The v2 numbers are recomputed with the v2 flags off, not copied from `results/v2/`, and the regression test proves the two agree.
 
+### Why the naive baseline moved too: P0 v2 against v3
+
+P0 is the safety-checked baseline, and its controller never reads the coast ceiling (`cool_fixed_setpoint` uses only the band floor and a hysteretic thermostat), so WP6 cannot explain P0's out-of-band hours. The engine-wide change is WP7, the product's own heat capacity, `C = C_room + sum(kg * c_p)`, which applies to every policy by design and by pre-registration. A diagnostic on the same 20 seeds of B isolates it, with everything else identical:
+
+| B, P0, 20 seeds | Out-of-band batch-h |
+| --- | --- |
+| product thermal mass off (v2 physics) | 6.513 |
+| product thermal mass on (shipped v3) | 0.013 |
+
+P0 in B went from 6.51 to 0.01 because the room now warms more slowly with produce standing in it, not because a control rule changed. In A the same switch moves P0 only from 66.61 to 63.79, because A's excursions are long rather than marginal.
+
 ## Scenario F: sensor faults
 
 **Detection (P4's validation layer).** Detection = a flag within 1.0 h of a ground-truth fault start.

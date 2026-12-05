@@ -526,6 +526,21 @@ def build_report(
     add(
         "\nThe v2 numbers are recomputed with the v2 flags off, not copied from "
         "`results/v2/`, and the regression test proves the two agree."
+        "\n\n### Why the naive baseline moved too: P0 v2 against v3\n"
+        "\nP0 is the safety-checked baseline, and its controller never reads the coast "
+        "ceiling (`cool_fixed_setpoint` uses only the band floor and a hysteretic "
+        "thermostat), so WP6 cannot explain P0's out-of-band hours. The engine-wide "
+        "change is WP7, the product's own heat capacity, `C = C_room + sum(kg * c_p)`, "
+        "which applies to every policy by design and by pre-registration. A diagnostic "
+        "on the same 20 seeds of B isolates it, with everything else identical:\n"
+        "\n| B, P0, 20 seeds | Out-of-band batch-h |\n"
+        "| --- | --- |\n"
+        "| product thermal mass off (v2 physics) | 6.513 |\n"
+        "| product thermal mass on (shipped v3) | 0.013 |\n"
+        "\nP0 in B went from 6.51 to 0.01 because the room now warms more slowly with "
+        "produce standing in it, not because a control rule changed. In A the same "
+        "switch moves P0 only from 66.61 to 63.79, because A's excursions are long "
+        "rather than marginal."
     )
 
     # -- F -----------------------------------------------------------------
@@ -654,6 +669,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fast", action="store_true", help="seeds 1-2 only")
     parser.add_argument("--skip-sweeps", action="store_true", help="skip capacity and occupancy")
+    parser.add_argument(
+        "--report-only",
+        action="store_true",
+        help="rewrite RESULTS.md from the CSVs already in results/v3 (no engine runs)",
+    )
     args = parser.parse_args(argv)
 
     config = v3_config()
@@ -662,6 +682,21 @@ def main(argv: list[str] | None = None) -> int:
         seeds = seeds[:2]
     confidence = float(config.get("sim.confidence"))
     OUT.mkdir(parents=True, exist_ok=True)
+
+    if args.report_only:
+        report = build_report(
+            pd.read_csv(OUT / "summary.csv"),
+            pd.read_csv(OUT / "paired.csv"),
+            pd.read_csv(OUT / "detection.csv"),
+            pd.read_csv(OUT / "occupancy.csv"),
+            pd.read_csv(OUT / "capacity_tariff.csv"),
+            pd.read_csv(OUT / "v2_vs_v3.csv"),
+            config,
+            provisional=False,
+        )
+        (OUT / "RESULTS.md").write_text(report, encoding="utf-8")
+        print(f"wrote {OUT / 'RESULTS.md'} from the existing CSVs")
+        return 0
 
     print(f"v3 grid: {len(SCENARIOS)} scenarios x {len(policies.POLICY_ORDER)} policies x {len(seeds)} seeds", flush=True)
     per_seed_rows, detection_rows = run_grid(config, SCENARIOS, seeds)
