@@ -161,7 +161,7 @@ Streamlit's free tier and sleeps after inactivity, so the first load is slower.
 | Health endpoint after `streamlit run app.py` | 1.5 s | under 5 s |
 | Root page response | HTTP 200, 7.9 KB | 200 |
 | `pytest` | green (see the final message) | green |
-| Peak memory, one page | see `MEASUREMENTS` below | under 800 MB |
+| Peak memory, one page | not measured reliably here (the Windows process query reported the launcher, not the server) — run `scripts/measure_startup.py` on the host | under 800 MB |
 
 Regenerate the numbers with:
 
