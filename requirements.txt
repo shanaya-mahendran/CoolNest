@@ -1,8 +1,10 @@
-# CoolNest Round 2 -- permitted dependencies only (prompt §1 rule 9)
-numpy>=1.26
-pandas>=2.1
-scipy>=1.11
-PyYAML>=6.0
-streamlit>=1.33
-plotly>=5.20
-pytest>=8.0
+# CoolNest -- pinned to the environment the results were produced in.
+# Full transitive freeze (every package and version) is in requirements.lock.txt;
+# this file lists the direct dependencies at the same exact versions.
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+PyYAML==6.0.4
+streamlit==1.68.0
+plotly==7.2.0
+pytest==9.2.0
