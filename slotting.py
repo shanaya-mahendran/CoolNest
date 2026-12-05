@@ -104,7 +104,8 @@ def score_slot(state: State, batch: Batch, slot: Slot) -> float:
     w_door = float(weights["door_weight"]["value"])
     w_compat = float(weights["compatibility_weight"]["value"])
     max_distance = max(1, max(s.door_distance for s in state.slots.values()))
-    urgency = min(1.0, max(0.0, batch.damage))
+    # Urgency uses the believed damage: a policy acts on what it knows (WP2).
+    urgency = min(1.0, max(0.0, batch.belief))
     door_fit = 1.0 - slot.door_distance / max_distance
     penalty = state.band_penalty(zone, crop)
     return w_urgency * urgency + w_door * door_fit - w_compat * penalty
@@ -179,8 +180,9 @@ def pick_order(
         if b.slot_id is not None and b.status == "stored" and b.crop == order.crop
     ]
     if mode == FEFO:
-        # lowest remaining life first: damage is 1 - remaining-life fraction
-        stock.sort(key=lambda b: (-b.damage, b.arrival_h, b.id))
+        # lowest remaining life first: damage is 1 - remaining-life fraction,
+        # read from the belief (with perfect records that is the truth).
+        stock.sort(key=lambda b: (-b.belief, b.arrival_h, b.id))
     else:
         stock.sort(key=lambda b: (b.arrival_h, b.id))
     remaining = float(order.kg)
@@ -207,7 +209,7 @@ def pick_order_fefo(state: State, order: Order) -> list[tuple[str, float]]:
         for b in state.batches.values()
         if b.slot_id is not None and b.status == "stored" and b.crop == order.crop
     ]
-    stock.sort(key=lambda b: (-b.damage, order.deadline_h, b.arrival_h, b.id))
+    stock.sort(key=lambda b: (-b.belief, order.deadline_h, b.arrival_h, b.id))
     remaining = float(order.kg)
     plan: list[tuple[str, float]] = []
     for batch in stock:

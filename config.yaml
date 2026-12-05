@@ -216,3 +216,56 @@ scenarios:
 calibration:
   frozen: {value: true, unit: flag, tag: ASSUMPTION, note: "gate G3 calibration complete on 2026-12-02; life_scale is frozen and never tuned again"}
   p0_mean_spoilage: {value: 0.106, unit: fraction, tag: ASSUMPTION, note: "measured P0 mean spoilage in A over seeds 1-20 at the frozen calibration"}
+
+# ---------------------------------------------------------------------------
+# v3 model switches.  EVERY switch here is OFF in this file: a run with this file
+# alone reproduces the frozen v2 results (tests/test_v2_regression.py).
+# config_v3.yaml is the overlay that turns the v3 model on; PREREG_v3.md fixes
+# every value below before the first v3 run.
+# ---------------------------------------------------------------------------
+v3:
+  coast_ceiling:
+    enabled: {value: false, unit: flag, tag: ASSUMPTION, note: "WP6: off = v2 (coast up to the zone band top); on = band top minus margin, because the spec calls safety limits hard"}
+    margin_c: {value: 0.3, unit: degC, tag: SOURCE, ref: "Round 1 proposal, section 3: safety limit is band max - 0.3 C, reused here as the hard coast ceiling"}
+  product_thermal_mass:
+    enabled: {value: false, unit: flag, tag: ASSUMPTION, note: "WP7: off = v2 room capacity only (lower bound); on adds sum(kg x c_p) of the stored produce"}
+    banana_cp: {value: 3.56, unit: "kJ/(kg K)", tag: SOURCE, ref: "ASHRAE Handbook - Refrigeration (SI), Table 3, specific heat above freezing, bananas"}
+    papaya_cp: {value: 3.83, unit: "kJ/(kg K)", tag: SOURCE, ref: "Thermophysical characterisation of tropical fruits, heat capacity of ripe papaya (kJ/(kg K))"}
+    tomato_cp: {value: 3.98, unit: "kJ/(kg K)", tag: SOURCE, ref: "ASHRAE Handbook - Refrigeration (SI), Table 3, specific heat above freezing, tomatoes"}
+    okra_cp: {value: 3.97, unit: "kJ/(kg K)", tag: SOURCE, ref: "ASHRAE Handbook - Refrigeration (SI), Table 3, specific heat above freezing, okra"}
+  sensors:
+    noise_sigma_c: {value: 0.15, unit: degC, tag: ASSUMPTION, note: "WP1: Gaussian sensor noise used by scenario F; A-E use 0.0 so the v2 record is reproduced"}
+    dropout_h: {value: 6.0, unit: h, tag: ASSUMPTION, note: "WP1: length of one sensor dropout (no reading)"}
+    stuck_h: {value: 4.0, unit: h, tag: ASSUMPTION, note: "WP1: length of one stuck-reading window"}
+    spike_window_h: {value: 12.0, unit: h, tag: ASSUMPTION, note: "WP1: length of the window in which single-tick spikes can occur"}
+    spike_prob_per_tick: {value: 0.02, unit: probability, tag: ASSUMPTION, note: "WP1: chance of a spike on any tick inside the spike window"}
+    spike_magnitude_c: {value: 1.0, unit: degC, tag: ASSUMPTION, note: "WP1: spike amplitude, applied with a random sign"}
+    third_window_frac: {value: [0.05, 0.28, 0.39, 0.61, 0.72, 0.95], unit: fraction of run, tag: ASSUMPTION, note: "WP1: dropout, stuck and spike windows start inside the first, second and last third of the run, so they never overlap"}
+  validation:
+    enabled: {value: false, unit: flag, tag: ASSUMPTION, note: "WP3: off = P4 reads the raw reading (P4nv); on = range/missing/stuck/rate/residual checks plus the estimator"}
+    range_min_c: {value: -5.0, unit: degC, tag: ASSUMPTION, note: "WP3: below any credible cold-room reading"}
+    range_max_c: {value: 45.0, unit: degC, tag: ASSUMPTION, note: "WP3: above any credible cold-room reading"}
+    stuck_run_ticks: {value: 8, unit: ticks, tag: ASSUMPTION, note: "WP3: 8 identical consecutive readings is a 1-in-1e14 coincidence at sigma 0.15 C"}
+    rate_margin: {value: 1.0, unit: "-", tag: ASSUMPTION, note: "WP3: multiplier on the physically derived per-tick bound; 1.0 means no extra slack"}
+    plausible_rate_c_per_tick: {value: 1.0, unit: degC/tick, tag: SOURCE, ref: "Round 2 brief WP3: 'more than 1.0 C per tick is physically implausible'; used as a floor under the derived bound so sensor noise cannot trip the check"}
+    residual_limit_c: {value: 1.5, unit: degC, tag: ASSUMPTION, note: "WP3: reading minus estimate that counts as a residual fault"}
+    residual_ticks: {value: 3, unit: ticks, tag: ASSUMPTION, note: "WP3: consecutive ticks above the residual limit before flagging"}
+    estimator_gain: {value: 0.3, unit: "-", tag: ASSUMPTION, note: "WP3: first-order observer gain k on each valid reading"}
+    safety_margin_c: {value: 0.5, unit: degC, tag: ASSUMPTION, note: "WP3: added to the coast ceiling and override trigger while the zone is not OK"}
+    recover_ticks: {value: 4, unit: ticks, tag: ASSUMPTION, note: "WP3: consecutive valid readings within tolerance before recovery"}
+    recover_tolerance_c: {value: 1.0, unit: degC, tag: ASSUMPTION, note: "WP3: how close a reading must be to the estimate to count as valid during recovery"}
+  detection:
+    window_h: {value: 1.0, unit: h, tag: ASSUMPTION, note: "WP4: a fault counts as detected if a flag follows within this window"}
+    false_alarm_window_h: {value: 1.0, unit: h, tag: ASSUMPTION, note: "WP4: a flag within +/- this window of a ground-truth fault is not a false alarm"}
+  records:
+    missing_fraction: {value: 0.10, unit: fraction, tag: ASSUMPTION, note: "WP5: share of arriving batches in scenario G with no harvest time and no ripeness"}
+    naive_ripeness: {value: 2, unit: class, tag: ASSUMPTION, note: "WP5: optimistic assumption for a missing record (policies without handling)"}
+    naive_harvest_offset_h: {value: 0.0, unit: h, tag: ASSUMPTION, note: "WP5: optimistic assumption that harvest happened at arrival"}
+    conservative_ripeness: {value: 3, unit: class, tag: ASSUMPTION, note: "WP5: P4's conservative assumption for a missing record"}
+    conservative_harvest_offset_h: {value: 12.0, unit: h, tag: ASSUMPTION, note: "WP5: P4 assumes harvest was half a day before arrival"}
+    correction_fraction: {value: 0.30, unit: fraction, tag: ASSUMPTION, note: "WP5: share of flagged batches an operator corrects"}
+    correction_delay_h: {value: 24.0, unit: h, tag: ASSUMPTION, note: "WP5: operator correction arrives this long after arrival"}
+    harvest_age_max_h: {value: 24.0, unit: h, tag: ASSUMPTION, note: "WP5: true harvest-to-arrival time is uniform on [0, this]"}
+  failsafe:
+    stale_after_h: {value: 1.0, unit: h, tag: ASSUMPTION, note: "WP2: P0f treats a missing or unchanged reading older than this as a fault"}
+    hold_stage: {value: 1, unit: stage, tag: ASSUMPTION, note: "WP2: P0f runs this many cooling stages while the reading is stale"}

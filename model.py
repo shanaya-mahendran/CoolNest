@@ -3,6 +3,14 @@
 Batches, rooms (zones), slots and buyer orders only: never an individual worker.
 The state object is what every policy reads; policies return decisions and the
 simulator applies them. This keeps "one engine, no per-policy special cases".
+
+Two v3 additions, both inert in the frozen v2 path:
+
+* ``Zone.sensor_c`` / ``sensor_status`` / ``sensor_stale_h`` -- what the
+  instrumentation reports, so a controller reads a *reading* and not the truth.
+* ``Batch.damage_est`` -- what the system *believes* about a batch's damage.
+  ``damage`` stays the true, physics-driven value. With perfect sensors the two
+  are equal by construction, so v2 behaviour is unchanged.
 """
 
 from __future__ import annotations
@@ -25,6 +33,22 @@ class Batch:
     damage: float
     slot_id: str | None = None
     status: str = "stored"  # stored | staged | shipped | spoiled
+    # v3 (WP2/WP5): what the system believes. None means "same as the truth",
+    # which is exactly the v2 case.
+    damage_est: float | None = None
+    record_known: bool = True
+    harvest_offset_h: float = 0.0
+    ripeness_est: int | None = None
+    record_corrected: bool = False
+
+    @property
+    def belief(self) -> float:
+        """Damage the system acts on (slotting urgency, FEFO, override trigger)."""
+        return self.damage if self.damage_est is None else float(self.damage_est)
+
+    @property
+    def believed_ripeness(self) -> int:
+        return self.ripeness if self.ripeness_est is None else int(self.ripeness_est)
 
     def clone(self) -> "Batch":
         return Batch(
@@ -36,6 +60,11 @@ class Batch:
             damage=self.damage,
             slot_id=self.slot_id,
             status=self.status,
+            damage_est=self.damage_est,
+            record_known=self.record_known,
+            harvest_offset_h=self.harvest_offset_h,
+            ripeness_est=self.ripeness_est,
+            record_corrected=self.record_corrected,
         )
 
 
@@ -77,6 +106,17 @@ class Zone:
     # "not measured yet": the hard filter then falls back to the setpoint and is
     # used only for that measurement pass itself.
     realised_mean_c: float | None = None
+    # v3 instrumentation: what the controller sees. None = "no sensor model",
+    # i.e. the controller reads the true temperature exactly as in v2.
+    sensor_c: float | None = None
+    sensor_status: str = "OK"
+    sensor_stale_h: float = 0.0
+    sensor_margin_c: float = 0.0
+
+    @property
+    def sensed_c(self) -> float:
+        """The temperature a controller acts on: the reading, not the truth."""
+        return self.temp_c if self.sensor_c is None else float(self.sensor_c)
 
     @property
     def filter_temp_c(self) -> float:
@@ -147,6 +187,10 @@ class State:
             mins.append(crop.safe_min_c)
             maxs.append(crop.safe_max_c)
         return mins, maxs
+
+    def resident_kg(self, zone_id: str) -> float:
+        """Stored mass in a zone (v3 WP7 product thermal mass)."""
+        return float(sum(b.kg for b in self.resident_batches(zone_id)))
 
     def free_slots(self, zone_id: str | None = None) -> list[Slot]:
         occupied = {b.slot_id for b in self.batches.values() if b.slot_id is not None}

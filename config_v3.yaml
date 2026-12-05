@@ -1,0 +1,23 @@
+# Overlay that turns the v3 model on. Load it with params.load_config(v3=True).
+# Only switches live here: every value is tagged, and every value is fixed in
+# PREREG_v3.md before the first v3 run. Loading config.yaml alone (flags off)
+# reproduces the frozen v2 results exactly.
+v3:
+  coast_ceiling:
+    enabled:
+      value: true
+      unit: flag
+      tag: ASSUMPTION
+      note: "v3 run: WP6 hard coast ceiling on (band top minus 0.3 C) for P2, P3, P3h and P4"
+  product_thermal_mass:
+    enabled:
+      value: true
+      unit: flag
+      tag: ASSUMPTION
+      note: "v3 run: WP7 product thermal mass on, using the SOURCE specific heats in config.yaml"
+  validation:
+    enabled:
+      value: true
+      unit: flag
+      tag: ASSUMPTION
+      note: "v3 run: WP3 sensor validation layer on for P4; P4nv is the ablation"

@@ -9,6 +9,7 @@ silently defaulted: if it is not in config.yaml with a tag, it is not allowed.
 
 from __future__ import annotations
 
+import copy
 import hashlib
 from dataclasses import dataclass
 from pathlib import Path
@@ -17,6 +18,7 @@ from typing import Any
 import yaml
 
 CONFIG_PATH = Path(__file__).resolve().parent / "config.yaml"
+V3_OVERLAY_PATH = Path(__file__).resolve().parent / "config_v3.yaml"
 
 VALID_TAGS = ("SOURCE", "ASSUMPTION")
 _MISSING = object()
@@ -131,11 +133,44 @@ def _walk(node: Any, path: str, registry: list[Param]) -> None:
     )
 
 
-def load_config(path: str | Path | None = None) -> Config:
-    """Load and fully validate config.yaml. Raises ConfigError, never defaults."""
+def _merge_raw(base: dict[str, Any], overlay: dict[str, Any], path: str = "") -> None:
+    """Merge an overlay onto the base, refusing to invent a new parameter.
+
+    An overlay may only change the *value* of a parameter that already exists in
+    the base file; a typo cannot silently add an untagged switch.
+    """
+    for key, value in overlay.items():
+        where = f"{path}.{key}" if path else str(key)
+        if key not in base:
+            raise ConfigError(f"overlay key not in base config: '{where}'")
+        existing = base[key]
+        if isinstance(value, dict) and "value" not in value:
+            if not isinstance(existing, dict) or "value" in existing:
+                raise ConfigError(f"overlay section does not match a base section: '{where}'")
+            _merge_raw(existing, value, where)
+        else:
+            base[key] = value
+
+
+def load_config(
+    path: str | Path | None = None,
+    overlay: str | Path | None = None,
+    v3: bool = False,
+) -> Config:
+    """Load and fully validate config.yaml. Raises ConfigError, never defaults.
+
+    ``v3=True`` applies ``config_v3.yaml`` (the switch overlay). With no overlay
+    every v3 flag stays off and the frozen v2 model is reproduced exactly.
+    """
     config_path = Path(path) if path is not None else CONFIG_PATH
     if not config_path.exists():
         raise ConfigError(f"config file not found: {config_path}")
+    if overlay is not None:
+        overlay_path = Path(overlay)
+    elif v3:
+        overlay_path = V3_OVERLAY_PATH
+    else:
+        overlay_path = None
     text = config_path.read_text(encoding="utf-8")
     try:
         raw = yaml.safe_load(text)
@@ -143,12 +178,54 @@ def load_config(path: str | Path | None = None) -> Config:
         raise ConfigError(f"config file is not valid YAML: {config_path}") from exc
     if not isinstance(raw, dict):
         raise ConfigError(f"config file must be a mapping: {config_path}")
+    digest_source = text
+    if overlay_path is not None:
+        if not overlay_path.exists():
+            raise ConfigError(f"overlay config not found: {overlay_path}")
+        overlay_text = overlay_path.read_text(encoding="utf-8")
+        try:
+            overlay_raw = yaml.safe_load(overlay_text)
+        except yaml.YAMLError as exc:  # pragma: no cover - only on a broken file
+            raise ConfigError(f"overlay config is not valid YAML: {overlay_path}") from exc
+        if not isinstance(overlay_raw, dict):
+            raise ConfigError(f"overlay config must be a mapping: {overlay_path}")
+        _merge_raw(raw, overlay_raw)
+        digest_source = f"{text}\n# overlay {overlay_path.name}\n{overlay_text}"
     registry: list[Param] = []
     _walk(raw, "", registry)
     if not registry:
         raise ConfigError("config file has no tagged parameters")
-    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+    digest = hashlib.sha256(digest_source.encode("utf-8")).hexdigest()[:16]
     return Config(raw=raw, registry=registry, source_path=str(config_path), config_hash=digest)
+
+
+def config_with(config: Config, overrides: dict[str, Any]) -> Config:
+    """A deep copy of ``config`` with tagged leaf values replaced by dotted path.
+
+    Used for the model-version arms (v1 = chilling term off, v2 = on) and the
+    sensitivity arms. The registry is rebuilt from the modified tree, so the
+    Assumptions page always shows the values actually in force.
+    """
+    raw = copy.deepcopy(config.raw)
+    for path, value in overrides.items():
+        parts = path.split(".")
+        node: Any = raw
+        for part in parts[:-1]:
+            node = node[int(part)] if isinstance(node, list) else node[part]
+        leaf = node[parts[-1]]
+        if not isinstance(leaf, dict) or "value" not in leaf:
+            raise ConfigError(f"override target is not a tagged leaf: '{path}'")
+        leaf["value"] = value
+    registry: list[Param] = []
+    _walk(raw, "", registry)
+    label = ",".join(f"{key}={value}" for key, value in sorted(overrides.items()))
+    digest = hashlib.sha256(f"{config.config_hash}|{label}".encode("utf-8")).hexdigest()[:16]
+    return Config(
+        raw=raw,
+        registry=registry,
+        source_path=config.source_path,
+        config_hash=digest,
+    )
 
 
 def registry_rows(config: Config) -> list[dict[str, Any]]:

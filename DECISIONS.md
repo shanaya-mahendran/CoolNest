@@ -221,3 +221,54 @@ proposal reference numbers from section 2 of the brief.
   caps what picking can do. So P1 and P4 sit within a point of P0 on total
   spoilage, and the 25% target fails. `results/crop_breakdown.csv` holds the
   measured per-crop split behind this paragraph.
+
+# v3 (Round 2 v3) — changes, flags and the reasoning behind them
+
+**2016-12-05 — housekeeping (gate G1).** The repository was moved out of OneDrive
+to `C:\dev\coolnest` (OneDrive sync made a 14-day experiment run and the git
+working tree unreliable). A fresh virtualenv was built there from the pinned
+versions of the tested environment, `pytest` was green before any v3 edit, git was
+initialised, the untouched tree was tagged `v2-frozen`, and `results/` was copied
+to `results/v2/`. Nothing in `results/v2/` is ever overwritten.
+
+**Flags.** `config.yaml` gained a `v3:` section in which every switch is **false**.
+`config_v3.yaml` is an overlay that turns the three model switches on; `params`
+merges it and refuses an overlay key that does not exist in the base file. A run
+with `config.yaml` alone therefore reproduces v2, which is what
+`tests/test_v2_regression.py` asserts on every `pytest`.
+
+**WP1 sensor stream.** A fourth RNG stream (`sensors`) is spawned with
+`SeedSequence.spawn(4)`. `spawn` derives child *i* from `(entropy, spawn_key=(i,))`,
+so children 0–2 are identical to the three that v2 used: adding the stream cannot
+move a single arrival, door or order draw. The fault schedule is generated from
+that stream alone, so every policy sees the same faults for a given seed.
+
+**WP2 belief vs truth.** `Batch.damage` stays the true, physics-driven damage and
+`Batch.damage_est` is what the system believes. Slotting urgency, FEFO picking and
+the safety override's damage trigger read the belief; spoilage and out-of-band
+KPIs read the truth. With no sensors the two are equal by construction, so v2 is
+untouched. P0f and P4nv are *policy entries* (`cooling: fixed_setpoint_failsafe`,
+`validation: off`), not branches in the engine.
+
+**WP6 coast ceiling — a note on where it binds.** The 0.3 °C ceiling is applied in
+`_ceiling_c`, which is what P3, P3h and P4 consult before deliberately coasting,
+and it caps P2's peak-coast threshold. P2's own threshold is already
+`band_max − 0.5`, which is stricter than `band_max − 0.3`, so for P2 the flag
+changes nothing. That is a property of the existing rule, recorded here **before**
+the run rather than discovered afterwards.
+
+**WP5 scenario F is redefined.** v2's F was "combined stress" (C + E + stress
+tariff). v3's F is layout A plus the sensor model and faults, as the brief's WP5
+requires. The combined-stress overlay is retired; its three ingredients remain
+covered by C, E and B-stress, and v2's F numbers stay in `results/v2/`.
+
+**WP7 specific heats.** Taken from ASHRAE Handbook — Refrigeration (SI), Table 3
+(specific heat above freezing): banana 3.56, tomato 3.98, okra 3.97 kJ/(kg·K);
+papaya 3.83 kJ/(kg·K) from the tropical-fruit thermophysical literature. These are
+SOURCE values, not assumptions. The guard required by the brief — justification
+before the run plus an occupancy sensitivity — is in `PREREG_v3.md` §1 (WP7).
+
+**Stuck-sensor detection window.** The pre-registered stuck rule needs 8 identical
+readings = 2.0 h at the 0.25 h tick, while H-F2 asks for detection within 1.0 h.
+The conflict is recorded in `PREREG_v3.md` before the run: the measured rate and
+latency are reported as they fall, and the window is not widened afterwards.

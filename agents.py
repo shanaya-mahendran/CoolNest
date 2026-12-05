@@ -51,9 +51,11 @@ def stimulus(state: State, zone: Zone) -> float:
     batches = state.resident_batches(zone.id)
     span = float(state.config.get("agents.closeness_span_c"))
     top = zone.band_max_c
+    # A controller reads the reading, never the truth (WP2).
+    seen = zone.sensed_c
     closeness = 0.0
     if span > 0:
-        closeness = min(1.0, max(0.0, (zone.temp_c - (top - span)) / span))
+        closeness = min(1.0, max(0.0, (seen - (top - span)) / span))
     if not batches:
         return 1.0 + closeness
     reference = 0.0
@@ -65,7 +67,7 @@ def stimulus(state: State, zone: Zone) -> float:
     if reference <= 0:
         return 1.0 + closeness
     max_loss = max(
-        shelflife.loss_rate_per_h(state.crops[batch.crop], zone.temp_c, state.life_scale)
+        shelflife.loss_rate_per_h(state.crops[batch.crop], seen, state.life_scale)
         for batch in batches
     )
     return max_loss / reference + closeness
@@ -79,11 +81,15 @@ def safety_override(state: State, zone: Zone) -> tuple[bool, str]:
     of its band. Returns (fired, reason).
     """
     limit = float(state.config.get("thermal.override_damage"))
-    margin = float(state.config.get("thermal.override_band_margin_c"))
+    # The trigger reads the reading and the believed damage (WP2), and it is
+    # tightened by the validation layer's margin when the sensor is suspect (WP3).
+    margin = float(state.config.get("thermal.override_band_margin_c")) + float(
+        zone.sensor_margin_c
+    )
     for batch in state.resident_batches(zone.id):
-        if batch.damage > limit:
+        if batch.belief > limit:
             return True, "batch near its limit"
-    if zone.temp_c >= zone.band_max_c - margin:
+    if zone.sensed_c >= zone.band_max_c - margin:
         return True, "zone near band top"
     return False, ""
 

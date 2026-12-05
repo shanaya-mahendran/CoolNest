@@ -135,6 +135,23 @@ def energy_kwh(power_w: float, dt_s: float) -> float:
     return power_w * dt_s / 3.6e6
 
 
+def product_thermal_capacity_j_per_k(config: Config, batches) -> float:
+    """WP7: heat capacity of the stored produce itself, sum(kg x c_p).
+
+    Adding this to the room capacity makes the v2 value a lower bound (the empty
+    room). Specific heats are SOURCE values from config.yaml (ASHRAE Table 3,
+    specific heat above freezing, plus one tropical-fruit reference for papaya).
+    Flag off returns 0.0, so v2 is untouched.
+    """
+    if not bool(config.get("v3.product_thermal_mass.enabled")):
+        return 0.0
+    total = 0.0
+    for batch in batches:
+        cp = float(config.get(f"v3.product_thermal_mass.{batch.crop}_cp"))
+        total += max(0.0, float(batch.kg)) * cp * 1000.0
+    return total
+
+
 def hard_floor_c(band_min_c: float, crop_safe_mins: list[float]) -> float:
     """Never cool a zone below this: its band floor, raised by resident crops."""
     return max([float(band_min_c)] + [float(v) for v in crop_safe_mins])

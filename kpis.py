@@ -39,6 +39,8 @@ KPI_NAMES: dict[str, str] = {
     "overrides": "Safety overrides fired",
     "stage_changes": "Compressor stage changes (short-cycling count)",
     "unmet_kg": "Demand not dispatched (kg)",
+    "life_error_h": "kg-weighted |estimated - true| remaining life (h)",
+    "spoilage_rate_after_arrival": "Spoilage of stock that survived its first tick (kg / kg received)",
 }
 
 # Column name and display scale for the stored 20-seed table. Spoilage and peak
@@ -66,12 +68,21 @@ def compute_kpis(events: list[tuple], received_kg_hint: float | None = None) -> 
     overrides = 0
     stage_changes = 0
     unmet = 0.0
+    arrival_t: dict[str, float] = {}
+    spoiled_after_arrival = 0.0
     for row in events:
         kind = row[1]
         if kind == "arrival":
             received += row[5]
+            arrival_t[row[2]] = row[0]
         elif kind == "spoil":
             spoiled += row[5]
+            # Scenario G's receipts can arrive already lost (harvest age at the
+            # calibrated life scale). This separates "spoiled on receipt" from
+            # "spoiled while stored", so the G comparison is readable.
+            arrived = arrival_t.get(row[2])
+            if arrived is not None and arrived < row[0]:
+                spoiled_after_arrival += row[5]
         elif kind == "energy":
             kwh += row[6]
             cost += row[7]
@@ -100,6 +111,12 @@ def compute_kpis(events: list[tuple], received_kg_hint: float | None = None) -> 
         "overrides": float(overrides),
         "stage_changes": float(stage_changes),
         "unmet_kg": unmet,
+        # Filled in by the simulator from the surviving batches; 0.0 when the
+        # system believes exactly what is true (every scenario with full records).
+        "life_error_h": 0.0,
+        "spoilage_rate_after_arrival": (
+            spoiled_after_arrival / received if received > 0 else 0.0
+        ),
     }
 
 
@@ -117,6 +134,60 @@ def overshoot_ticks(events: list[tuple], band_max_by_zone: dict[str, float]) -> 
         if band_max is not None and row[-1] > band_max + 1e-12:
             count += 1
     return count
+
+
+def detection_metrics(
+    faults: list[tuple[str, str, float, float]] | tuple[tuple[str, str, float, float], ...],
+    flags: list[tuple[float, str]] | tuple[tuple[float, str], ...],
+    n_zones: int,
+    days: float,
+    window_h: float = 1.0,
+    false_alarm_window_h: float = 1.0,
+) -> dict[str, object]:
+    """WP4: detection rate, median latency and false alarms per zone-week.
+
+    ``faults`` is ground truth as ``(kind, zone, start_h, end_h)``; ``flags`` is
+    every ``(t_h, zone)`` the validation layer raised. A fault counts as detected
+    when a flag lands on the same zone within ``window_h`` of its start. A flag
+    with no fault on that zone within +/- ``false_alarm_window_h`` is a false
+    alarm. Both thresholds are ASSUMPTIONs in config.yaml.
+    """
+    totals: dict[str, int] = {}
+    detected: dict[str, int] = {}
+    latency: dict[str, float] = {}
+    for kind in ("dropout", "stuck", "spike"):
+        items = [fault for fault in faults if fault[0] == kind]
+        totals[kind] = len(items)
+        hits = 0
+        latencies: list[float] = []
+        for _kind, zone, start, _end in items:
+            matched = sorted(
+                float(t_h)
+                for t_h, flag_zone in flags
+                if flag_zone == zone and start <= float(t_h) <= start + window_h
+            )
+            if matched:
+                hits += 1
+                latencies.append(matched[0] - float(start))
+        detected[kind] = hits
+        latency[kind] = float(np.median(latencies)) if latencies else float("nan")
+    false_alarms = 0
+    for t_h, zone in flags:
+        near = any(
+            flag_zone == zone
+            and start - false_alarm_window_h <= float(t_h) <= end + false_alarm_window_h
+            for _kind, flag_zone, start, end in faults
+        )
+        if not near:
+            false_alarms += 1
+    zone_weeks = max(1e-9, float(n_zones) * float(days) / 7.0)
+    return {
+        "totals": totals,
+        "detected": detected,
+        "latency_h": latency,
+        "false_alarms": false_alarms,
+        "false_alarms_per_zone_week": false_alarms / zone_weeks,
+    }
 
 
 def mean_ci(values: list[float], confidence: float) -> tuple[float, float, float]:
