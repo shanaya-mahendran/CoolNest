@@ -298,3 +298,14 @@ Fault Demo runs now ship as hash-stamped pickles in `cache/`, built by
 (first paint 1.83 s, peak 241 MB, measured with psutil). They are a cache, not a source
 of truth: a config-hash mismatch makes the app ignore the file and run the engine, and a
 test checks the pickle against a live run.
+
+**2026-12-06 — specific-heat transcription error corrected.** Simulation results under
+stated assumptions, not field measurements. The WP7 table gave banana
+3.56 kJ/(kg K), which is the pomegranate value in the same ASHRAE/UW-Madison table; the
+correct value is 3.35. Papaya and okra are not in that table at all, so both are now
+ESTIMATEs from Siebel's formula with USDA water content (papaya 3.79, okra 3.84), and
+papaya is cross-checked against the measured pulp range 3.02-3.73 kJ/(kg K)
+(Espinoza-Guevara et al. 2010). This is a data-entry fix, not a result-driven change:
+no target, threshold or other parameter moved, and the entire grid, the v2 arm and both
+sweeps are re-run. Recorded in `PREREG_v3.md` Amendment 2; old-against-new headline
+numbers in `results/v3/cp_fix_old_vs_new.csv`.

@@ -243,6 +243,84 @@ def build() -> str:
     comparison_table = table(["Scenario", "Metric (P4)", "v2", "v3", "Δ"], v_rows)
 
     runs = len(per_seed) // max(1, len(per_seed.kpi.unique())) if per_seed is not None else 0
+
+    # -- specific-heat correction (2026-12-06) ----------------------------
+    cp_hyp = read("cp_fix_hypotheses.csv")
+    cp_tests = read("cp_fix_tests.csv")
+    cp_sens = read("cp_sensitivity.csv")
+    cp_hyp_table = ""
+    changed_text = ""
+    if cp_hyp is not None:
+        rows = [
+            [
+                row.id,
+                row.hypothesis,
+                row.old_measured,
+                row.new_measured,
+                row.old_verdict,
+                row.new_verdict,
+            ]
+            for row in cp_hyp.itertuples()
+        ]
+        changed = [row.id for row in cp_hyp.itertuples() if row.old_verdict != row.new_verdict]
+        changed_text = (
+            "Verdicts changed: <b>" + ", ".join(changed) + "</b>."
+            if changed
+            else "Verdicts changed: <b>none</b>."
+        )
+        cp_hyp_table = table(
+            ["#", "Hypothesis", "Old measured", "New measured", "Old", "New"], rows
+        )
+    cp_test_table = ""
+    if cp_tests is not None:
+        rows = []
+        for row in cp_tests.itertuples():
+            def pair(old, new):
+                return f"{old:,.3g} → {new:,.3g}"
+            rows.append(
+                [
+                    row.test,
+                    row.scenario,
+                    row.metric,
+                    pair(row.old_p0m, row.new_p0m),
+                    pair(row.old_p0s, row.new_p0s),
+                    pair(row.old_p4, row.new_p4),
+                    f"{row.old_delta_pct:+.2f}% → {row.new_delta_pct:+.2f}%",
+                ]
+            )
+        cp_test_table = table(
+            ["Test", "Scenario", "Metric", "P0m old → new", "P0s old → new", "P4 old → new", "Δ old → new"],
+            rows,
+        )
+    cp_sens_table = ""
+    if cp_sens is not None and len(cp_sens):
+        rows = []
+        for case in ("all -15%", "all +15%", "papaya 3.0", "papaya 3.7"):
+            cells = [case]
+            for scenario in ("B", "B-stress"):
+                for kpi_name in ("spoilage_rate", "cost_per_tonne_lkr"):
+                    match = cp_sens[
+                        (cp_sens.scenario == scenario)
+                        & (cp_sens.case == case)
+                        & (cp_sens.kpi == kpi_name)
+                    ]
+                    if not len(match):
+                        cells.append("—")
+                        continue
+                    item = match.iloc[0]
+                    if item.relative_change != item.relative_change or not item.p0_mean:
+                        cells.append("—")
+                        continue
+                    cells.append(
+                        f"{100.0 * item.relative_change:+.2f}% "
+                        f"({100.0 * item.diff_ci_low / item.p0_mean:+.2f} to "
+                        f"{100.0 * item.diff_ci_high / item.p0_mean:+.2f})"
+                    )
+            rows.append(cells)
+        cp_sens_table = table(
+            ["Case", "B spoilage", "B LKR/t", "B-stress spoilage", "B-stress LKR/t"],
+            rows,
+        )
     body = f"""
 <h1>CoolNest — cold-chain decision support for a small Sri Lankan cold-store network</h1>
 <p class="sub">Round 2 technical report · model v3 · simulation only · 
@@ -292,10 +370,11 @@ their tags.</p>
 <h2>2. Solution and architecture</h2>
 <p>One engine, one tick loop, and policies that are configuration entries rather than
 code branches. Each tick: read, slot, cool, move the physics, dispatch, spoil, log. The
-nine policy entries are P0m (mixed storage), P0s (safety-checked baseline), P0f
-(fail-safe heuristic on the same sensor data), P1 (rules), P2 (price threshold), P3
-(zone agents), P3h (the identical-threshold ablation), P4 (CoolNest) and P4nv (P4
-without the validation layer).</p>
+ten policy entries are P0m (mixed storage), P0s (safety-checked baseline), P0f
+(fail-safe heuristic on the same sensor data), P1 (rules), P1f (rules plus the
+fail-safe; the cheap-upgrade arm added for the audit), P2 (price threshold), P3 (zone
+agents), P3h (the identical-threshold ablation), P4 (CoolNest) and P4nv (P4 without
+the validation layer).</p>
 <p>Three components carry v3. <b>sensors.py</b> samples each zone every tick with
 Gaussian noise and applies a pre-generated fault schedule — one dropout, one stuck
 reading and one spike window per zone in scenario F — from its own random stream, so the
@@ -359,6 +438,25 @@ derived rate bound and below the 1.5 °C residual limit, so this layer does not 
 That is a limit of the layer, stated rather than hidden.</p>
 <h3>Hypotheses, as pre-registered</h3>
 {hypothesis_table}
+<h3>Specific-heat correction (2026-12-06): old against new</h3>
+<p>WP7's table had a transcription error: the banana row held 3.56 kJ/(kg·K), the
+pomegranate value in the same table; the correct value is 3.35. Papaya and okra are
+absent from that table and are now Siebel ESTIMATEs. <b>One method statement for all
+four crops:</b> the unfrozen specific heat at storage temperature, applied as a
+constant; banana 3.35 and tomato 3.98 are measured table values (ASHRAE <i>Thermal
+Properties of Foods</i> Table 3 as tabulated by UW-Madison Extension), papaya 3.79 and
+okra 3.84 are Siebel cp = 3.35w + 0.84 with USDA water content (0.881, 0.896), and the
+formula returns 3.35 for banana and 4.01 for tomato (0.7% from the measured 3.98).
+Measured papaya pulp is 3.02–3.73 kJ/(kg·K). No target, threshold or other parameter
+changed; the whole grid was re-run.</p>
+{cp_hyp_table}
+<p>{changed_text}</p>
+{cp_test_table}
+<h3>Specific-heat sensitivity (P4 − P0s, paired, 10 seeds)</h3>
+<p>All four specific heats at ±15%, and papaya at the ends of its measured range. Cells
+are relative change with the 95% CI of the paired difference. The sign of every
+difference is unchanged.</p>
+{cp_sens_table}
 <h3>v2 and v3 on the same runs (WP6, WP7)</h3>
 {comparison_table}
 
@@ -408,10 +506,16 @@ SOURCE threshold (hysteresis, agent count and thresholds, safety override, KPI t
 tariff periods).</li>
 <li>PUCSL electricity tariff structure, 2022 industrial rates (day/peak/off-peak); 2026
 rates to be re-checked before field use.</li>
-<li>ASHRAE Handbook — Refrigeration (SI), Table 3, unfrozen foods: specific heat above
-freezing for bananas 3.56, tomatoes 3.98, okra 3.97 kJ/(kg·K).</li>
-<li>Thermophysical characterisation of tropical fruits: heat capacity of ripe papaya
-3.83 kJ/(kg·K).</li>
+<li>ASHRAE Handbook — Refrigeration (SI), <i>Thermal Properties of Foods</i>, Table 3,
+as tabulated by UW-Madison Extension, "Specific Heat of select Fruits and
+Vegetables": banana 0.80 Btu/(lb·°F) = 3.35, tomato red 0.95 = 3.98 kJ/(kg·K).
+(Some ASHRAE printings of the composition table list banana 3.56; the tabulation
+cited here, and used in the model, gives 3.35. See the sensitivity.)</li>
+<li>R. Espinoza-Guevara, J. Caro-Corrales, C. Ordorica-Falomir, J. Zazueta-Morales,
+M. Vega-Garcia and K. Cronin, "Thermophysical Properties of Pulp and Rind of Papaya
+Cv. Maradol", <i>International Journal of Food Properties</i> 13(1), 2010, 65–74:
+papaya pulp specific heat 3019–3732 J/(kg·K). Papaya and okra values in the model are
+Siebel estimates (cp = 3.35w + 0.84) with water content from USDA FoodData Central.</li>
 <li>Q10 temperature coefficient for produce shelf life (Arrhenius-type approximation),
 range 1.5–3.0 as used in the crop table.</li>
 <li>Honeybee response-threshold models of colony task allocation (threshold diversity and

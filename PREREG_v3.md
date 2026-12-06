@@ -242,3 +242,61 @@ every fault is caught, median 1.63 h. Spikes are mostly missed either way — a
 single-tick 1.0 °C excursion sits at the derived rate bound and below the 1.5 °C
 residual limit — so the honest claim is that this layer is blind to short spikes, not
 that it needs more time.
+
+---
+
+## Amendment 2 — 2026-12-06
+
+**Simulation results under stated assumptions, not field measurements.**
+
+**Bug fix, appended after the run. Sections 1-5 and Amendment 1 are unchanged. No KPI
+target, hypothesis threshold, seed or other parameter was altered: the only values that
+change are the four specific heats in WP7, and the whole grid is re-run.**
+
+**What was wrong.** WP7's table carried a transcription error. The banana row had
+3.56 kJ/(kg K), which is the **pomegranate** value in the same table. The table used
+(ASHRAE, *Thermal Properties of Foods*, Table 3, as tabulated by UW-Madison Extension,
+"Specific Heat of select Fruits and Vegetables") gives banana 0.80 Btu/(lb F) = 3.35 and
+pomegranate 0.85 = 3.56; tomato, red 0.95 = 3.98 was correct. The old okra and papaya
+rows also claimed a source that does not contain them: neither crop appears in that
+table.
+
+**One method statement for all four crops.** The value used is the crop's unfrozen
+(above-freezing) specific heat at storage temperature, applied as a constant. Banana and
+tomato are measured table values (ASHRAE Table 3 as tabulated by UW-Madison Extension).
+Papaya and okra are absent from that table and are **ESTIMATE**s from Siebel's formula
+cp = 3.35 w + 0.84, with the water mass fraction w from USDA FoodData Central (banana
+0.749, papaya 0.881, tomato 0.945, okra 0.896 kg water/kg). The formula reproduces the
+measured banana value (3.35) and the tomato value to 0.7 % (4.01 against 3.98), which is
+the check that it is being applied consistently.
+
+| Crop | Old (wrong) | New | Tag | Basis |
+| --- | --- | --- | --- | --- |
+| banana | 3.56 | **3.35** | SOURCE | ASHRAE Table 3 / UW-Madison tabulation, 0.80 Btu/(lb F) |
+| papaya | 3.83 | **3.79** | ESTIMATE | Siebel, w = 0.881; measured pulp 3.02-3.73 (Espinoza-Guevara et al. 2010) |
+| tomato | 3.98 | **3.98** | SOURCE | ASHRAE Table 3 / UW-Madison tabulation, 0.95 Btu/(lb F) |
+| okra | 3.97 | **3.84** | ESTIMATE | Siebel, w = 0.896; not in the ASHRAE table |
+
+Papaya's measured pulp range is 3019-3732 J/(kg K) at 20-60 C (Espinoza-Guevara,
+Caro-Corrales, Ordorica-Falomir, Zazueta-Morales, Vega-Garcia and Cronin, "Thermophysical
+Properties of Pulp and Rind of Papaya Cv. Maradol", *International Journal of Food
+Properties* 13(1), 2010, pp. 65-74, doi:10.1080/10942910802180166). The Siebel estimate
+(3.79) sits 1.6 % above the top of that range; the sensitivity in RESULTS.md runs papaya
+at 3.0 and 3.7 to cover the measured range.
+
+**Footnote on printings, for honesty.** ASHRAE's unfrozen *composition* table in some
+printings lists banana at 3.56 and pomegranate at 3.70, while the UW-Madison tabulation
+the brief cites lists 3.35 and 3.56. This report adopts the tabulation named in the
+brief (3.35). The 0.21 kJ/(kg K) difference is 6 %, inside the ±15 % sensitivity row, and
+the sensitivity shows whether any verdict depends on it.
+
+**Why this is not a result-driven change.** The correction comes from the source table,
+not from an outcome. It was made after seeing that the WP7 table's banana value equalled
+the pomegranate row, and it changes no threshold. All eight scenarios, all ten policies
+and all twenty seeds are regenerated, together with the v2 arm and both sweeps. The
+old-against-new table for every headline number is `results/v3/cp_fix_old_vs_new.csv`,
+and RESULTS.md states which verdicts, if any, changed.
+
+**Sensitivity added with the fix.** All four specific heats at -15 % and +15 %, and
+papaya at 3.0 and 3.7, P4 against P0s, scenarios B and B-stress, 10 seeds:
+`results/v3/cp_sensitivity.csv`.

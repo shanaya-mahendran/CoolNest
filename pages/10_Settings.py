@@ -33,10 +33,11 @@ def section(prefixes: tuple[str, ...]) -> pd.DataFrame:
     )
 
 
-metrics = st.columns(3)
+metrics = st.columns(4)
 metrics[0].metric("Parameters", len(rows))
 metrics[1].metric("ASSUMPTION", sum(1 for row in rows if row["tag"] == "ASSUMPTION"))
-metrics[2].metric("SOURCE", sum(1 for row in rows if row["tag"] == "SOURCE"))
+metrics[2].metric("ESTIMATE", sum(1 for row in rows if row["tag"] == "ESTIMATE"))
+metrics[3].metric("SOURCE", sum(1 for row in rows if row["tag"] == "SOURCE"))
 
 st.write("")
 st.markdown("## Run settings")

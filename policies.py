@@ -23,19 +23,21 @@ P0 = "P0"
 P0M = "P0m"
 P0F = "P0f"
 P1 = "P1"
+P1F = "P1f"
 P2 = "P2"
 P3 = "P3"
 P3H = "P3h"
 P4 = "P4"
 P4NV = "P4nv"
 
-POLICY_ORDER: tuple[str, ...] = (P0M, P0, P0F, P1, P2, P3, P3H, P4, P4NV)
+POLICY_ORDER: tuple[str, ...] = (P0M, P0, P0F, P1, P1F, P2, P3, P3H, P4, P4NV)
 
 POLICY_LABELS: dict[str, str] = {
     P0M: "P0m mixed storage",
     P0: "P0s safety-checked baseline",
     P0F: "P0f fail-safe heuristic",
     P1: "P1 rules",
+    P1F: "P1f rules + fail-safe",
     P2: "P2 price rule",
     P3: "P3 zone agents",
     P3H: "P3h ablation",
@@ -49,6 +51,7 @@ POLICY_COLOURS: dict[str, str] = {
     P0: "#78909C",
     P0F: "#5C6BC0",
     P1: "#3BA3D0",
+    P1F: "#2E86AB",
     P2: "#E0A100",
     P3: "#1B998B",
     P3H: "#7E57C2",
@@ -60,13 +63,14 @@ POLICY_LINE_WIDTHS: dict[str, float] = {
     P0M: 2.0,
     P0F: 2.0,
     P1: 2.0,
+    P1F: 2.0,
     P2: 2.0,
     P3: 2.0,
     P3H: 2.0,
     P4: 3.0,
     P4NV: 2.0,
 }
-POLICY_DASH: dict[str, str] = {P3H: "dash", P4NV: "dot"}
+POLICY_DASH: dict[str, str] = {P1F: "dashdot", P3H: "dash", P4NV: "dot"}
 
 
 @dataclass(frozen=True)
@@ -207,6 +211,16 @@ POLICIES: dict[str, Policy] = {
         "fixed_setpoint_failsafe",
     ),
     P1: Policy(P1, POLICY_LABELS[P1], "fefo_rules", slotting.FEFO, "fixed_setpoint"),
+    # Audit arm (2026-12-06): the cheapest realistic upgrade — P1's slotting and
+    # picking plus a fixed setpoint and P0f's fail-safe on a stale reading. No
+    # agents, no price rule, no validation layer.
+    P1F: Policy(
+        P1F,
+        POLICY_LABELS[P1F],
+        "fefo_rules",
+        slotting.FEFO,
+        "fixed_setpoint_failsafe",
+    ),
     P2: Policy(P2, POLICY_LABELS[P2], "first_free", slotting.FIFO, "price_threshold"),
     P3: Policy(P3, POLICY_LABELS[P3], "first_free", slotting.FIFO, "agents_spread"),
     P3H: Policy(P3H, POLICY_LABELS[P3H], "first_free", slotting.FIFO, "agents_identical"),

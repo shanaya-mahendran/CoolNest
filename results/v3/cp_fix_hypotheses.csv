@@ -1,0 +1,11 @@
+id,hypothesis,old_measured,new_measured,old_verdict,new_verdict,verdict_changed
+H1,P4 spoilage in A at least 25% below P0s,-5.9%,-5.9%,FAIL,FAIL,False
+H2a,P4 cost/t in B at least 5% below P0s,-0.6%,-0.6%,FAIL,FAIL,False
+H2b,P4 cost/t in B-stress at least 10% below P0s,-5.1%,-5.1%,FAIL,FAIL,False
+H3,P4 peak share in B at least 30% below P0s,-10.9%,-10.7%,FAIL,FAIL,False
+H4,"P4 out-of-band never above P0s, every scenario",worst +0.2 batch-h,worst +0.2 batch-h,FAIL,FAIL,False
+H-F1,F: P4 out-of-band no more than P0s/P0f/P4nv,-178.3 vs -105.4 vs -26.8,-186.0 vs -110.7 vs -26.6,PASS,PASS,False
+H-F2,Detection >=90/90/70%; <1 false alarm per zone-week,"100%/0%/8%, 0.62 FA","100%/0%/8%, 0.66 FA",FAIL,FAIL,False
+H-F3,F: P4 spoilage no higher than P0s,-6.0%,-6.0%,PASS,PASS,False
+H-G1,G: P4 spoilage no higher and life estimate closer,-7.0%,-6.9%,FAIL,FAIL,False
+H-6,B-stress: P4 out-of-band no more than P0s at the 0.3 C ceiling,+0.2 batch-h,+0.2 batch-h,FAIL,FAIL,False

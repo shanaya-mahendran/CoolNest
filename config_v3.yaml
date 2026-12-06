@@ -14,7 +14,33 @@ v3:
       value: true
       unit: flag
       tag: ASSUMPTION
-      note: "v3 run: WP7 product thermal mass on, using the SOURCE specific heats in config.yaml"
+      note: "v3 run: WP7 product thermal mass on, using the specific heats below"
+    # Restated here so the v3 run's own overlay carries the values it uses. They
+    # are kept identical to config.yaml by tests/test_config.py. Corrected
+    # 2026-12-06 (PREREG_v3.md Amendment 2): a transcription error had given the
+    # banana row 3.56, which is the pomegranate value in the same table.
+    banana_cp:
+      value: 3.35
+      unit: "kJ/(kg K)"
+      tag: SOURCE
+      ref: "ASHRAE Handbook - Refrigeration (SI), Thermal Properties of Foods, Table 3, as tabulated by UW-Madison Extension 'Specific Heat of select Fruits and Vegetables' (banana 0.80 Btu/(lb F) = 3.35 kJ/(kg K); the old 3.56 was the pomegranate row)"
+    papaya_cp:
+      value: 3.79
+      unit: "kJ/(kg K)"
+      tag: ESTIMATE
+      ref: "Siebel's formula cp = 3.35 w + 0.84 with w = 0.881 (USDA FoodData Central, papaya raw); measured pulp range 3.02-3.73 kJ/(kg K), Espinoza-Guevara et al. (2010), Int. J. Food Properties 13(1):65-74"
+      note: "ESTIMATE by Siebel's formula; papaya is not in the ASHRAE specific-heat table"
+    tomato_cp:
+      value: 3.98
+      unit: "kJ/(kg K)"
+      tag: SOURCE
+      ref: "ASHRAE Handbook - Refrigeration (SI), Thermal Properties of Foods, Table 3, as tabulated by UW-Madison Extension (tomatoes, red 0.95 Btu/(lb F) = 3.98 kJ/(kg K))"
+    okra_cp:
+      value: 3.84
+      unit: "kJ/(kg K)"
+      tag: ESTIMATE
+      ref: "Siebel's formula cp = 3.35 w + 0.84 with w = 0.896 (USDA FoodData Central, okra raw)"
+      note: "ESTIMATE by Siebel's formula; okra is not in the ASHRAE specific-heat table"
   validation:
     enabled:
       value: true

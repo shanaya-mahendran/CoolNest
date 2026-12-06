@@ -1,0 +1,9 @@
+v3 grid: 8 scenarios x 10 policies x 20 seeds
+  1600 runs in 1027 s (10 process(es))
+v2 arm (A, B, B-stress)
+  600 runs in 303 s (10 process(es))
+capacity x tariff sweep
+occupancy sensitivity
+specific-heat sensitivity
+wrote C:\dev\coolnest\results\v3\RESULTS.md
+EXIT=0

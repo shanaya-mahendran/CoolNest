@@ -1,7 +1,8 @@
 """CoolNest configuration loader.
 
-Round 1 proposal, section 1 rule 1: every parameter in config.yaml carries a tag, either
-``SOURCE`` with a reference or ``ASSUMPTION`` with a note. The loader walks the
+Round 1 proposal, section 1 rule 1: every parameter in config.yaml carries a tag:
+``SOURCE`` with a reference, ``ASSUMPTION`` with a note, or ``ESTIMATE`` with the
+method and its inputs named (a computed value, neither measured nor assumed). The loader walks the
 whole file and raises :class:`ConfigError` on any value that is untagged (or that
 claims SOURCE without a reference, or ASSUMPTION without a note). Nothing is
 silently defaulted: if it is not in config.yaml with a tag, it is not allowed.
@@ -20,7 +21,8 @@ import yaml
 CONFIG_PATH = Path(__file__).resolve().parent / "config.yaml"
 V3_OVERLAY_PATH = Path(__file__).resolve().parent / "config_v3.yaml"
 
-VALID_TAGS = ("SOURCE", "ASSUMPTION")
+VALID_TAGS = ("SOURCE", "ASSUMPTION", "ESTIMATE")
+_TAG_ORDER = {"ASSUMPTION": 0, "ESTIMATE": 1, "SOURCE": 2}
 _MISSING = object()
 
 
@@ -109,6 +111,10 @@ def _validate_leaf(path: str, node: dict[str, Any]) -> Param:
         raise ConfigError(f"SOURCE value at '{path}' needs a non-empty 'ref'")
     if tag == "ASSUMPTION" and not str(note or "").strip():
         raise ConfigError(f"ASSUMPTION value at '{path}' needs a non-empty 'note'")
+    if tag == "ESTIMATE" and not str(ref or "").strip():
+        raise ConfigError(
+            f"ESTIMATE value at '{path}' needs a non-empty 'ref' naming the method"
+        )
     return Param(path, node.get("value"), node.get("unit"), tag, ref, note)
 
 
@@ -230,14 +236,14 @@ def config_with(config: Config, overrides: dict[str, Any]) -> Config:
 
 def registry_rows(config: Config) -> list[dict[str, Any]]:
     """Rows for the Assumptions and Sources page; ASSUMPTIONs always listed first."""
-    ordered = sorted(config.registry, key=lambda p: (p.tag != "ASSUMPTION", p.path))
+    ordered = sorted(config.registry, key=lambda p: (_TAG_ORDER.get(p.tag, 9), p.path))
     return [
         {
             "parameter": p.path,
             "value": p.value,
             "unit": p.unit or "",
             "tag": p.tag,
-            "reference / note": p.ref if p.tag == "SOURCE" else p.note,
+            "reference / note": p.note if p.tag == "ASSUMPTION" else p.ref,
         }
         for p in ordered
     ]

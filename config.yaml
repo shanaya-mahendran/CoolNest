@@ -229,10 +229,13 @@ v3:
     margin_c: {value: 0.3, unit: degC, tag: SOURCE, ref: "Round 1 proposal, section 3: safety limit is band max - 0.3 C, reused here as the hard coast ceiling"}
   product_thermal_mass:
     enabled: {value: false, unit: flag, tag: ASSUMPTION, note: "WP7: off = v2 room capacity only (lower bound); on adds sum(kg x c_p) of the stored produce"}
-    banana_cp: {value: 3.56, unit: "kJ/(kg K)", tag: SOURCE, ref: "ASHRAE Handbook - Refrigeration (SI), Table 3, specific heat above freezing, bananas"}
-    papaya_cp: {value: 3.83, unit: "kJ/(kg K)", tag: SOURCE, ref: "Thermophysical characterisation of tropical fruits, heat capacity of ripe papaya (kJ/(kg K))"}
-    tomato_cp: {value: 3.98, unit: "kJ/(kg K)", tag: SOURCE, ref: "ASHRAE Handbook - Refrigeration (SI), Table 3, specific heat above freezing, tomatoes"}
-    okra_cp: {value: 3.97, unit: "kJ/(kg K)", tag: SOURCE, ref: "ASHRAE Handbook - Refrigeration (SI), Table 3, specific heat above freezing, okra"}
+    # Corrected 2026-12-06 (PREREG_v3.md Amendment 2): the banana row had carried
+    # the pomegranate value. Banana and tomato are measured table values; papaya
+    # and okra are not in that table and are Siebel ESTIMATEs (method named).
+    banana_cp: {value: 3.35, unit: "kJ/(kg K)", tag: SOURCE, ref: "ASHRAE Handbook - Refrigeration (SI), Thermal Properties of Foods, Table 3, as tabulated by UW-Madison Extension 'Specific Heat of select Fruits and Vegetables' (banana 0.80 Btu/(lb F) = 3.35 kJ/(kg K); the old 3.56 was the pomegranate row)"}
+    papaya_cp: {value: 3.79, unit: "kJ/(kg K)", tag: ESTIMATE, ref: "Siebel's formula cp = 3.35 w + 0.84 with w = 0.881 (USDA FoodData Central, papaya raw); measured pulp range 3.02-3.73 kJ/(kg K), Espinoza-Guevara et al. (2010), Int. J. Food Properties 13(1):65-74", note: "ESTIMATE by Siebel's formula; papaya is not in the ASHRAE specific-heat table"}
+    tomato_cp: {value: 3.98, unit: "kJ/(kg K)", tag: SOURCE, ref: "ASHRAE Handbook - Refrigeration (SI), Thermal Properties of Foods, Table 3, as tabulated by UW-Madison Extension (tomatoes, red 0.95 Btu/(lb F) = 3.98 kJ/(kg K))"}
+    okra_cp: {value: 3.84, unit: "kJ/(kg K)", tag: ESTIMATE, ref: "Siebel's formula cp = 3.35 w + 0.84 with w = 0.896 (USDA FoodData Central, okra raw)", note: "ESTIMATE by Siebel's formula; okra is not in the ASHRAE specific-heat table"}
   sensors:
     noise_sigma_c: {value: 0.15, unit: degC, tag: ASSUMPTION, note: "WP1: Gaussian sensor noise used by scenario F; A-E use 0.0 so the v2 record is reproduced"}
     dropout_h: {value: 6.0, unit: h, tag: ASSUMPTION, note: "WP1: length of one sensor dropout (no reading)"}

@@ -22,9 +22,9 @@ A cold-chain decision support prototype for a small Sri Lankan cold-store networ
 - **One simulation engine** run for fourteen days at fifteen-minute ticks, with
   separate random streams for arrivals, door openings, buyer orders, sensor faults and
   stock records.
-- **Nine policy entries** from a dumb baseline to the agent-based CoolNest policy, plus
-  two v3 baselines: a fail-safe heuristic on the same sensor data, and an ablation of
-  the validation layer.
+- **Ten policy entries** from a dumb baseline to the agent-based CoolNest policy, plus
+  a fail-safe heuristic on the same sensor data, an ablation of the validation layer,
+  and P1f (rules + fail-safe), the cheap-upgrade arm added for the audit.
 - **Eight scenarios**: representative warehouse, small shared room (base and stress
   tariff), demand peak, power interruption, hot spell, sensor faults, missing stock
   records.
@@ -49,7 +49,8 @@ A cold-chain decision support prototype for a small Sri Lankan cold-store networ
 
 | File | What it is |
 | --- | --- |
-| `CoolNest_Technical_Report.pdf` | The five-page technical report (six sections, references excluded from the page count) |
+| `CoolNest_Technical_Report.pdf` | The technical report (five pages or fewer, six sections, references excluded from the page count) |
+| `VALUE_AUDIT.md` | The value and validity audit: fit matrix, component attribution, sensitivity, pilot design and verdict |
 | `DEMO_SCRIPT.md` | The timed 4:30 demo script |
 | `SUBMISSION_CHECKLIST.md` | Every deliverable with where it lives and its status |
 | `screenshots/` | Every page at 1440 px and 820 px |
@@ -72,6 +73,7 @@ A cold-chain decision support prototype for a small Sri Lankan cold-store networ
 pip install -r requirements.txt
 pytest                                  # includes the v2 reproducibility gate
 python run_v3.py                        # regenerates every v3 number and RESULTS.md
+python audit.py                         # regenerates results/audit/*.csv and VALUE_AUDIT.md
 streamlit run app.py
 ```
 

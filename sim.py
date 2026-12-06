@@ -737,6 +737,9 @@ class Simulator:
                         deadline_h=deadline,
                     )
                 )
+                # Audit instrumentation only: demand is not otherwise in the log.
+                # KPI computation ignores this event type, so no number moves.
+                log(t_h, "order", crop=self.crop_names[crop_index], kg=kg, detail=f"O{order_counter:05d}")
 
             carried: list[Order] = []
             for order in state.open_orders():

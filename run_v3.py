@@ -23,14 +23,22 @@ with the chilling term on, which ``tests/test_v2_regression.py`` proves reproduc
 from __future__ import annotations
 
 import argparse
+import os
 import time
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import pandas as pd
 
 import kpis
 import policies
-from experiments import _override, run_capacity_sweep
+from experiments import (
+    CAPACITY_MULTIPLIERS,
+    CAPACITY_POLICIES,
+    CAPACITY_SEEDS,
+    PEAK_PRICE_RATIOS,
+    _override,
+)
 from params import Config, config_with, load_config
 from scenarios import SCENARIO_NAMES, build_scenario
 from sim import Simulator
@@ -45,6 +53,8 @@ V2_ARM_SCENARIOS = ("A", "B", "B-stress")
 V2_ARM_POLICIES = ("P0", "P2", "P3", "P3h", "P4")
 OCCUPANCY_FACTORS = {"lean (half throughput)": 0.5, "full (shipped default)": 1.0}
 OCCUPANCY_SEEDS = (1, 2, 3, 4, 5)
+CP_SEEDS = tuple(range(1, 11))
+BEFORE_CP_FIX = Path(__file__).resolve().parent / "results" / "v3_before_cp_fix"
 
 
 def v3_config() -> Config:
@@ -59,61 +69,106 @@ def _flags(run) -> list[tuple[float, str]]:
     return [(row[0], row[4]) for row in run.events if row[1] == "sensor_flag"]
 
 
-def run_grid(config: Config, scenarios: tuple[str, ...], seeds: tuple[int, ...]):
-    """Every policy x scenario x seed, plus the detection metrics for F."""
-    per_seed: list[dict] = []
-    detection: list[dict] = []
+# -- parallel workers -------------------------------------------------------
+# The grid is independent per (scenario, seed), so it runs in worker processes.
+# Determinism does not depend on the scheduler: a run's draws come from its seed
+# alone, and every row is written with its (scenario, policy, seed) key.
+_WORKER: dict[str, object] = {}
+
+
+def _worker_init(config: Config) -> None:
+    _WORKER["config"] = config
+    _WORKER["sims"] = {}
+
+
+def _simulator(name: str) -> Simulator:
+    config: Config = _WORKER["config"]  # type: ignore[assignment]
+    sims: dict[str, Simulator] = _WORKER["sims"]  # type: ignore[assignment]
+    simulator = sims.get(name)
+    if simulator is None:
+        simulator = Simulator(config, build_scenario(name, config))
+        sims[name] = simulator
+    return simulator
+
+
+def _map_tasks(func, tasks: list, config: Config, jobs: int) -> list:
+    if jobs <= 1:
+        _worker_init(config)
+        return [func(task) for task in tasks]
+    with ProcessPoolExecutor(
+        max_workers=jobs, initializer=_worker_init, initargs=(config,)
+    ) as pool:
+        return list(pool.map(func, tasks))
+
+
+def _grid_task(task: tuple[str, int]) -> tuple[list[dict], list[dict]]:
+    """Every policy for one (scenario, seed); the P0 probe is paid once per seed."""
+    name, seed = task
+    config: Config = _WORKER["config"]  # type: ignore[assignment]
+    simulator = _simulator(name)
     window = float(config.get("v3.detection.window_h"))
     false_window = float(config.get("v3.detection.false_alarm_window_h"))
     days = float(config.get("sim.days"))
-    for name in scenarios:
-        started = time.time()
-        scenario = build_scenario(name, config)
-        simulator = Simulator(config, scenario)
-        for policy in policies.POLICY_ORDER:
-            for seed in seeds:
-                run = simulator.run(policy, seed)
-                for kpi_name in kpis.KPI_NAMES:
-                    per_seed.append(
-                        {
-                            "scenario": name,
-                            "policy": policy,
-                            "policy_label": policies.POLICY_LABELS[policy],
-                            "seed": int(seed),
-                            "kpi": kpi_name,
-                            "value": float(run.kpis[kpi_name]),
-                        }
-                    )
-                if name == "F" and run.sensor_faults:
-                    metrics = kpis.detection_metrics(
-                        run.sensor_faults,
-                        _flags(run),
-                        n_zones=max(1, len(run.final_temps)),
-                        days=days,
-                        window_h=window,
-                        false_alarm_window_h=false_window,
-                    )
-                    for kind in ("dropout", "stuck", "spike"):
-                        detection.append(
-                            {
-                                "scenario": name,
-                                "policy": policy,
-                                "seed": int(seed),
-                                "fault": kind,
-                                "faults": metrics["totals"][kind],
-                                "detected": metrics["detected"][kind],
-                                "latency_h": metrics["latency_h"][kind],
-                                "false_alarms": metrics["false_alarms"],
-                                "false_alarms_per_zone_week": metrics[
-                                    "false_alarms_per_zone_week"
-                                ],
-                            }
-                        )
-        print(
-            f"  {name}: {len(policies.POLICY_ORDER) * len(seeds)} runs "
-            f"in {time.time() - started:.0f} s",
-            flush=True,
-        )
+    kpi_rows: list[dict] = []
+    detection_rows: list[dict] = []
+    for policy in policies.POLICY_ORDER:
+        run = simulator.run(policy, seed)
+        for kpi_name in kpis.KPI_NAMES:
+            kpi_rows.append(
+                {
+                    "scenario": name,
+                    "policy": policy,
+                    "policy_label": policies.POLICY_LABELS[policy],
+                    "seed": int(seed),
+                    "kpi": kpi_name,
+                    "value": float(run.kpis[kpi_name]),
+                }
+            )
+        if name == "F" and run.sensor_faults:
+            metrics = kpis.detection_metrics(
+                run.sensor_faults,
+                _flags(run),
+                n_zones=max(1, len(run.final_temps)),
+                days=days,
+                window_h=window,
+                false_alarm_window_h=false_window,
+            )
+            for kind in ("dropout", "stuck", "spike"):
+                detection_rows.append(
+                    {
+                        "scenario": name,
+                        "policy": policy,
+                        "seed": int(seed),
+                        "fault": kind,
+                        "faults": metrics["totals"][kind],
+                        "detected": metrics["detected"][kind],
+                        "latency_h": metrics["latency_h"][kind],
+                        "false_alarms": metrics["false_alarms"],
+                        "false_alarms_per_zone_week": metrics[
+                            "false_alarms_per_zone_week"
+                        ],
+                    }
+                )
+    return kpi_rows, detection_rows
+
+
+def run_grid(
+    config: Config,
+    scenarios: tuple[str, ...],
+    seeds: tuple[int, ...],
+    jobs: int = 1,
+):
+    """Every policy x scenario x seed, plus the detection metrics for F."""
+    started = time.time()
+    tasks = [(name, int(seed)) for name in scenarios for seed in seeds]
+    chunks = _map_tasks(_grid_task, tasks, config, jobs)
+    per_seed = [row for kpi_rows, _ in chunks for row in kpi_rows]
+    detection = [row for _, det_rows in chunks for row in det_rows]
+    print(
+        f"  {len(tasks) * len(policies.POLICY_ORDER)} runs "
+        f"in {time.time() - started:.0f} s ({jobs} process(es))",
+        flush=True,
+    )
     return per_seed, detection
 
 
@@ -212,6 +267,140 @@ def run_occupancy(config: Config, confidence: float) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def _capacity_task(task: tuple[float, float]) -> list[dict]:
+    """One (capacity multiplier, peak ratio) cell of the sensitivity sweep."""
+    multiplier, peak = task
+    config: Config = _WORKER["config"]  # type: ignore[assignment]
+    base_capacity = float(config.get("zones.B.0.thermal_capacity_j_per_k"))
+    ua = float(config.get("zones.B.0.ua_w_per_k"))
+    changes = {
+        f"zones.B.{index}.thermal_capacity_j_per_k": float(
+            entry["thermal_capacity_j_per_k"]["value"]
+        )
+        * multiplier
+        for index, entry in config.section("zones.B").items()
+    }
+    changes["tariff.ratio_peak"] = peak
+    variant = config_with(config, changes)
+    simulator = Simulator(variant, build_scenario("B", variant))
+    confidence = float(config.get("sim.confidence"))
+    rows: list[dict] = []
+    for policy_key in CAPACITY_POLICIES:
+        values = [simulator.run(policy_key, seed).kpis for seed in CAPACITY_SEEDS]
+        for kpi_name in (
+            "cost_per_tonne_lkr",
+            "kwh_per_tonne",
+            "peak_share",
+            "spoilage_rate",
+        ):
+            mean, low, high = kpis.mean_ci(
+                [value[kpi_name] for value in values], confidence
+            )
+            rows.append(
+                {
+                    "scenario": "B",
+                    "capacity_multiplier": multiplier,
+                    "thermal_tau_h": base_capacity * multiplier / ua / 3600.0,
+                    "peak_ratio": peak,
+                    "policy": policy_key,
+                    "kpi": kpi_name,
+                    "mean": mean,
+                    "ci_low": low,
+                    "ci_high": high,
+                    "n_seeds": len(CAPACITY_SEEDS),
+                }
+            )
+    return rows
+
+
+def run_capacity_parallel(config: Config, jobs: int) -> pd.DataFrame:
+    """The v2 capacity x tariff sweep, one task per cell, same values as before."""
+    tasks = [(m, p) for m in CAPACITY_MULTIPLIERS for p in PEAK_PRICE_RATIOS]
+    chunks = _map_tasks(_capacity_task, tasks, config, jobs)
+    rows = [row for chunk in chunks for row in chunk]
+    return pd.DataFrame(rows)
+
+
+def cp_cases(config: Config) -> dict[str, dict[str, float]]:
+    """Specific-heat sensitivity: all four at +/-15 %, papaya at 3.0 and 3.7."""
+    base = {
+        crop: float(config.get(f"v3.product_thermal_mass.{crop}_cp"))
+        for crop in ("banana", "papaya", "tomato", "okra")
+    }
+    scaled = lambda factor: {  # noqa: E731
+        f"v3.product_thermal_mass.{crop}_cp": base[crop] * factor for crop in base
+    }
+    return {
+        "all -15%": scaled(0.85),
+        "all +15%": scaled(1.15),
+        "papaya 3.0": {"v3.product_thermal_mass.papaya_cp": 3.0},
+        "papaya 3.7": {"v3.product_thermal_mass.papaya_cp": 3.7},
+    }
+
+
+def _cp_task(task: tuple[str, dict[str, float], str]) -> list[dict]:
+    case, overrides, scenario_name = task
+    config: Config = _WORKER["config"]  # type: ignore[assignment]
+    variant = config_with(config, overrides)
+    simulator = Simulator(variant, build_scenario(scenario_name, variant))
+    rows: list[dict] = []
+    for policy_key in (BASELINE, TREATMENT):
+        for seed in CP_SEEDS:
+            run = simulator.run(policy_key, seed)
+            for kpi_name in (
+                "spoilage_rate",
+                "batch_hours_out_band",
+                "cost_per_tonne_lkr",
+                "kwh_per_tonne",
+            ):
+                rows.append(
+                    {
+                        "case": case,
+                        "scenario": scenario_name,
+                        "policy": policy_key,
+                        "seed": int(seed),
+                        "kpi": kpi_name,
+                        "value": float(run.kpis[kpi_name]),
+                    }
+                )
+    return rows
+
+
+def run_cp_sensitivity(config: Config, jobs: int) -> pd.DataFrame:
+    """P4 against P0s under the specific-heat sensitivity, paired per seed."""
+    tasks = [
+        (case, overrides, scenario)
+        for case, overrides in cp_cases(config).items()
+        for scenario in ("B", "B-stress")
+    ]
+    chunks = _map_tasks(_cp_task, tasks, config, jobs)
+    frame = pd.DataFrame([row for chunk in chunks for row in chunk])
+    confidence = float(config.get("sim.confidence"))
+    rows: list[dict] = []
+    for (case, scenario, kpi_name), group in frame.groupby(
+        ["case", "scenario", "kpi"], sort=False
+    ):
+        pivot = group.pivot(index="seed", columns="policy", values="value")
+        base = pivot[BASELINE]
+        diff = pivot[TREATMENT] - base
+        mean, low, high = kpis.mean_ci(list(diff), confidence)
+        rows.append(
+            {
+                "scenario": scenario,
+                "case": case,
+                "kpi": kpi_name,
+                "p0_mean": float(base.mean()),
+                "p4_mean": float(pivot[TREATMENT].mean()),
+                "diff_mean": mean,
+                "diff_ci_low": low,
+                "diff_ci_high": high,
+                "relative_change": mean / float(base.mean()) if base.mean() else float("nan"),
+                "n_seeds": int(len(diff)),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
 def compare_arms(v3_summary: pd.DataFrame, v2_summary: pd.DataFrame) -> pd.DataFrame:
     rows = []
     merged = v3_summary.merge(
@@ -257,6 +446,21 @@ def _paired(paired: pd.DataFrame, scenario: str, kpi_name: str, baseline: str) -
 
 def _pct(value: float) -> str:
     return f"{100.0 * value:.1f}%"
+
+
+def _optional_csv(name: str) -> pd.DataFrame | None:
+    path = OUT / name
+    return pd.read_csv(path) if path.exists() else None
+
+
+def _kpi_text(value: float, kpi_name: str) -> str:
+    if value != value:
+        return "—"
+    if kpi_name in ("spoilage_rate", "peak_share"):
+        return f"{100.0 * value:.2f}%"
+    if kpi_name == "cost_per_tonne_lkr":
+        return f"{value:.1f}"
+    return f"{value:.2f}"
 
 
 def build_report(
@@ -501,6 +705,70 @@ def build_report(
     add("\nA FAIL is a FAIL: no threshold was moved and no parameter was tuned after "
         "the first v3 run. Thresholds were fixed in `PREREG_v3.md`.")
 
+    # -- specific-heat bug fix --------------------------------------------
+    add("\n## Specific-heat correction (2026-12-06): old against new\n")
+    add(
+        "A transcription error was found in WP7's table: the banana row held 3.56 "
+        "kJ/(kg K), which is the pomegranate value in the same table; the correct "
+        "value is 3.35. Papaya and okra are absent from that table, so both are now "
+        "Siebel ESTIMATEs, and papaya is checked against its measured pulp range. "
+        "This is a data-entry fix, not a result-driven change: no target, threshold "
+        "or other parameter changed, and every run was regenerated "
+        "(`PREREG_v3.md` Amendment 2).\n"
+    )
+    add(
+        "**One method statement for all four crops.** The value is the unfrozen "
+        "(above-freezing) specific heat at storage temperature, applied as a constant. "
+        "Banana 3.35 and tomato 3.98 are measured table values (ASHRAE *Thermal "
+        "Properties of Foods* Table 3 as tabulated by UW-Madison Extension); papaya "
+        "3.79 and okra 3.84 are ESTIMATEs from Siebel's formula cp = 3.35 w + 0.84, "
+        "with w from USDA FoodData Central (0.881 and 0.896). The formula returns "
+        "3.35 for banana (w = 0.749) and 4.01 for tomato (w = 0.945, 0.7% above the "
+        "measured 3.98), which is the consistency check. Measured papaya pulp is "
+        "3.02-3.73 kJ/(kg K) (Espinoza-Guevara et al. 2010).\n"
+    )
+    add(
+        "Footnote on printings: ASHRAE's unfrozen composition table in some "
+        "printings lists banana 3.56 and pomegranate 3.70, while the UW-Madison "
+        "tabulation cited by the brief lists 3.35 and 3.56. This report adopts the "
+        "tabulation named in the brief; the 0.21 difference is 6%, inside the "
+        "+/-15% sensitivity below.\n"
+    )
+    cp_hyp = _optional_csv("cp_fix_hypotheses.csv")
+    cp_tests = _optional_csv("cp_fix_tests.csv")
+    if cp_hyp is not None:
+        add("### Hypotheses: measured value and verdict, before and after\n")
+        add("| # | Hypothesis | Old measured | New measured | Old | New |")
+        add("| --- | --- | --- | --- | --- | --- |")
+        changed: list[str] = []
+        for row in cp_hyp.itertuples():
+            if row.old_verdict != row.new_verdict:
+                changed.append(row.id)
+            add(
+                f"| {row.id} | {row.hypothesis} | {row.old_measured} | "
+                f"{row.new_measured} | {row.old_verdict} | {row.new_verdict} |"
+            )
+        if changed:
+            add(f"\n**Verdicts changed: {', '.join(changed)}.**")
+        else:
+            add("\n**Verdicts changed: none.** Every hypothesis passes or fails exactly "
+                "as before the correction.")
+    if cp_tests is not None:
+        add("\n### T1 and T2 headline numbers, before -> after\n")
+        add("| Test | Scenario | Metric | P0m old -> new | P0s old -> new | P4 old -> new | Delta old -> new |")
+        add("| --- | --- | --- | --- | --- | --- | --- |")
+        for row in cp_tests.itertuples():
+            add(
+                f"| {row.test} | {row.scenario} | {row.metric} | "
+                f"{_kpi_text(row.old_p0m, row.kpi)} -> {_kpi_text(row.new_p0m, row.kpi)} | "
+                f"{_kpi_text(row.old_p0s, row.kpi)} -> {_kpi_text(row.new_p0s, row.kpi)} | "
+                f"{_kpi_text(row.old_p4, row.kpi)} -> {_kpi_text(row.new_p4, row.kpi)} | "
+                f"{row.old_delta_pct:+.2f}% -> {row.new_delta_pct:+.2f}% |"
+            )
+    if cp_hyp is None or cp_tests is None:
+        add("\n(Old-against-new CSVs are not present: run "
+            "`python scripts/cp_fix_compare.py`.)")
+
     # -- v2 vs v3 ---------------------------------------------------------
     add("\n## v2 and v3 side by side (WP6 ceiling, WP7 product mass)\n")
     add("| Scenario | Policy | KPI | v2 | v3 | Change |")
@@ -629,6 +897,53 @@ def build_report(
         "number is the empty-room lower bound. Any benefit of tariff-aware coasting "
         "has to survive the lean-stock row to be worth claiming.")
 
+    # -- specific-heat sensitivity ----------------------------------------
+    cp = _optional_csv("cp_sensitivity.csv")
+    add("\n## Specific-heat sensitivity (P4 against P0s)\n")
+    if cp is None or not len(cp):
+        add("No specific-heat sensitivity CSV.\n")
+    else:
+        add("All four specific heats at -15% and +15%, and papaya at the ends of "
+            "its measured range, scenarios B and B-stress, 10 seeds, paired per "
+            "seed. Only the specific heats change.\n")
+        add("| Scenario | Case | KPI | P0s | P4 | P4 - P0s (95% CI) | Relative |")
+        add("| --- | --- | --- | --- | --- | --- | --- |")
+        for scenario in ("B", "B-stress"):
+            for case in ("all -15%", "all +15%", "papaya 3.0", "papaya 3.7"):
+                for kpi_name in (
+                    "spoilage_rate",
+                    "batch_hours_out_band",
+                    "cost_per_tonne_lkr",
+                ):
+                    row = cp[
+                        (cp.scenario == scenario)
+                        & (cp.case == case)
+                        & (cp.kpi == kpi_name)
+                    ]
+                    if not len(row):
+                        continue
+                    item = row.iloc[0]
+                    relative = (
+                        "—"
+                        if item.relative_change != item.relative_change
+                        else f"{100.0 * item.relative_change:+.2f}%"
+                    )
+                    add(
+                        f"| {scenario} | {case} | {kpi_name} | "
+                        f"{_kpi_text(item.p0_mean, kpi_name)} | "
+                        f"{_kpi_text(item.p4_mean, kpi_name)} | "
+                        f"{_kpi_text(item.diff_mean, kpi_name)} "
+                        f"({_kpi_text(item.diff_ci_low, kpi_name)} to "
+                        f"{_kpi_text(item.diff_ci_high, kpi_name)}) | "
+                        f"{relative} |"
+                    )
+        add("\nWhat moves: cost per tonne (by up to about 1% in B and 1.3% in "
+            "B-stress across the +/-15% band) and energy. What does not: spoilage, "
+            "which is identical at this precision in both scenarios, and the "
+            "out-of-band count, which is at or near zero. The sign of every "
+            "spoilage and cost difference is unchanged across the four cases, so no "
+            "conclusion depends on the specific heats.")
+
     # -- capacity ----------------------------------------------------------
     add("\n## What would have to be true: thermal mass against the tariff ratio\n")
     add("Scenario B, sensitivity only (never a shipped default): the room's thermal "
@@ -674,7 +989,14 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="rewrite RESULTS.md from the CSVs already in results/v3 (no engine runs)",
     )
+    parser.add_argument(
+        "--jobs",
+        type=int,
+        default=0,
+        help="worker processes (default: min(12, CPU count); 1 = serial)",
+    )
     args = parser.parse_args(argv)
+    jobs = args.jobs if args.jobs > 0 else min(12, os.cpu_count() or 1)
 
     config = v3_config()
     seeds = tuple(int(seed) for seed in config.get("sim.seeds"))
@@ -699,7 +1021,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     print(f"v3 grid: {len(SCENARIOS)} scenarios x {len(policies.POLICY_ORDER)} policies x {len(seeds)} seeds", flush=True)
-    per_seed_rows, detection_rows = run_grid(config, SCENARIOS, seeds)
+    per_seed_rows, detection_rows = run_grid(config, SCENARIOS, seeds, jobs=jobs)
     per_seed = pd.DataFrame(per_seed_rows)
     per_seed.to_csv(OUT / "per_seed.csv", index=False)
 
@@ -714,7 +1036,7 @@ def main(argv: list[str] | None = None) -> int:
 
     print("v2 arm (A, B, B-stress)", flush=True)
     v2 = v2_config()
-    v2_rows, _ = run_grid(v2, V2_ARM_SCENARIOS, seeds)
+    v2_rows, _ = run_grid(v2, V2_ARM_SCENARIOS, seeds, jobs=jobs)
     v2_frame = pd.DataFrame(v2_rows)
     v2_frame = v2_frame[v2_frame.policy.isin(V2_ARM_POLICIES)]
     v2_summary = summarise(v2_frame, confidence)
@@ -726,11 +1048,14 @@ def main(argv: list[str] | None = None) -> int:
         capacity = pd.DataFrame()
     else:
         print("capacity x tariff sweep", flush=True)
-        capacity = run_capacity_sweep(config)
+        capacity = run_capacity_parallel(config, jobs)
         capacity.to_csv(OUT / "capacity_tariff.csv", index=False)
         print("occupancy sensitivity", flush=True)
         occupancy = run_occupancy(config, confidence)
         occupancy.to_csv(OUT / "occupancy.csv", index=False)
+        print("specific-heat sensitivity", flush=True)
+        cp_sensitivity = run_cp_sensitivity(config, jobs)
+        cp_sensitivity.to_csv(OUT / "cp_sensitivity.csv", index=False)
 
     if occupancy.empty:
         occupancy = pd.DataFrame(

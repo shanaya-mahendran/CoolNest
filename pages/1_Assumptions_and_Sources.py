@@ -18,12 +18,14 @@ ui.banner(scenario, seed, policy)
 
 rows = registry_rows(config)
 assumption_rows = [row for row in rows if row["tag"] == "ASSUMPTION"]
+estimate_rows = [row for row in rows if row["tag"] == "ESTIMATE"]
 source_rows = [row for row in rows if row["tag"] == "SOURCE"]
 
-columns = st.columns(3)
+columns = st.columns(4)
 columns[0].metric("Parameters", len(rows))
 columns[1].metric("ASSUMPTION", len(assumption_rows))
-columns[2].metric("SOURCE", len(source_rows))
+columns[2].metric("ESTIMATE", len(estimate_rows))
+columns[3].metric("SOURCE", len(source_rows))
 
 st.write("")
 frozen = bool(config.get("calibration.frozen"))
@@ -43,6 +45,15 @@ st.write("")
 st.markdown("## ASSUMPTIONs (listed first)")
 st.dataframe(
     pd.DataFrame(assumption_rows),
+    hide_index=True,
+    width="stretch",
+    column_order=("parameter", "value", "unit", "tag", "reference / note"),
+)
+
+st.write("")
+st.markdown("## ESTIMATEs (computed; method named)")
+st.dataframe(
+    pd.DataFrame(estimate_rows),
     hide_index=True,
     width="stretch",
     column_order=("parameter", "value", "unit", "tag", "reference / note"),

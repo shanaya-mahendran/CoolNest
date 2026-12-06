@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from params import ConfigError, load_config, registry_rows
+from params import VALID_TAGS, ConfigError, load_config, registry_rows
 
 
 def _write(tmp_path, text):
@@ -17,12 +17,14 @@ def test_real_config_loads_with_every_value_tagged():
     config = load_config()
     assert config.registry, "config must hold tagged parameters"
     for param in config.registry:
-        assert param.tag in ("SOURCE", "ASSUMPTION")
+        assert param.tag in VALID_TAGS
         assert param.unit
         if param.tag == "SOURCE":
             assert param.ref and param.ref.strip()
-        else:
+        elif param.tag == "ASSUMPTION":
             assert param.note and param.note.strip()
+        else:  # ESTIMATE: the method and its inputs must be named
+            assert param.ref and param.ref.strip()
 
 
 def test_assumptions_are_listed_first():
@@ -63,6 +65,16 @@ def test_rejects_unknown_tag(tmp_path):
     path = _write(tmp_path, "sim:\n  tick_h: {value: 0.25, unit: h, tag: GUESS}\n")
     with pytest.raises(ConfigError, match="untagged"):
         load_config(path)
+
+
+def test_v3_overlay_specific_heats_match_the_base_registry():
+    """The overlay repeats the four c_p values; a divergence is a silent bug."""
+    base = load_config()
+    v3 = load_config(v3=True)
+    for crop in ("banana", "papaya", "tomato", "okra"):
+        path = f"v3.product_thermal_mass.{crop}_cp"
+        assert v3.get(path) == base.get(path), path
+        assert v3.get(path) > 0
 
 
 def test_rejects_missing_unit(tmp_path):

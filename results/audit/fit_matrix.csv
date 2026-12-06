@@ -1,0 +1,6 @@
+root_cause,feature,metric,scenario,baseline_policy,coolnest_policy,baseline,coolnest,diff,ci_low,ci_high,relative,verdict,note
+No batch shelf-life visibility,Per-batch damage and remaining life (belief/truth split),spoilage_rate,A,P0,P4,0.10881762733675822,0.10236784879587527,-0.006449778540882964,-0.008867417409258053,-0.0040321396725078755,-0.05927144984445228,shown,
+FIFO dispatch ignores which batch is oldest,FEFO picking and urgency-aware slotting (P1),spoilage_rate,A,P0,P1,0.10881762733675822,0.10293181804435596,-0.005885809292402266,-0.00822391818852115,-0.0035477003962833815,-0.05408874863800729,shown,the isolated slotting+picking effect
+Mixed storage in one room,Compatibility filter: P0s against mixed storage P0m,batch_hours_out_band,A,P0m,P0,1857.9625,62.925,-1795.0375,-2249.281600878694,-1340.7933991213056,-0.9661322550912625,shown,negative diff means the filter removes exposure
+Fixed setpoint versus time-of-use tariff,Agent cooling and price rule,cost_per_tonne_lkr,B-stress,P0,P4,297.46558295787037,282.3669500734833,-15.098632884386948,-17.891969540282318,-12.305296228491578,-0.050757579193709094,shown,
+Sensor failures hiding a problem,Validation layer and estimator (P4 vs P4nv),batch_hours_out_band,F,P4nv,P4,29.3125,2.75,-26.5625,-35.67304648280937,-17.451953517190635,-0.906183368869936,shown,
