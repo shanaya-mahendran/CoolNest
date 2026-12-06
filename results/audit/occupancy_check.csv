@@ -1,0 +1,13 @@
+occupancy,throughput_factor,scenario,policy,kpi,mean,n_seeds
+occ_0.5,0.5,B-stress,P0,cost_per_tonne_lkr,616.3673681423122,5
+occ_0.5,0.5,B-stress,P0,kwh_per_tonne,20.123055965652362,5
+occ_0.5,0.5,B-stress,P0,spoilage_rate,0.0491030875911837,5
+occ_0.5,0.5,B-stress,P4,cost_per_tonne_lkr,597.2193013181818,5
+occ_0.5,0.5,B-stress,P4,kwh_per_tonne,20.475700166909807,5
+occ_0.5,0.5,B-stress,P4,spoilage_rate,0.04499675592329046,5
+occ_1,1.0,B-stress,P0,cost_per_tonne_lkr,300.32108744500835,5
+occ_1,1.0,B-stress,P0,kwh_per_tonne,9.840064420478896,5
+occ_1,1.0,B-stress,P0,spoilage_rate,0.043481795308828175,5
+occ_1,1.0,B-stress,P4,cost_per_tonne_lkr,284.71438260324146,5
+occ_1,1.0,B-stress,P4,kwh_per_tonne,9.963192644938038,5
+occ_1,1.0,B-stress,P4,spoilage_rate,0.03204790473698407,5
