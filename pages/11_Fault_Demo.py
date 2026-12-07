@@ -24,7 +24,8 @@ st.markdown("# Fault Demo — what a broken sensor costs")
 st.caption(
     "Scenario F is layout A with a 0.15 °C noise floor and, in every zone, one dropout "
     "(6 h), one stuck reading (4 h) and one spike window (12 h, 2 % of ticks, ±1 °C). "
-    "All four policies see exactly the same faults and the same arrivals."
+    "All four policies see exactly the same faults and the same arrivals. Sensors: "
+    "perfect readings (noise 0) in scenarios A-E; noise and faults only in scenario F."
 )
 ui.banner(scenario, seed, policy)
 

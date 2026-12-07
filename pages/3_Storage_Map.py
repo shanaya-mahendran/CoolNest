@@ -18,6 +18,11 @@ scenario, seed, policy = ui.sidebar()
 st.markdown("# Storage Map")
 st.caption("Where risk sits, which slots are blocked and where the next batch should go.")
 ui.banner(scenario, seed, policy)
+st.caption(
+    "Rooms hold near their band floor by design: cooling stops at the residents' "
+    "minimum temperature, and the zero-excursion result depends on rooms whose bands "
+    "sit inside the crop bands."
+)
 
 state = ui.get_state(scenario, policy, seed, config.config_hash)
 comparison_policy = "P4" if policy != "P4" else "P0"

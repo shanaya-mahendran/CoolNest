@@ -35,7 +35,21 @@ if st.session_state.get("live_key") != session_key:
     st.session_state["live_key"] = session_key
     st.session_state["live_receipt"] = None
     st.session_state["live_order_preview"] = None
+    st.session_state["live_effect"] = None
 session: LiveSession = st.session_state["live"]
+
+# P0s override rate from the v3 summary CSV; the live rate uses ticks elapsed here.
+summary_csv = ui.load_results("summary.csv")
+ticks_per_run = int(config.get("sim.days")) * 24.0 / float(config.get("sim.tick_h"))
+p0_overrides = None
+if summary_csv is not None:
+    match = summary_csv[
+        (summary_csv["scenario"] == scenario)
+        & (summary_csv["policy"] == "P0")
+        & (summary_csv["kpi"] == "overrides")
+    ]
+    if len(match):
+        p0_overrides = float(match["mean"].iloc[0])
 
 # -- controls first, so the clock drawn below is always the post-step time --
 st.write("")
@@ -52,6 +66,7 @@ if buttons[4].button("Restart this seed", width="stretch"):
     st.session_state["live"] = LiveSession(config, scenario, int(seed), policy)
     st.session_state["live_receipt"] = None
     st.session_state["live_order_preview"] = None
+    st.session_state["live_effect"] = None
     st.rerun()
 buttons[5].caption("One tick is one 15-minute engine step.")
 
@@ -168,8 +183,13 @@ for column, (label, value, delta, accent) in zip(
         ),
         (
             "Safety overrides",
-            f"{summary['overrides']:.0f}",
-            f"{summary['spoiled_kg']:,.0f} kg spoiled so far",
+            f"{summary['overrides']:.0f} ({100.0 * summary['overrides'] / max(1, session.tick + 1):.1f}%)",
+            (
+                f"P0s {p0_overrides:.0f} ({100.0 * p0_overrides / ticks_per_run:.1f}%)"
+                if p0_overrides is not None
+                else "P0s mean unavailable"
+            )
+            + f"; {summary['spoiled_kg']:,.0f} kg spoiled",
             ui.COLOURS["critical"] if summary["spoiled_kg"] else ui.COLOURS["safe"],
         ),
     ),
@@ -177,6 +197,15 @@ for column, (label, value, delta, accent) in zip(
     column.markdown(
         ui.kpi_card(label, value, delta, accent=accent), unsafe_allow_html=True
     )
+
+st.caption(
+    "Safety overrides are the share of engine ticks where a batch is near its damage "
+    "limit or a zone is near its band top; every stage then runs regardless of price. "
+    "The percentage is of ticks elapsed in this session; the P0s figure is the 20-seed "
+    "mean from results/v3/summary.csv."
+)
+if st.session_state.get("live_effect"):
+    st.info(st.session_state["live_effect"])
 
 st.write("")
 st.markdown("## Register a receipt")
@@ -200,6 +229,7 @@ with st.form("live-register"):
     register_pressed = st.form_submit_button("Predict life and suggest a slot", type="primary")
 
 if register_pressed:
+    st.session_state["live_effect"] = None
     st.session_state["live_receipt"] = session.register(
         crop_choice, float(kg), int(ripeness), float(harvest)
     )
@@ -226,12 +256,20 @@ if receipt is not None:
             else "Accept: leave it on the staging lane"
         )
         if accept.button(accept_label, type="primary", key="live-accept"):
+            slot = receipt.suggested_slot
+            if slot:
+                zone = session.state.zones[session.state.slots[slot].zone_id]
+                temperature = zone.temp_c
+            else:
+                temperature = session.ambient_c
+            predicted = receipt.predicted_life_h
             session.accept(receipt)
-            st.session_state["live_receipt"] = None
-            st.success(
-                f"{receipt.id} staged. The engine slots it on the next tick and will log "
-                "the slot it chose."
+            st.session_state["live_effect"] = (
+                f"effect on the run: {receipt.id} enters {slot or 'the staging lane'} "
+                f"at {temperature:.1f} °C on the next tick; predicted life "
+                f"{predicted:.1f} h. KPIs move only when the engine steps."
             )
+            st.session_state["live_receipt"] = None
             st.rerun()
         with reject.expander("Override the slot (a reason is required)"):
             options = session.free_slot_ids()
@@ -242,17 +280,22 @@ if receipt is not None:
                     placeholder="for example: buyer collection from this door at 06:00",
                 )
                 if st.button("Override with this reason", key="live-ovr-go"):
+                    previous_life = receipt.predicted_life_h
                     try:
                         session.override(receipt, wanted, why)
                     except ValueError as error:
                         st.error(str(error))
                     else:
-                        st.session_state["live_receipt"] = None
-                        st.warning(
-                            f"{receipt.id} placed in {wanted} by override. That bypasses "
-                            "the hard filter, so the guardrail counts any exposure it "
-                            "causes."
+                        zone = session.state.zones[session.state.slots[wanted].zone_id]
+                        st.session_state["live_effect"] = (
+                            f"effect on the run: predicted life "
+                            f"{receipt.predicted_life_h:.1f} h vs {previous_life:.1f} h at "
+                            f"the suggested slot "
+                            f"({receipt.predicted_life_h - previous_life:+.1f} h); "
+                            f"{receipt.id} stored in {wanted} at {zone.temp_c:.1f} °C. "
+                            "The guardrail counts any exposure this causes."
                         )
+                        st.session_state["live_receipt"] = None
                         st.rerun()
             else:
                 st.caption("No free slot in any room.")

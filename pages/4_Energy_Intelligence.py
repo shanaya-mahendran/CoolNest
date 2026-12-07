@@ -14,11 +14,20 @@ import ui
 
 ui.page_setup("Energy Intelligence")
 config = ui.get_config()
+# First visit lands on B: the flat-tariff scenarios cannot show tariff-aware cooling.
+if not st.session_state.get("energy_default_done"):
+    st.session_state["scenario"] = "B"
+    st.session_state["energy_default_done"] = True
 scenario, seed, policy = ui.sidebar()
 
 st.markdown("# Energy Intelligence")
 st.caption("When power is bought, which stages run, and why the agents switch.")
 ui.banner(scenario, seed, policy)
+st.caption(
+    "Rooms hold near their band floor by design: cooling stops at the residents' "
+    "minimum temperature. The zero-excursion result therefore depends on rooms whose "
+    "bands sit inside the crop bands."
+)
 
 run = ui.get_run(scenario, policy, seed, config.config_hash)
 baseline = ui.get_run(scenario, "P0", seed, config.config_hash)

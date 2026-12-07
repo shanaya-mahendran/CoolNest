@@ -16,7 +16,36 @@ config = ui.get_config()
 scenario, seed, policy = ui.sidebar()
 
 st.markdown("# Dashboard")
-st.caption("The command centre: five numbers, the coldest problem and the next action.")
+st.caption("The command centre: six numbers, the coldest problem and the next action.")
+
+# The thesis is computed from the v3 summary CSV, never typed in.
+summary_csv = ui.load_results("summary.csv")
+if summary_csv is not None:
+    def _csv_mean(name: str, key: str, kpi_name: str) -> float | None:
+        match = summary_csv[
+            (summary_csv["scenario"] == name)
+            & (summary_csv["policy"] == key)
+            & (summary_csv["kpi"] == kpi_name)
+        ]
+        return float(match["mean"].iloc[0]) if len(match) else None
+
+    p0_guard = _csv_mean("A", "P0", "batch_hours_out_band")
+    p4_guard = _csv_mean("A", "P4", "batch_hours_out_band")
+    p0_cost = _csv_mean("A", "P0", "cost_per_tonne_lkr")
+    p4_cost = _csv_mean("A", "P4", "cost_per_tonne_lkr")
+    if None not in (p0_guard, p4_guard, p0_cost, p4_cost):
+        premium = (p4_cost - p0_cost) / p0_cost * 100.0
+        st.markdown(
+            f"**A safety-first controller:** excursions cut from {p0_guard:,.1f} to "
+            f"{p4_guard:,.1f} batch-hours at a {premium:,.1f}% cost-per-tonne premium "
+            "(scenario A, flat tariff); spoilage and tariff gains are small."
+        )
+
+if scenario == "A":
+    st.caption(
+        "Scenario A has a flat tariff, so tariff-aware cooling cannot show here: "
+        "see Energy (scenario B)."
+    )
 ui.banner(scenario, seed, policy)
 
 scenario_object = build_scenario(scenario, config)
@@ -34,30 +63,28 @@ values = run["kpis"]
 base = baseline["kpis"]
 days = float(config.get("sim.days"))
 
-hot_zone = max(run["final_temps"], key=run["final_temps"].get) if run["final_temps"] else ""
-hot_temp = run["final_temps"].get(hot_zone, float("nan"))
 at_risk = ui.batches_at_risk(run)
 at_risk_base = ui.batches_at_risk(baseline)
 
-columns = st.columns(5)
+columns = st.columns(6)
 cards = [
     (
-        "Tonnes received",
-        f"{values['received_kg'] / 1000.0:,.1f} t",
-        f"P0 {base['received_kg'] / 1000.0:,.1f} t (same seed)",
-        ui.COLOURS["forest700"],
-    ),
-    (
-        "Batches at risk",
-        f"{at_risk}",
-        f"P0 {at_risk_base} (remaining life under 30%)",
-        ui.COLOURS["critical"] if at_risk else ui.COLOURS["safe"],
-    ),
-    (
-        "Hottest zone",
-        f"{hot_temp:.1f} °C",
-        f"{hot_zone} {bands.get(hot_zone, (0, 0, ''))[2]} (P0 {baseline['final_temps'].get(hot_zone, float('nan')):.1f} °C)",
+        "Out-of-band batch-hours (guardrail)",
+        f"{values['batch_hours_out_band']:,.0f}",
+        f"P0s {base['batch_hours_out_band']:,.0f} batch-h",
         ui.COLOURS["arctic500"],
+    ),
+    (
+        "Spoiled kg",
+        f"{values['spoiled_kg']:,.0f} kg",
+        f"P0s {base['spoiled_kg']:,.0f} kg",
+        ui.COLOURS["critical"] if values["spoiled_kg"] else ui.COLOURS["safe"],
+    ),
+    (
+        "Unmet kg",
+        f"{values['unmet_kg']:,.0f} kg",
+        f"P0s {base['unmet_kg']:,.0f} kg",
+        ui.COLOURS["forest900"],
     ),
     (
         "Energy per day",
@@ -70,6 +97,12 @@ cards = [
         ui.format_lkr(values["cost_lkr"] / days),
         f"P0 {ui.format_lkr(base['cost_lkr'] / days)}",
         ui.COLOURS["forest900"],
+    ),
+    (
+        "Batches at risk",
+        f"{at_risk}",
+        f"P0 {at_risk_base} (remaining life under 30%)",
+        ui.COLOURS["critical"] if at_risk else ui.COLOURS["safe"],
     ),
 ]
 for column, (label, value, delta, accent) in zip(columns, cards):
@@ -181,8 +214,17 @@ with left:
         st.caption("No batches remain at the end of this run; try another seed.")
 
 with right:
-    st.markdown("## Decision Centre")
-    st.caption("Every card has a reason. Accept or Override writes to this session's action log.")
+    st.markdown("## Recommendations (logged for audit)")
+    st.caption(
+        "These recommendations are logged for audit only: they do not change the run. "
+        "Accept and Override in the Live Room change the engine."
+    )
+    logged = st.session_state.get("actions", [])
+    st.markdown(f"Actions logged this session: **{len(logged)}**")
+    st.page_link(
+        "pages/7_Live_Room.py",
+        label="Open the Live Room to Accept or Override (changes the engine)",
+    )
 
     cards_to_show: list[tuple[str, str, str]] = []
     critical_batches = sorted(
@@ -257,21 +299,21 @@ with right:
         )
         accept, override = st.columns(2)
         key_base = f"{level}-{title}"
-        if accept.button("Accept", key=f"accept-{key_base}", width="stretch"):
+        if accept.button("Log accept", key=f"accept-{key_base}", width="stretch"):
             st.session_state.setdefault("actions", []).append(
                 {"action": "accept", "card": title, "role": st.session_state.get("role", "Reviewer")}
             )
-            st.toast("Acceptance added to the session action log.")
+            st.toast("Logged for audit; the run did not change.")
         reason = override.selectbox(
             "Override reason",
             ["Buyer request", "Quality check", "Space", "Other"],
             key=f"reason-{key_base}",
         )
-        if override.button("Override…", key=f"override-{key_base}", width="stretch"):
+        if override.button("Log override…", key=f"override-{key_base}", width="stretch"):
             st.session_state.setdefault("actions", []).append(
                 {"action": f"override ({reason})", "card": title, "role": st.session_state.get("role", "Reviewer")}
             )
-            st.toast("Override and reason added to the session action log.")
+            st.toast("Logged for audit; the run did not change.")
 
 st.write("")
 with st.expander("Session action log (UI only, not the simulator event log)"):
@@ -279,7 +321,10 @@ with st.expander("Session action log (UI only, not the simulator event log)"):
     if actions:
         st.dataframe(pd.DataFrame(actions), width="stretch")
     else:
-        st.caption("No Accept or Override yet. Actions here are UI decisions; KPIs never read them.")
+        st.caption(
+            "No action logged yet. These are UI decisions for the audit trail; KPIs "
+            "never read them."
+        )
 
 st.write("")
 low, high = st.columns([1, 1])
@@ -349,6 +394,16 @@ with high:
         ),
         unsafe_allow_html=True,
     )
+    ticks = int(config.get("sim.days")) * 24.0 / float(config.get("sim.tick_h"))
+    override_now = float(values["overrides"])
+    override_base = float(base["overrides"])
+    st.caption(
+        f"Safety overrides: {override_now:.0f} ({100.0 * override_now / ticks:.1f}% of "
+        f"{ticks:,.0f} ticks) vs P0s {override_base:.0f} "
+        f"({100.0 * override_base / ticks:.1f}%). An override is one tick where a batch "
+        "is near its damage limit or a zone is near its band top, so every cooling "
+        "stage runs regardless of price."
+    )
     st.caption(
         "Every value here is read from this run's event log, never typed in. "
         "Assumptions and sources are on the Assumptions page."
@@ -360,6 +415,11 @@ with high:
 # ---------------------------------------------------------------------------
 st.write("")
 st.markdown("## Zone status")
+if run.get("sensors") is None:
+    st.caption(
+        "Sensors: perfect readings (noise 0) in scenarios A-E; noise and faults only "
+        "in scenario F."
+    )
 zone_columns = st.columns(max(1, len(run["final_temps"])))
 for column, (zone_id, temperature) in zip(zone_columns, sorted(run["final_temps"].items())):
     low_band, high_band, _name = bands[zone_id]

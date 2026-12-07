@@ -12,9 +12,15 @@ exist is not a result.
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
 import streamlit as st
 
 import ui
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import cp_fix_compare as cfc  # noqa: E402  (the report's hypothesis formulas)
 
 ui.page_setup("Test Results")
 config = ui.get_config()
@@ -39,6 +45,31 @@ if summary is None:
         "v3 numbers; the page never fills a table from memory."
     )
     st.stop()
+
+if paired is not None and detection is not None:
+    hypotheses = cfc.hypotheses(summary, paired, detection)
+    passed = sum(1 for row in hypotheses if row["verdict"] == "PASS")
+    failed = len(hypotheses) - passed
+    st.markdown("## Hypotheses")
+    st.markdown(f"**{passed} pass, {failed} fail**")
+    st.dataframe(
+        [
+            {
+                "#": row["id"],
+                "Hypothesis": row["hypothesis"],
+                "Measured": row["measured"],
+                "Verdict": row["verdict"],
+            }
+            for row in hypotheses
+        ],
+        hide_index=True,
+        width="stretch",
+    )
+    st.caption(
+        "Measured values and verdicts are read from results/v3/summary.csv, "
+        "paired.csv and detection.csv; the formulas are the report's, in "
+        "scripts/cp_fix_compare.py."
+    )
 
 PERCENT = {"spoilage_rate", "peak_share"}
 KIND = {

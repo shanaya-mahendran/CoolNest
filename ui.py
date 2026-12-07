@@ -250,7 +250,7 @@ def zone_chip(zone_id: str, payload: dict, band: tuple[float, float], temp_c: fl
     elif status:
         colour, label = COLOURS["safe"], "sensor: ok"
     else:
-        colour, label = COLOURS["muted"], "no sensor model"
+        colour, label = COLOURS["muted"], "sensors: perfect (noise 0)"
     # Inline styles: the chip must not depend on a stylesheet rule being present.
     return (
         "<div style='background:#FFFFFF;border:1px solid #D5E0DB;"
