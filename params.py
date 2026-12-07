@@ -173,14 +173,16 @@ def load_config(
     config_path = Path(path) if path is not None else CONFIG_PATH
     if not config_path.exists():
         raise ConfigError(f"config file not found: {config_path}")
+    # v4 is v3 plus the v4 changes, so it applies the v3 overlay first and the
+    # v4 overlay on top. Applying only config_v4.yaml would leave every v3 flag
+    # off (coast ceiling, product mass, validation) and silently run v2.
+    overlay_paths: list[Path] = []
     if overlay is not None:
-        overlay_path = Path(overlay)
+        overlay_paths = [Path(overlay)]
     elif v4:
-        overlay_path = V4_OVERLAY_PATH
+        overlay_paths = [V3_OVERLAY_PATH, V4_OVERLAY_PATH]
     elif v3:
-        overlay_path = V3_OVERLAY_PATH
-    else:
-        overlay_path = None
+        overlay_paths = [V3_OVERLAY_PATH]
     text = config_path.read_text(encoding="utf-8")
     try:
         raw = yaml.safe_load(text)
@@ -189,7 +191,7 @@ def load_config(
     if not isinstance(raw, dict):
         raise ConfigError(f"config file must be a mapping: {config_path}")
     digest_source = text
-    if overlay_path is not None:
+    for overlay_path in overlay_paths:
         if not overlay_path.exists():
             raise ConfigError(f"overlay config not found: {overlay_path}")
         overlay_text = overlay_path.read_text(encoding="utf-8")
@@ -200,7 +202,7 @@ def load_config(
         if not isinstance(overlay_raw, dict):
             raise ConfigError(f"overlay config must be a mapping: {overlay_path}")
         _merge_raw(raw, overlay_raw)
-        digest_source = f"{text}\n# overlay {overlay_path.name}\n{overlay_text}"
+        digest_source = f"{digest_source}\n# overlay {overlay_path.name}\n{overlay_text}"
     registry: list[Param] = []
     _walk(raw, "", registry)
     if not registry:
