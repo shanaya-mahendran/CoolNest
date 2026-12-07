@@ -349,9 +349,10 @@ def stage1(config: Config, seeds: tuple[int, ...], jobs: int, log: list[str]) ->
         p0 = _mean(summary, scenario, "P0", "spoilage_rate") - base
         p4 = _mean(summary, scenario, "P4", "spoilage_rate") - base
         diff = _paired(paired, scenario, "spoilage_rate")
+        # share = (p0 - p4) / p0 = -diff / p0, so the interval flips with it.
         share = (p0 - p4) / p0 if p0 else float("nan")
-        low = diff["ci_low"] / p0 if p0 else float("nan")
-        high = diff["ci_high"] / p0 if p0 else float("nan")
+        low = -diff["ci_high"] / p0 if p0 else float("nan")
+        high = -diff["ci_low"] / p0 if p0 else float("nan")
         shared.append(
             {
                 "scenario": scenario,
