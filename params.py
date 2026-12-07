@@ -20,6 +20,7 @@ import yaml
 
 CONFIG_PATH = Path(__file__).resolve().parent / "config.yaml"
 V3_OVERLAY_PATH = Path(__file__).resolve().parent / "config_v3.yaml"
+V4_OVERLAY_PATH = Path(__file__).resolve().parent / "config_v4.yaml"
 
 VALID_TAGS = ("SOURCE", "ASSUMPTION", "ESTIMATE")
 _TAG_ORDER = {"ASSUMPTION": 0, "ESTIMATE": 1, "SOURCE": 2}
@@ -162,6 +163,7 @@ def load_config(
     path: str | Path | None = None,
     overlay: str | Path | None = None,
     v3: bool = False,
+    v4: bool = False,
 ) -> Config:
     """Load and fully validate config.yaml. Raises ConfigError, never defaults.
 
@@ -173,6 +175,8 @@ def load_config(
         raise ConfigError(f"config file not found: {config_path}")
     if overlay is not None:
         overlay_path = Path(overlay)
+    elif v4:
+        overlay_path = V4_OVERLAY_PATH
     elif v3:
         overlay_path = V3_OVERLAY_PATH
     else:

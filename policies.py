@@ -15,6 +15,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import agents
+import p5
 import slotting
 import thermal
 from model import State, Zone
@@ -28,6 +29,7 @@ P2 = "P2"
 P3 = "P3"
 P3H = "P3h"
 P4 = "P4"
+P5 = "P5"
 P4NV = "P4nv"
 
 POLICY_ORDER: tuple[str, ...] = (P0M, P0, P0F, P1, P1F, P2, P3, P3H, P4, P4NV)
@@ -198,9 +200,18 @@ COOLERS = {
     "price_threshold": cool_price_threshold,
     "agents_spread": cool_agents_spread,
     "agents_identical": cool_agents_identical,
+    "lookahead": p5.cool_lookahead,
 }
 
 POLICIES: dict[str, Policy] = {
+    P5: Policy(
+        key=P5,
+        label="P5 look-ahead scheduler",
+        slotting="fefo_rules",
+        picking="fefo",
+        cooling="lookahead",
+        validation=True,
+    ),
     P0M: Policy(P0M, POLICY_LABELS[P0M], "random_free", slotting.FIFO, "fixed_setpoint"),
     P0: Policy(P0, POLICY_LABELS[P0], "first_free", slotting.FIFO, "fixed_setpoint"),
     P0F: Policy(

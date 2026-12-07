@@ -179,11 +179,27 @@ class Simulator:
             raise ValueError("supply and demand crop mixes must each have positive mass")
         self.supply_probs = self.supply_probs / self.supply_probs.sum()
         self.demand_probs = self.demand_probs / self.demand_probs.sum()
+        # v4 sensitivity (b): drop okra and renormalise; batch count and mean kg
+        # are unchanged, so total arrivals kg/day is unchanged.
+        if bool(config.get("v4.sensitivity.no_okra")):
+            for index, name in enumerate(self.crop_names):
+                if name == "okra":
+                    self.supply_probs[index] = 0.0
+                    self.demand_probs[index] = 0.0
+            self.supply_probs = self.supply_probs / self.supply_probs.sum()
+            self.demand_probs = self.demand_probs / self.demand_probs.sum()
+        # v4 sensitivity (a): orders per crop are 95% of that crop's arrivals in kg.
+        if bool(config.get("v4.sensitivity.balanced_demand")):
+            self.order_rate_per_h = self.arrival_rate_per_h * 0.95
+            self.order_kg_range = self.arrival_kg_range
+            self.demand_probs = self.supply_probs.copy()
         self.ripeness_probs = np.array(
             [float(v) for v in config.get("arrivals.ripeness_probs")], dtype=float
         )
         self.ripeness_probs = self.ripeness_probs / self.ripeness_probs.sum()
         self.zones, self.slots, self.adjacency = self._build_network()
+        if bool(config.get("v4.band_rule.enabled")):
+            self._apply_band_rule(float(config.get("v4.band_rule.margin_c")))
         self.config_hash = config.config_hash
         # Measured zone means, one P0 reference pass per seed, shared by every
         # policy (the filter must read the room, not the nominal setpoint).
@@ -229,6 +245,24 @@ class Simulator:
             adjacency[slot.id] = neighbours
         return zones, slots, adjacency
 
+    def _apply_band_rule(self, margin_c: float) -> None:
+        """v4: band = resident crops' safe-band intersection shrunk by margin at each edge."""
+        residents = {
+            ("A", "zone1"): ("okra",),
+            ("A", "zone2"): ("tomato", "papaya"),
+            ("A", "zone3"): ("banana",),
+            ("B", "zone1"): ("papaya", "tomato"),
+        }
+        for zone_id, zone in self.zones.items():
+            crops = residents.get((self.scenario.zone_set, zone_id))
+            if not crops:
+                continue
+            low = max(self.crops[name].safe_min_c for name in crops) + margin_c
+            high = min(self.crops[name].safe_max_c for name in crops) - margin_c
+            if low < high:
+                zone.band_min_c = float(low)
+                zone.band_max_c = float(high)
+
     # -- the run ---------------------------------------------------------
     def initial_state(self, realised: dict[str, float] | None = None) -> State:
         state = State(
@@ -247,6 +281,9 @@ class Simulator:
             for zone_id, mean_c in realised.items():
                 if zone_id in state.zones:
                     state.zones[zone_id].realised_mean_c = float(mean_c)
+        # v4 P5 needs the scenario's forecast offset; keep it on the state so the
+        # cooler sees exactly the scenario the run uses.
+        state.hot_offset_c = float(self.scenario.hot_offset_c)
         return state
 
     def zone_means(self, seed: int) -> dict[str, float]:
@@ -331,6 +368,11 @@ class Simulator:
         slotter = policies.slotter_for(policy)
         picker = policies.picker_for(policy)
         cooler = policies.cooler_for(policy)
+        if bool(self.config.get("v4.oracle_loss.enabled")):
+            # Metric counterfactual: ignore compatibility, store at the crop floor
+            # and dispatch FEFO for every policy.
+            slotter = slotting.slot_first_free
+            picker = slotting.pick_order_fefo
         rngs = make_rngs(seed)
         state = self.initial_state(realised)
         zones = state.zones
@@ -687,6 +729,11 @@ class Simulator:
                 else:
                     continue
                 crop_now = self.crops[batch.crop]
+                if bool(self.config.get("v4.oracle_loss.enabled")):
+                    # Oracle: every batch experiences its crop's band floor from
+                    # arrival, whatever room or staging lane it is in.
+                    temperature = float(crop_now.safe_min_c)
+                    believed_c = temperature
                 # Truth drives every KPI; the belief drives every decision (WP2).
                 batch.damage += shelflife.damage_increment(
                     crop_now, temperature, dt_h, self.life_scale

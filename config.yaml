@@ -272,3 +272,28 @@ v3:
   failsafe:
     stale_after_h: {value: 1.0, unit: h, tag: ASSUMPTION, note: "WP2: P0f treats a missing or unchanged reading older than this as a fault"}
     hold_stage: {value: 1, unit: stage, tag: ASSUMPTION, note: "WP2: P0f runs this many cooling stages while the reading is stale"}
+
+# ---------------------------------------------------------------------------
+# v4 flags (design iteration after v3). Every switch is OFF here; config_v4.yaml
+# is the overlay that turns the v4 arm on. PREREG_v4.md fixes each value before
+# the first v4 run. v3 results are never rewritten.
+# ---------------------------------------------------------------------------
+v4:
+  oracle_loss:
+    enabled: {value: false, unit: flag, tag: ASSUMPTION, note: "v4 metric: hold every batch at its crop band floor, same arrivals/orders, FEFO dispatch; analysis runs only"}
+  sensor:
+    spike_enabled: {value: false, unit: flag, tag: ASSUMPTION, note: "v4: single-tick spike check at 5 sigma of the sensor noise"}
+    spike_sigma: {value: 5.0, unit: sigma, tag: ASSUMPTION, note: "v4: threshold = spike_sigma x noise sigma = 0.75 C; Gaussian two-sided false-alarm probability 5.7e-7 per tick"}
+  band_rule:
+    enabled: {value: false, unit: flag, tag: ASSUMPTION, note: "v4: derive each room band from the resident crops' safe-band intersection, shrunk by margin_c at each edge"}
+    margin_c: {value: 0.3, unit: degC, tag: SOURCE, ref: "Round 1 proposal, section 3: 0.3 C safety margin"}
+  p5:
+    enabled: {value: false, unit: flag, tag: ASSUMPTION, note: "v4: P5 receding-horizon look-ahead cooling scheduler"}
+    horizon_h: {value: 24.0, unit: h, tag: ASSUMPTION, note: "v4 P5: plan over the next 24 h"}
+    replan_h: {value: 1.0, unit: h, tag: ASSUMPTION, note: "v4 P5: replan every hour, execute the first hour"}
+    margin_c: {value: 0.3, unit: degC, tag: SOURCE, ref: "Round 1 proposal, section 3: 0.3 C safety margin"}
+    ceiling_margin_c: {value: 0.3, unit: degC, tag: SOURCE, ref: "Round 1 proposal, section 3: stay 0.3 C below the band top"}
+    target_step_c: {value: 0.5, unit: degC, tag: ASSUMPTION, note: "v4 P5: candidate target grid step"}
+  sensitivity:
+    balanced_demand: {value: false, unit: flag, tag: ASSUMPTION, note: "v4 sensitivity (a): orders per crop = 95% of that crop's arrivals in kg"}
+    no_okra: {value: false, unit: flag, tag: ASSUMPTION, note: "v4 sensitivity (b): banana, papaya, tomato only; arrivals renormalised to the same total kg/day"}

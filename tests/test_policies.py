@@ -54,8 +54,9 @@ def test_p3_and_p3h_differ_only_in_cooling():
 
 
 def test_unknown_policy_fails_loudly():
+    # P5 exists as a v4 policy entry; use a key that is genuinely absent.
     with pytest.raises(KeyError):
-        policies.get_policy("P5")
+        policies.get_policy("P9")
 
 
 def test_every_policy_runs_through_the_same_engine(short_config):

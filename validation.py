@@ -180,6 +180,14 @@ class Validator:
                 self._residual_run[zone_id] = 0
             if self._residual_run[zone_id] >= self.residual_ticks:
                 checks.append("residual")
+            # v4: a single reading more than 5 sigma from the estimator is a
+            # spike. Under Gaussian noise the two-sided false-alarm probability
+            # is 5.7e-7 per tick, below 1e-6; ordinary model error is checked by
+            # the F false-alarm rate, not assumed away.
+            if bool(self.config.get("v4.sensor.spike_enabled")) and self.sigma > 0:
+                limit = float(self.config.get("v4.sensor.spike_sigma")) * self.sigma
+                if abs(value - predicted) > limit:
+                    checks.append("spike")
             self._previous[zone_id] = value
 
         newly_flagged = False

@@ -1,0 +1,27 @@
+# v4 arm overlay: v3 model + the v4 design changes, all behind flags.
+v3:
+  validation:
+    stuck_run_ticks:
+      value: 4
+      unit: ticks
+      tag: ASSUMPTION
+      note: "v4: 4 identical readings = 1 h, matching the detection window; at sigma 0.15 identical readings are essentially impossible"
+v4:
+  band_rule:
+    enabled:
+      value: true
+      unit: flag
+      tag: ASSUMPTION
+      note: "v4 run: room bands derived from the resident crops' safe bands minus 0.3 C at each edge"
+  sensor:
+    spike_enabled:
+      value: true
+      unit: flag
+      tag: ASSUMPTION
+      note: "v4 run: single-tick spike check at 5 sigma"
+  p5:
+    enabled:
+      value: true
+      unit: flag
+      tag: ASSUMPTION
+      note: "v4 run: P5 look-ahead scheduler available for the P5 comparison"
