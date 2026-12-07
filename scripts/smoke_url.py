@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -31,17 +32,18 @@ PAGES = (
 )
 
 
-def fetch(url: str, timeout: float) -> tuple[int, int]:
+def fetch(url: str, timeout: float) -> tuple[int, int, float]:
     request = urllib.request.Request(url, headers={"User-Agent": "coolnest-smoke/1.0"})
+    started = time.perf_counter()
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             body = response.read()
-            return response.status, len(body)
+            return response.status, len(body), time.perf_counter() - started
     except urllib.error.HTTPError as exc:
-        return exc.code, 0
+        return exc.code, 0, time.perf_counter() - started
     except urllib.error.URLError as exc:
         print(f"  !! {url} -> {exc.reason}")
-        return 0, 0
+        return 0, 0, time.perf_counter() - started
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -56,9 +58,12 @@ def main(argv: list[str] | None = None) -> int:
 
     failures = 0
     for name, url in checks:
-        status, size = fetch(url, args.timeout)
+        status, size, elapsed = fetch(url, args.timeout)
         ok = status == 200 and size > 0
-        print(f"{'ok  ' if ok else 'FAIL'} {name:26s} {status} {size:>8d} bytes")
+        print(
+            f"{'ok  ' if ok else 'FAIL'} {name:26s} {status} {size:>8d} bytes "
+            f"{elapsed:6.2f}s"
+        )
         if not ok:
             failures += 1
     print(f"\n{len(checks) - failures}/{len(checks)} checks passed")
