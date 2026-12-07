@@ -17,7 +17,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Regenerate every v3 number (about an hour: 8 scenarios x 9 policies x 20 seeds, plus
+Regenerate every v3 number (about an hour: 8 scenarios x 10 policies x 20 seeds, plus
 the v2 arm and two sweeps):
 
 ```bash
@@ -52,7 +52,7 @@ exactly. That test is the reason the v2 and v3 results can be compared at all.
 | `run_v3.py` | One-command v3 experiment and report |
 | `results/v2/` | The frozen v2 numbers |
 | `results/v3/` | The v3 numbers and `RESULTS.md` |
-| `app.py`, `pages/` | The Streamlit prototype, eleven pages |
+| `app.py`, `pages/` | The Streamlit prototype, twelve pages |
 | `PREREG_v3.md` | The pre-registration: parameters, thresholds, hypotheses |
 | `DECISIONS.md` | Every judgement call, dated, including the ones that changed |
 | `DEPLOY.md` | How to put it online |
@@ -60,7 +60,7 @@ exactly. That test is the reason the v2 and v3 results can be compared at all.
 
 ## Honesty notes
 
-- Six of the ten pre-registered hypotheses fail, and they are reported as failures.
+- Eight of the ten pre-registered hypotheses fail, and they are reported as failures.
 - The sensor model is synthetic; there is no field data behind any number here.
 - The spoilage gains over the baseline are small, and the report says why.
 - Every parameter is tagged SOURCE (with a citation) or ASSUMPTION (with a reason);

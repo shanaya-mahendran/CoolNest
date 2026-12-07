@@ -391,7 +391,7 @@ of the stored produce itself, <code>C = C_room + Σ kg·c_p</code>, with specifi
 from ASHRAE's table (WP7). The v2 room capacity is therefore a lower bound, and both
 models are produced by the same engine.</p>
 <p>This run grid: <b>{runs:,} engine runs</b> ({len(per_seed.kpi.unique())} KPIs each)
-across nine policies, eight scenarios and twenty seeds, plus two sensitivity sweeps.</p>
+across ten policies, eight scenarios and twenty seeds, plus two sensitivity sweeps.</p>
 
 <h2>3. Nature lens</h2>
 <p>The cooling decision is modelled on honeybee colonies, where no individual knows the
@@ -411,7 +411,7 @@ threshold is fixed by its physiology whereas ours is a tuned parameter. The natu
 supplies the mechanism — decentralised, graded, price-aware response — not the numbers.</p>
 
 <h2>4. Prototype and testing</h2>
-<p>The prototype is a Streamlit application with eleven pages: dashboard, assumptions
+<p>The prototype is a Streamlit application with twelve pages: dashboard, assumptions
 and sources, simulation lab, storage map, energy, inventory intake, shelf life, live
 room, test results, reports, settings, and a fault demo. The Live Room steps the real
 engine tick by tick with an operator who can register a receipt, accept or override the

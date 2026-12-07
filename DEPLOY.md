@@ -94,7 +94,7 @@ not, use **⋮ → Reboot app**.
 python scripts/smoke_url.py https://YOUR-APP.streamlit.app
 ```
 
-It checks the health endpoint, the root page and all eleven pages and prints
+It checks the health endpoint, the root page and all twelve pages and prints
 `ok`/`FAIL` per line. A 200 means the server answered and the page exists.
 Streamlit renders in the browser, so also open the link and click through the
 sidebar once.
