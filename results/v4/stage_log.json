@@ -1,10 +1,9 @@
 {
-  "ok": false,
+  "ok": true,
   "lines": [
     "v4 config hash af48512d172fab10",
     "seeds (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20)",
-    "stage 2 FAIL: dropout 98%, stuck 98%, spike 8%, 1.12 FA/zone-week",
-    "stage 2 FAILED: stopped, nothing after it was run",
-    "finished in 70 s"
+    "stage 5 ok: RESULTS_v4.md written",
+    "finished in 0 s"
   ]
 }

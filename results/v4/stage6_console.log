@@ -1,0 +1,9 @@
+v4 arm: 8 scenarios x 10 policies x 20 seeds, hash af48512d172fab10, 8 process(es)
+[stage 6] balanced_demand: 240 runs
+[stage 6] no_okra: 240 runs
+[stage 6] done in 100 s
+v4 config hash af48512d172fab10
+seeds (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20)
+stage 6 ok: both sensitivities written
+finished in 100 s
+EXIT=0

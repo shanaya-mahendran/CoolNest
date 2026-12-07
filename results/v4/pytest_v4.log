@@ -1,40 +1,4 @@
-........FF.............................................................. [ 51%]
+........................................................................ [ 51%]
 .....................................................................    [100%]
-================================== FAILURES ===================================
-______________ test_precomputed_payload_matches_a_live_run[A-P4] ______________
-
-scenario = 'A', policy = 'P4'
-
-    @pytest.mark.parametrize("scenario,policy", CACHED)
-    def test_precomputed_payload_matches_a_live_run(scenario, policy):
-        config = ui.get_config()
-        path = ROOT / "cache" / f"{scenario}_{policy}_1.pkl"
-        assert path.exists(), "cache/ is missing: run python scripts/precompute.py"
-    
-        stored = ui._precomputed(scenario, policy, 1, config.config_hash)
->       assert stored is not None, "cache file is stale; re-run scripts/precompute.py"
-E       AssertionError: cache file is stale; re-run scripts/precompute.py
-E       assert None is not None
-
-tests\test_app_cache.py:30: AssertionError
-______________ test_precomputed_payload_matches_a_live_run[F-P4] ______________
-
-scenario = 'F', policy = 'P4'
-
-    @pytest.mark.parametrize("scenario,policy", CACHED)
-    def test_precomputed_payload_matches_a_live_run(scenario, policy):
-        config = ui.get_config()
-        path = ROOT / "cache" / f"{scenario}_{policy}_1.pkl"
-        assert path.exists(), "cache/ is missing: run python scripts/precompute.py"
-    
-        stored = ui._precomputed(scenario, policy, 1, config.config_hash)
->       assert stored is not None, "cache file is stale; re-run scripts/precompute.py"
-E       AssertionError: cache file is stale; re-run scripts/precompute.py
-E       assert None is not None
-
-tests\test_app_cache.py:30: AssertionError
-=========================== short test summary info ===========================
-FAILED tests/test_app_cache.py::test_precomputed_payload_matches_a_live_run[A-P4]
-FAILED tests/test_app_cache.py::test_precomputed_payload_matches_a_live_run[F-P4]
-2 failed, 139 passed in 393.30s (0:06:33)
-EXIT=1
+141 passed in 84.61s (0:01:24)
+EXIT=0

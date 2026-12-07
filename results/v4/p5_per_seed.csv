@@ -1,0 +1,1801 @@
+scenario,policy,policy_label,seed,kpi,value
+B,P2,P2 price rule,1,spoilage_rate,0.032460870577727674
+B,P2,P2 price rule,1,kwh_per_tonne,10.359250520096541
+B,P2,P2 price rule,1,cost_per_tonne_lkr,266.9439545680401
+B,P2,P2 price rule,1,peak_share,0.15338882556466474
+B,P2,P2 price rule,1,batch_hours_out_band,0.0
+B,P2,P2 price rule,1,overrides,68.0
+B,P2,P2 price rule,1,stage_changes,315.0
+B,P2,P2 price rule,1,unmet_kg,1352.824495984477
+B,P2,P2 price rule,1,life_error_h,0.0
+B,P2,P2 price rule,1,spoilage_rate_after_arrival,0.032460870577727674
+B,P4,P4 CoolNest,1,spoilage_rate,0.027224357153171796
+B,P4,P4 CoolNest,1,kwh_per_tonne,10.708317751693873
+B,P4,P4 CoolNest,1,cost_per_tonne_lkr,276.2383059321345
+B,P4,P4 CoolNest,1,peak_share,0.16465695929327037
+B,P4,P4 CoolNest,1,batch_hours_out_band,0.0
+B,P4,P4 CoolNest,1,overrides,9.0
+B,P4,P4 CoolNest,1,stage_changes,549.0
+B,P4,P4 CoolNest,1,unmet_kg,1352.824495984477
+B,P4,P4 CoolNest,1,life_error_h,0.0
+B,P4,P4 CoolNest,1,spoilage_rate_after_arrival,0.027224357153171796
+B,P5,P5 look-ahead scheduler,1,spoilage_rate,0.032460870577727674
+B,P5,P5 look-ahead scheduler,1,kwh_per_tonne,10.439138397184264
+B,P5,P5 look-ahead scheduler,1,cost_per_tonne_lkr,278.0352409700717
+B,P5,P5 look-ahead scheduler,1,peak_share,0.17411168192641605
+B,P5,P5 look-ahead scheduler,1,batch_hours_out_band,0.0
+B,P5,P5 look-ahead scheduler,1,overrides,12.0
+B,P5,P5 look-ahead scheduler,1,stage_changes,260.0
+B,P5,P5 look-ahead scheduler,1,unmet_kg,1352.824495984477
+B,P5,P5 look-ahead scheduler,1,life_error_h,0.0
+B,P5,P5 look-ahead scheduler,1,spoilage_rate_after_arrival,0.032460870577727674
+B,P2,P2 price rule,2,spoilage_rate,0.027303080918586065
+B,P2,P2 price rule,2,kwh_per_tonne,9.327828900382409
+B,P2,P2 price rule,2,cost_per_tonne_lkr,240.7610667038785
+B,P2,P2 price rule,2,peak_share,0.16458621270390236
+B,P2,P2 price rule,2,batch_hours_out_band,0.0
+B,P2,P2 price rule,2,overrides,62.0
+B,P2,P2 price rule,2,stage_changes,281.0
+B,P2,P2 price rule,2,unmet_kg,0.0
+B,P2,P2 price rule,2,life_error_h,0.0
+B,P2,P2 price rule,2,spoilage_rate_after_arrival,0.027303080918586065
+B,P4,P4 CoolNest,2,spoilage_rate,0.02092579146667874
+B,P4,P4 CoolNest,2,kwh_per_tonne,9.595118640678287
+B,P4,P4 CoolNest,2,cost_per_tonne_lkr,245.68434867351746
+B,P4,P4 CoolNest,2,peak_share,0.1609761383954963
+B,P4,P4 CoolNest,2,batch_hours_out_band,0.0
+B,P4,P4 CoolNest,2,overrides,6.0
+B,P4,P4 CoolNest,2,stage_changes,523.0
+B,P4,P4 CoolNest,2,unmet_kg,0.0
+B,P4,P4 CoolNest,2,life_error_h,0.0
+B,P4,P4 CoolNest,2,spoilage_rate_after_arrival,0.02092579146667874
+B,P5,P5 look-ahead scheduler,2,spoilage_rate,0.022560955752079986
+B,P5,P5 look-ahead scheduler,2,kwh_per_tonne,9.344962309695283
+B,P5,P5 look-ahead scheduler,2,cost_per_tonne_lkr,248.871427689117
+B,P5,P5 look-ahead scheduler,2,peak_share,0.1737732345169827
+B,P5,P5 look-ahead scheduler,2,batch_hours_out_band,0.0
+B,P5,P5 look-ahead scheduler,2,overrides,9.0
+B,P5,P5 look-ahead scheduler,2,stage_changes,241.0
+B,P5,P5 look-ahead scheduler,2,unmet_kg,0.0
+B,P5,P5 look-ahead scheduler,2,life_error_h,0.0
+B,P5,P5 look-ahead scheduler,2,spoilage_rate_after_arrival,0.022560955752079986
+B,P2,P2 price rule,3,spoilage_rate,0.09671921541294216
+B,P2,P2 price rule,3,kwh_per_tonne,9.106152493546212
+B,P2,P2 price rule,3,cost_per_tonne_lkr,235.7255596137153
+B,P2,P2 price rule,3,peak_share,0.1659184564862043
+B,P2,P2 price rule,3,batch_hours_out_band,0.0
+B,P2,P2 price rule,3,overrides,56.0
+B,P2,P2 price rule,3,stage_changes,307.0
+B,P2,P2 price rule,3,unmet_kg,2482.200440040659
+B,P2,P2 price rule,3,life_error_h,0.0
+B,P2,P2 price rule,3,spoilage_rate_after_arrival,0.09671921541294216
+B,P4,P4 CoolNest,3,spoilage_rate,0.08480865039984556
+B,P4,P4 CoolNest,3,kwh_per_tonne,9.331072113238971
+B,P4,P4 CoolNest,3,cost_per_tonne_lkr,240.6735027467495
+B,P4,P4 CoolNest,3,peak_share,0.16701723346778646
+B,P4,P4 CoolNest,3,batch_hours_out_band,0.0
+B,P4,P4 CoolNest,3,overrides,19.0
+B,P4,P4 CoolNest,3,stage_changes,509.0
+B,P4,P4 CoolNest,3,unmet_kg,2482.200440040659
+B,P4,P4 CoolNest,3,life_error_h,0.0
+B,P4,P4 CoolNest,3,spoilage_rate_after_arrival,0.08480865039984556
+B,P5,P5 look-ahead scheduler,3,spoilage_rate,0.08480865039984554
+B,P5,P5 look-ahead scheduler,3,kwh_per_tonne,9.132377835339408
+B,P5,P5 look-ahead scheduler,3,cost_per_tonne_lkr,240.5827513786001
+B,P5,P5 look-ahead scheduler,3,peak_share,0.17247172499435554
+B,P5,P5 look-ahead scheduler,3,batch_hours_out_band,0.0
+B,P5,P5 look-ahead scheduler,3,overrides,18.0
+B,P5,P5 look-ahead scheduler,3,stage_changes,260.0
+B,P5,P5 look-ahead scheduler,3,unmet_kg,2482.200440040659
+B,P5,P5 look-ahead scheduler,3,life_error_h,0.0
+B,P5,P5 look-ahead scheduler,3,spoilage_rate_after_arrival,0.08480865039984554
+B,P2,P2 price rule,4,spoilage_rate,0.016766709261576532
+B,P2,P2 price rule,4,kwh_per_tonne,10.844091068979257
+B,P2,P2 price rule,4,cost_per_tonne_lkr,281.4518149697219
+B,P2,P2 price rule,4,peak_share,0.1646621256083631
+B,P2,P2 price rule,4,batch_hours_out_band,0.0
+B,P2,P2 price rule,4,overrides,69.0
+B,P2,P2 price rule,4,stage_changes,283.0
+B,P2,P2 price rule,4,unmet_kg,6131.147152070355
+B,P2,P2 price rule,4,life_error_h,0.0
+B,P2,P2 price rule,4,spoilage_rate_after_arrival,0.016766709261576532
+B,P4,P4 CoolNest,4,spoilage_rate,0.0
+B,P4,P4 CoolNest,4,kwh_per_tonne,11.050901325576241
+B,P4,P4 CoolNest,4,cost_per_tonne_lkr,283.0169029610939
+B,P4,P4 CoolNest,4,peak_share,0.15772506994059368
+B,P4,P4 CoolNest,4,batch_hours_out_band,0.0
+B,P4,P4 CoolNest,4,overrides,6.0
+B,P4,P4 CoolNest,4,stage_changes,517.0
+B,P4,P4 CoolNest,4,unmet_kg,6131.147152070355
+B,P4,P4 CoolNest,4,life_error_h,0.0
+B,P4,P4 CoolNest,4,spoilage_rate_after_arrival,0.0
+B,P5,P5 look-ahead scheduler,4,spoilage_rate,0.0
+B,P5,P5 look-ahead scheduler,4,kwh_per_tonne,10.845411587831519
+B,P5,P5 look-ahead scheduler,4,cost_per_tonne_lkr,287.8417143766202
+B,P5,P5 look-ahead scheduler,4,peak_share,0.17725182657985905
+B,P5,P5 look-ahead scheduler,4,batch_hours_out_band,0.0
+B,P5,P5 look-ahead scheduler,4,overrides,11.0
+B,P5,P5 look-ahead scheduler,4,stage_changes,259.0
+B,P5,P5 look-ahead scheduler,4,unmet_kg,6131.147152070355
+B,P5,P5 look-ahead scheduler,4,life_error_h,0.0
+B,P5,P5 look-ahead scheduler,4,spoilage_rate_after_arrival,0.0
+B,P2,P2 price rule,5,spoilage_rate,0.04415910037330844
+B,P2,P2 price rule,5,kwh_per_tonne,9.836493444602715
+B,P2,P2 price rule,5,cost_per_tonne_lkr,255.5264612068394
+B,P2,P2 price rule,5,peak_share,0.16652418725125778
+B,P2,P2 price rule,5,batch_hours_out_band,0.0
+B,P2,P2 price rule,5,overrides,61.0
+B,P2,P2 price rule,5,stage_changes,311.0
+B,P2,P2 price rule,5,unmet_kg,3367.953773030336
+B,P2,P2 price rule,5,life_error_h,0.0
+B,P2,P2 price rule,5,spoilage_rate_after_arrival,0.04415910037330844
+B,P4,P4 CoolNest,5,spoilage_rate,0.013115055380191693
+B,P4,P4 CoolNest,5,kwh_per_tonne,10.064163857919382
+B,P4,P4 CoolNest,5,cost_per_tonne_lkr,258.10465816383373
+B,P4,P4 CoolNest,5,peak_share,0.16487598440757595
+B,P4,P4 CoolNest,5,batch_hours_out_band,0.0
+B,P4,P4 CoolNest,5,overrides,4.0
+B,P4,P4 CoolNest,5,stage_changes,526.0
+B,P4,P4 CoolNest,5,unmet_kg,3367.953773030336
+B,P4,P4 CoolNest,5,life_error_h,0.0
+B,P4,P4 CoolNest,5,spoilage_rate_after_arrival,0.013115055380191693
+B,P5,P5 look-ahead scheduler,5,spoilage_rate,0.015833759787533222
+B,P5,P5 look-ahead scheduler,5,kwh_per_tonne,9.895298847803687
+B,P5,P5 look-ahead scheduler,5,cost_per_tonne_lkr,261.07927391423937
+B,P5,P5 look-ahead scheduler,5,peak_share,0.17404334165703556
+B,P5,P5 look-ahead scheduler,5,batch_hours_out_band,0.0
+B,P5,P5 look-ahead scheduler,5,overrides,6.0
+B,P5,P5 look-ahead scheduler,5,stage_changes,295.0
+B,P5,P5 look-ahead scheduler,5,unmet_kg,3367.953773030336
+B,P5,P5 look-ahead scheduler,5,life_error_h,0.0
+B,P5,P5 look-ahead scheduler,5,spoilage_rate_after_arrival,0.015833759787533222
+B,P2,P2 price rule,6,spoilage_rate,0.10236260353660083
+B,P2,P2 price rule,6,kwh_per_tonne,9.976054351283535
+B,P2,P2 price rule,6,cost_per_tonne_lkr,260.68982495762464
+B,P2,P2 price rule,6,peak_share,0.17245181389336392
+B,P2,P2 price rule,6,batch_hours_out_band,0.0
+B,P2,P2 price rule,6,overrides,22.0
+B,P2,P2 price rule,6,stage_changes,251.0
+B,P2,P2 price rule,6,unmet_kg,1281.2257479943883
+B,P2,P2 price rule,6,life_error_h,0.0
+B,P2,P2 price rule,6,spoilage_rate_after_arrival,0.10236260353660083
+B,P4,P4 CoolNest,6,spoilage_rate,0.07950059914949639
+B,P4,P4 CoolNest,6,kwh_per_tonne,9.979019154041904
+B,P4,P4 CoolNest,6,cost_per_tonne_lkr,256.5580040456755
+B,P4,P4 CoolNest,6,peak_share,0.16647414598777077
+B,P4,P4 CoolNest,6,batch_hours_out_band,0.0
+B,P4,P4 CoolNest,6,overrides,15.0
+B,P4,P4 CoolNest,6,stage_changes,390.0
+B,P4,P4 CoolNest,6,unmet_kg,868.4090274415942
+B,P4,P4 CoolNest,6,life_error_h,0.0
+B,P4,P4 CoolNest,6,spoilage_rate_after_arrival,0.07950059914949639
+B,P5,P5 look-ahead scheduler,6,spoilage_rate,0.07950059914949639
+B,P5,P5 look-ahead scheduler,6,kwh_per_tonne,9.802858234737078
+B,P5,P5 look-ahead scheduler,6,cost_per_tonne_lkr,260.1263328779403
+B,P5,P5 look-ahead scheduler,6,peak_share,0.18587964619828456
+B,P5,P5 look-ahead scheduler,6,batch_hours_out_band,0.0
+B,P5,P5 look-ahead scheduler,6,overrides,16.0
+B,P5,P5 look-ahead scheduler,6,stage_changes,235.0
+B,P5,P5 look-ahead scheduler,6,unmet_kg,868.4090274415942
+B,P5,P5 look-ahead scheduler,6,life_error_h,0.0
+B,P5,P5 look-ahead scheduler,6,spoilage_rate_after_arrival,0.07950059914949639
+B,P2,P2 price rule,7,spoilage_rate,0.0
+B,P2,P2 price rule,7,kwh_per_tonne,10.132907458849786
+B,P2,P2 price rule,7,cost_per_tonne_lkr,263.9567890011706
+B,P2,P2 price rule,7,peak_share,0.16306240626941726
+B,P2,P2 price rule,7,batch_hours_out_band,0.0
+B,P2,P2 price rule,7,overrides,96.0
+B,P2,P2 price rule,7,stage_changes,365.0
+B,P2,P2 price rule,7,unmet_kg,3753.2918578679637
+B,P2,P2 price rule,7,life_error_h,0.0
+B,P2,P2 price rule,7,spoilage_rate_after_arrival,0.0
+B,P4,P4 CoolNest,7,spoilage_rate,0.0
+B,P4,P4 CoolNest,7,kwh_per_tonne,10.437850748487955
+B,P4,P4 CoolNest,7,cost_per_tonne_lkr,269.14125325061883
+B,P4,P4 CoolNest,7,peak_share,0.16328480688662708
+B,P4,P4 CoolNest,7,batch_hours_out_band,0.0
+B,P4,P4 CoolNest,7,overrides,0.0
+B,P4,P4 CoolNest,7,stage_changes,664.0
+B,P4,P4 CoolNest,7,unmet_kg,3753.2918578679637
+B,P4,P4 CoolNest,7,life_error_h,0.0
+B,P4,P4 CoolNest,7,spoilage_rate_after_arrival,0.0
+B,P5,P5 look-ahead scheduler,7,spoilage_rate,0.0
+B,P5,P5 look-ahead scheduler,7,kwh_per_tonne,10.177886391651523
+B,P5,P5 look-ahead scheduler,7,cost_per_tonne_lkr,270.6993886218513
+B,P5,P5 look-ahead scheduler,7,peak_share,0.17165571629228552
+B,P5,P5 look-ahead scheduler,7,batch_hours_out_band,0.0
+B,P5,P5 look-ahead scheduler,7,overrides,2.0
+B,P5,P5 look-ahead scheduler,7,stage_changes,325.0
+B,P5,P5 look-ahead scheduler,7,unmet_kg,3753.2918578679637
+B,P5,P5 look-ahead scheduler,7,life_error_h,0.0
+B,P5,P5 look-ahead scheduler,7,spoilage_rate_after_arrival,0.0
+B,P2,P2 price rule,8,spoilage_rate,0.03529223125517485
+B,P2,P2 price rule,8,kwh_per_tonne,9.817075023980209
+B,P2,P2 price rule,8,cost_per_tonne_lkr,254.37841930115462
+B,P2,P2 price rule,8,peak_share,0.16544219359977658
+B,P2,P2 price rule,8,batch_hours_out_band,0.0
+B,P2,P2 price rule,8,overrides,48.0
+B,P2,P2 price rule,8,stage_changes,261.0
+B,P2,P2 price rule,8,unmet_kg,0.0
+B,P2,P2 price rule,8,life_error_h,0.0
+B,P2,P2 price rule,8,spoilage_rate_after_arrival,0.03529223125517485
+B,P4,P4 CoolNest,8,spoilage_rate,0.021704069649328667
+B,P4,P4 CoolNest,8,kwh_per_tonne,10.011295245689318
+B,P4,P4 CoolNest,8,cost_per_tonne_lkr,254.7681154558101
+B,P4,P4 CoolNest,8,peak_share,0.15699091041150895
+B,P4,P4 CoolNest,8,batch_hours_out_band,0.0
+B,P4,P4 CoolNest,8,overrides,4.0
+B,P4,P4 CoolNest,8,stage_changes,478.0
+B,P4,P4 CoolNest,8,unmet_kg,0.0
+B,P4,P4 CoolNest,8,life_error_h,0.0
+B,P4,P4 CoolNest,8,spoilage_rate_after_arrival,0.021704069649328667
+B,P5,P5 look-ahead scheduler,8,spoilage_rate,0.022079836476844902
+B,P5,P5 look-ahead scheduler,8,kwh_per_tonne,9.767173670011868
+B,P5,P5 look-ahead scheduler,8,cost_per_tonne_lkr,258.4876539559822
+B,P5,P5 look-ahead scheduler,8,peak_share,0.16157500909364375
+B,P5,P5 look-ahead scheduler,8,batch_hours_out_band,0.0
+B,P5,P5 look-ahead scheduler,8,overrides,5.0
+B,P5,P5 look-ahead scheduler,8,stage_changes,225.0
+B,P5,P5 look-ahead scheduler,8,unmet_kg,0.0
+B,P5,P5 look-ahead scheduler,8,life_error_h,0.0
+B,P5,P5 look-ahead scheduler,8,spoilage_rate_after_arrival,0.022079836476844902
+B,P2,P2 price rule,9,spoilage_rate,0.06152704317367806
+B,P2,P2 price rule,9,kwh_per_tonne,9.645366159798849
+B,P2,P2 price rule,9,cost_per_tonne_lkr,248.2666466385497
+B,P2,P2 price rule,9,peak_share,0.16546462322710304
+B,P2,P2 price rule,9,batch_hours_out_band,0.25
+B,P2,P2 price rule,9,overrides,44.0
+B,P2,P2 price rule,9,stage_changes,243.0
+B,P2,P2 price rule,9,unmet_kg,0.0
+B,P2,P2 price rule,9,life_error_h,0.0
+B,P2,P2 price rule,9,spoilage_rate_after_arrival,0.06152704317367806
+B,P4,P4 CoolNest,9,spoilage_rate,0.03392844788803277
+B,P4,P4 CoolNest,9,kwh_per_tonne,9.75478000977588
+B,P4,P4 CoolNest,9,cost_per_tonne_lkr,248.58164087723728
+B,P4,P4 CoolNest,9,peak_share,0.16049935717931055
+B,P4,P4 CoolNest,9,batch_hours_out_band,0.0
+B,P4,P4 CoolNest,9,overrides,11.0
+B,P4,P4 CoolNest,9,stage_changes,408.0
+B,P4,P4 CoolNest,9,unmet_kg,0.0
+B,P4,P4 CoolNest,9,life_error_h,0.0
+B,P4,P4 CoolNest,9,spoilage_rate_after_arrival,0.03392844788803277
+B,P5,P5 look-ahead scheduler,9,spoilage_rate,0.03636496251451676
+B,P5,P5 look-ahead scheduler,9,kwh_per_tonne,9.618759268336781
+B,P5,P5 look-ahead scheduler,9,cost_per_tonne_lkr,255.55506014776222
+B,P5,P5 look-ahead scheduler,9,peak_share,0.17817269026828356
+B,P5,P5 look-ahead scheduler,9,batch_hours_out_band,0.0
+B,P5,P5 look-ahead scheduler,9,overrides,14.0
+B,P5,P5 look-ahead scheduler,9,stage_changes,216.0
+B,P5,P5 look-ahead scheduler,9,unmet_kg,0.0
+B,P5,P5 look-ahead scheduler,9,life_error_h,0.0
+B,P5,P5 look-ahead scheduler,9,spoilage_rate_after_arrival,0.03636496251451676
+B,P2,P2 price rule,10,spoilage_rate,0.05687702992744709
+B,P2,P2 price rule,10,kwh_per_tonne,9.738810504677213
+B,P2,P2 price rule,10,cost_per_tonne_lkr,253.38041912876895
+B,P2,P2 price rule,10,peak_share,0.15810679981990422
+B,P2,P2 price rule,10,batch_hours_out_band,0.0
+B,P2,P2 price rule,10,overrides,85.0
+B,P2,P2 price rule,10,stage_changes,387.0
+B,P2,P2 price rule,10,unmet_kg,1407.0182265224157
+B,P2,P2 price rule,10,life_error_h,0.0
+B,P2,P2 price rule,10,spoilage_rate_after_arrival,0.05687702992744709
+B,P4,P4 CoolNest,10,spoilage_rate,0.05375973900126716
+B,P4,P4 CoolNest,10,kwh_per_tonne,10.027193458465817
+B,P4,P4 CoolNest,10,cost_per_tonne_lkr,259.86384011976463
+B,P4,P4 CoolNest,10,peak_share,0.16678932950375863
+B,P4,P4 CoolNest,10,batch_hours_out_band,0.0
+B,P4,P4 CoolNest,10,overrides,15.0
+B,P4,P4 CoolNest,10,stage_changes,621.0
+B,P4,P4 CoolNest,10,unmet_kg,1407.0182265224157
+B,P4,P4 CoolNest,10,life_error_h,0.0
+B,P4,P4 CoolNest,10,spoilage_rate_after_arrival,0.05375973900126716
+B,P5,P5 look-ahead scheduler,10,spoilage_rate,0.05375973900126716
+B,P5,P5 look-ahead scheduler,10,kwh_per_tonne,9.880564444833379
+B,P5,P5 look-ahead scheduler,10,cost_per_tonne_lkr,262.4967119533596
+B,P5,P5 look-ahead scheduler,10,peak_share,0.1836787563830202
+B,P5,P5 look-ahead scheduler,10,batch_hours_out_band,0.0
+B,P5,P5 look-ahead scheduler,10,overrides,12.0
+B,P5,P5 look-ahead scheduler,10,stage_changes,365.0
+B,P5,P5 look-ahead scheduler,10,unmet_kg,1407.0182265224157
+B,P5,P5 look-ahead scheduler,10,life_error_h,0.0
+B,P5,P5 look-ahead scheduler,10,spoilage_rate_after_arrival,0.05375973900126716
+B,P2,P2 price rule,11,spoilage_rate,0.07717758775630541
+B,P2,P2 price rule,11,kwh_per_tonne,9.316930912992484
+B,P2,P2 price rule,11,cost_per_tonne_lkr,240.08877514618914
+B,P2,P2 price rule,11,peak_share,0.17198211905824662
+B,P2,P2 price rule,11,batch_hours_out_band,0.0
+B,P2,P2 price rule,11,overrides,51.0
+B,P2,P2 price rule,11,stage_changes,285.0
+B,P2,P2 price rule,11,unmet_kg,0.0
+B,P2,P2 price rule,11,life_error_h,0.0
+B,P2,P2 price rule,11,spoilage_rate_after_arrival,0.07717758775630541
+B,P4,P4 CoolNest,11,spoilage_rate,0.05419769801284572
+B,P4,P4 CoolNest,11,kwh_per_tonne,9.462120036155904
+B,P4,P4 CoolNest,11,cost_per_tonne_lkr,242.92771994560516
+B,P4,P4 CoolNest,11,peak_share,0.17208544593509717
+B,P4,P4 CoolNest,11,batch_hours_out_band,0.0
+B,P4,P4 CoolNest,11,overrides,8.0
+B,P4,P4 CoolNest,11,stage_changes,441.0
+B,P4,P4 CoolNest,11,unmet_kg,0.0
+B,P4,P4 CoolNest,11,life_error_h,0.0
+B,P4,P4 CoolNest,11,spoilage_rate_after_arrival,0.05419769801284572
+B,P5,P5 look-ahead scheduler,11,spoilage_rate,0.05516138342663485
+B,P5,P5 look-ahead scheduler,11,kwh_per_tonne,9.27068565897087
+B,P5,P5 look-ahead scheduler,11,cost_per_tonne_lkr,244.73918975450601
+B,P5,P5 look-ahead scheduler,11,peak_share,0.1799786391022431
+B,P5,P5 look-ahead scheduler,11,batch_hours_out_band,0.0
+B,P5,P5 look-ahead scheduler,11,overrides,13.0
+B,P5,P5 look-ahead scheduler,11,stage_changes,246.0
+B,P5,P5 look-ahead scheduler,11,unmet_kg,0.0
+B,P5,P5 look-ahead scheduler,11,life_error_h,0.0
+B,P5,P5 look-ahead scheduler,11,spoilage_rate_after_arrival,0.05516138342663485
+B,P2,P2 price rule,12,spoilage_rate,0.018590898945787953
+B,P2,P2 price rule,12,kwh_per_tonne,10.411404956856169
+B,P2,P2 price rule,12,cost_per_tonne_lkr,270.44015336117945
+B,P2,P2 price rule,12,peak_share,0.15458307731604295
+B,P2,P2 price rule,12,batch_hours_out_band,0.25
+B,P2,P2 price rule,12,overrides,95.0
+B,P2,P2 price rule,12,stage_changes,361.0
+B,P2,P2 price rule,12,unmet_kg,515.3980343525732
+B,P2,P2 price rule,12,life_error_h,0.0
+B,P2,P2 price rule,12,spoilage_rate_after_arrival,0.018590898945787953
+B,P4,P4 CoolNest,12,spoilage_rate,0.009288111273323614
+B,P4,P4 CoolNest,12,kwh_per_tonne,10.712558163226822
+B,P4,P4 CoolNest,12,cost_per_tonne_lkr,276.181125404727
+B,P4,P4 CoolNest,12,peak_share,0.16043352558029558
+B,P4,P4 CoolNest,12,batch_hours_out_band,0.0
+B,P4,P4 CoolNest,12,overrides,4.0
+B,P4,P4 CoolNest,12,stage_changes,634.0
+B,P4,P4 CoolNest,12,unmet_kg,515.3980343525732
+B,P4,P4 CoolNest,12,life_error_h,0.0
+B,P4,P4 CoolNest,12,spoilage_rate_after_arrival,0.009288111273323614
+B,P5,P5 look-ahead scheduler,12,spoilage_rate,0.010140755180297842
+B,P5,P5 look-ahead scheduler,12,kwh_per_tonne,10.512577316109375
+B,P5,P5 look-ahead scheduler,12,cost_per_tonne_lkr,278.7122750585236
+B,P5,P5 look-ahead scheduler,12,peak_share,0.17039557492887814
+B,P5,P5 look-ahead scheduler,12,batch_hours_out_band,0.0
+B,P5,P5 look-ahead scheduler,12,overrides,11.0
+B,P5,P5 look-ahead scheduler,12,stage_changes,299.0
+B,P5,P5 look-ahead scheduler,12,unmet_kg,515.3980343525732
+B,P5,P5 look-ahead scheduler,12,life_error_h,0.0
+B,P5,P5 look-ahead scheduler,12,spoilage_rate_after_arrival,0.010140755180297842
+B,P2,P2 price rule,13,spoilage_rate,0.10014839549734887
+B,P2,P2 price rule,13,kwh_per_tonne,10.088550583157232
+B,P2,P2 price rule,13,cost_per_tonne_lkr,264.8215287032596
+B,P2,P2 price rule,13,peak_share,0.17806093583896357
+B,P2,P2 price rule,13,batch_hours_out_band,0.0
+B,P2,P2 price rule,13,overrides,59.0
+B,P2,P2 price rule,13,stage_changes,303.0
+B,P2,P2 price rule,13,unmet_kg,951.7817859682596
+B,P2,P2 price rule,13,life_error_h,0.0
+B,P2,P2 price rule,13,spoilage_rate_after_arrival,0.10014839549734887
+B,P4,P4 CoolNest,13,spoilage_rate,0.08617252175248621
+B,P4,P4 CoolNest,13,kwh_per_tonne,10.264125649720427
+B,P4,P4 CoolNest,13,cost_per_tonne_lkr,267.19026191817017
+B,P4,P4 CoolNest,13,peak_share,0.1763102643693022
+B,P4,P4 CoolNest,13,batch_hours_out_band,0.0
+B,P4,P4 CoolNest,13,overrides,13.0
+B,P4,P4 CoolNest,13,stage_changes,543.0
+B,P4,P4 CoolNest,13,unmet_kg,951.7817859682596
+B,P4,P4 CoolNest,13,life_error_h,0.0
+B,P4,P4 CoolNest,13,spoilage_rate_after_arrival,0.08617252175248621
+B,P5,P5 look-ahead scheduler,13,spoilage_rate,0.09100251280995587
+B,P5,P5 look-ahead scheduler,13,kwh_per_tonne,10.107221666826758
+B,P5,P5 look-ahead scheduler,13,cost_per_tonne_lkr,270.79024470471956
+B,P5,P5 look-ahead scheduler,13,peak_share,0.18374678713485074
+B,P5,P5 look-ahead scheduler,13,batch_hours_out_band,0.0
+B,P5,P5 look-ahead scheduler,13,overrides,15.0
+B,P5,P5 look-ahead scheduler,13,stage_changes,287.0
+B,P5,P5 look-ahead scheduler,13,unmet_kg,951.7817859682596
+B,P5,P5 look-ahead scheduler,13,life_error_h,0.0
+B,P5,P5 look-ahead scheduler,13,spoilage_rate_after_arrival,0.09100251280995587
+B,P2,P2 price rule,14,spoilage_rate,0.0
+B,P2,P2 price rule,14,kwh_per_tonne,9.145999400569774
+B,P2,P2 price rule,14,cost_per_tonne_lkr,237.6408252955724
+B,P2,P2 price rule,14,peak_share,0.15808366933077672
+B,P2,P2 price rule,14,batch_hours_out_band,0.5
+B,P2,P2 price rule,14,overrides,98.0
+B,P2,P2 price rule,14,stage_changes,415.0
+B,P2,P2 price rule,14,unmet_kg,358.5101293175848
+B,P2,P2 price rule,14,life_error_h,0.0
+B,P2,P2 price rule,14,spoilage_rate_after_arrival,0.0
+B,P4,P4 CoolNest,14,spoilage_rate,0.0
+B,P4,P4 CoolNest,14,kwh_per_tonne,9.427598516936195
+B,P4,P4 CoolNest,14,cost_per_tonne_lkr,243.896377797936
+B,P4,P4 CoolNest,14,peak_share,0.164020706651253
+B,P4,P4 CoolNest,14,batch_hours_out_band,0.0
+B,P4,P4 CoolNest,14,overrides,0.0
+B,P4,P4 CoolNest,14,stage_changes,684.0
+B,P4,P4 CoolNest,14,unmet_kg,358.5101293175848
+B,P4,P4 CoolNest,14,life_error_h,0.0
+B,P4,P4 CoolNest,14,spoilage_rate_after_arrival,0.0
+B,P5,P5 look-ahead scheduler,14,spoilage_rate,0.0
+B,P5,P5 look-ahead scheduler,14,kwh_per_tonne,9.28332970383712
+B,P5,P5 look-ahead scheduler,14,cost_per_tonne_lkr,246.93612112271666
+B,P5,P5 look-ahead scheduler,14,peak_share,0.17450439677743276
+B,P5,P5 look-ahead scheduler,14,batch_hours_out_band,0.0
+B,P5,P5 look-ahead scheduler,14,overrides,2.0
+B,P5,P5 look-ahead scheduler,14,stage_changes,363.0
+B,P5,P5 look-ahead scheduler,14,unmet_kg,358.5101293175848
+B,P5,P5 look-ahead scheduler,14,life_error_h,0.0
+B,P5,P5 look-ahead scheduler,14,spoilage_rate_after_arrival,0.0
+B,P2,P2 price rule,15,spoilage_rate,0.12087881102807611
+B,P2,P2 price rule,15,kwh_per_tonne,8.750186749514508
+B,P2,P2 price rule,15,cost_per_tonne_lkr,227.98699514690966
+B,P2,P2 price rule,15,peak_share,0.17416372114270298
+B,P2,P2 price rule,15,batch_hours_out_band,0.0
+B,P2,P2 price rule,15,overrides,32.0
+B,P2,P2 price rule,15,stage_changes,275.0
+B,P2,P2 price rule,15,unmet_kg,0.0
+B,P2,P2 price rule,15,life_error_h,0.0
+B,P2,P2 price rule,15,spoilage_rate_after_arrival,0.12087881102807611
+B,P4,P4 CoolNest,15,spoilage_rate,0.10699170065297806
+B,P4,P4 CoolNest,15,kwh_per_tonne,8.92325082692547
+B,P4,P4 CoolNest,15,cost_per_tonne_lkr,231.5943571135266
+B,P4,P4 CoolNest,15,peak_share,0.16835044699644358
+B,P4,P4 CoolNest,15,batch_hours_out_band,0.0
+B,P4,P4 CoolNest,15,overrides,4.0
+B,P4,P4 CoolNest,15,stage_changes,467.0
+B,P4,P4 CoolNest,15,unmet_kg,0.0
+B,P4,P4 CoolNest,15,life_error_h,0.0
+B,P4,P4 CoolNest,15,spoilage_rate_after_arrival,0.10699170065297806
+B,P5,P5 look-ahead scheduler,15,spoilage_rate,0.10699170065297806
+B,P5,P5 look-ahead scheduler,15,kwh_per_tonne,8.855544765989448
+B,P5,P5 look-ahead scheduler,15,cost_per_tonne_lkr,235.07167203307026
+B,P5,P5 look-ahead scheduler,15,peak_share,0.17310232463581118
+B,P5,P5 look-ahead scheduler,15,batch_hours_out_band,0.0
+B,P5,P5 look-ahead scheduler,15,overrides,5.0
+B,P5,P5 look-ahead scheduler,15,stage_changes,307.0
+B,P5,P5 look-ahead scheduler,15,unmet_kg,0.0
+B,P5,P5 look-ahead scheduler,15,life_error_h,0.0
+B,P5,P5 look-ahead scheduler,15,spoilage_rate_after_arrival,0.10699170065297806
+B,P2,P2 price rule,16,spoilage_rate,0.08932436816053187
+B,P2,P2 price rule,16,kwh_per_tonne,9.458799810509007
+B,P2,P2 price rule,16,cost_per_tonne_lkr,243.10881918532505
+B,P2,P2 price rule,16,peak_share,0.1602651272855374
+B,P2,P2 price rule,16,batch_hours_out_band,0.0
+B,P2,P2 price rule,16,overrides,42.0
+B,P2,P2 price rule,16,stage_changes,241.0
+B,P2,P2 price rule,16,unmet_kg,0.0
+B,P2,P2 price rule,16,life_error_h,0.0
+B,P2,P2 price rule,16,spoilage_rate_after_arrival,0.08932436816053187
+B,P4,P4 CoolNest,16,spoilage_rate,0.07802331053926541
+B,P4,P4 CoolNest,16,kwh_per_tonne,9.63687578446053
+B,P4,P4 CoolNest,16,cost_per_tonne_lkr,245.90929901908672
+B,P4,P4 CoolNest,16,peak_share,0.15831250468961386
+B,P4,P4 CoolNest,16,batch_hours_out_band,0.0
+B,P4,P4 CoolNest,16,overrides,26.0
+B,P4,P4 CoolNest,16,stage_changes,446.0
+B,P4,P4 CoolNest,16,unmet_kg,0.0
+B,P4,P4 CoolNest,16,life_error_h,0.0
+B,P4,P4 CoolNest,16,spoilage_rate_after_arrival,0.07802331053926541
+B,P5,P5 look-ahead scheduler,16,spoilage_rate,0.07802331053926541
+B,P5,P5 look-ahead scheduler,16,kwh_per_tonne,9.448420623028415
+B,P5,P5 look-ahead scheduler,16,cost_per_tonne_lkr,250.55339695270476
+B,P5,P5 look-ahead scheduler,16,peak_share,0.17517767396110911
+B,P5,P5 look-ahead scheduler,16,batch_hours_out_band,0.0
+B,P5,P5 look-ahead scheduler,16,overrides,20.0
+B,P5,P5 look-ahead scheduler,16,stage_changes,211.0
+B,P5,P5 look-ahead scheduler,16,unmet_kg,0.0
+B,P5,P5 look-ahead scheduler,16,life_error_h,0.0
+B,P5,P5 look-ahead scheduler,16,spoilage_rate_after_arrival,0.07802331053926541
+B,P2,P2 price rule,17,spoilage_rate,0.07104440742264256
+B,P2,P2 price rule,17,kwh_per_tonne,9.974039470076132
+B,P2,P2 price rule,17,cost_per_tonne_lkr,259.3597686633695
+B,P2,P2 price rule,17,peak_share,0.16696052994210286
+B,P2,P2 price rule,17,batch_hours_out_band,0.0
+B,P2,P2 price rule,17,overrides,74.0
+B,P2,P2 price rule,17,stage_changes,342.0
+B,P2,P2 price rule,17,unmet_kg,1847.312809208544
+B,P2,P2 price rule,17,life_error_h,0.0
+B,P2,P2 price rule,17,spoilage_rate_after_arrival,0.07104440742264256
+B,P4,P4 CoolNest,17,spoilage_rate,0.06562077131231873
+B,P4,P4 CoolNest,17,kwh_per_tonne,10.228944178555901
+B,P4,P4 CoolNest,17,cost_per_tonne_lkr,265.65801720925276
+B,P4,P4 CoolNest,17,peak_share,0.17443248633515354
+B,P4,P4 CoolNest,17,batch_hours_out_band,0.0
+B,P4,P4 CoolNest,17,overrides,11.0
+B,P4,P4 CoolNest,17,stage_changes,565.0
+B,P4,P4 CoolNest,17,unmet_kg,1847.312809208544
+B,P4,P4 CoolNest,17,life_error_h,0.0
+B,P4,P4 CoolNest,17,spoilage_rate_after_arrival,0.06562077131231873
+B,P5,P5 look-ahead scheduler,17,spoilage_rate,0.06562077131231873
+B,P5,P5 look-ahead scheduler,17,kwh_per_tonne,10.024253521380878
+B,P5,P5 look-ahead scheduler,17,cost_per_tonne_lkr,266.91864389401513
+B,P5,P5 look-ahead scheduler,17,peak_share,0.17741018828551489
+B,P5,P5 look-ahead scheduler,17,batch_hours_out_band,0.0
+B,P5,P5 look-ahead scheduler,17,overrides,15.0
+B,P5,P5 look-ahead scheduler,17,stage_changes,285.0
+B,P5,P5 look-ahead scheduler,17,unmet_kg,1847.312809208544
+B,P5,P5 look-ahead scheduler,17,life_error_h,0.0
+B,P5,P5 look-ahead scheduler,17,spoilage_rate_after_arrival,0.06562077131231873
+B,P2,P2 price rule,18,spoilage_rate,0.00902048725777418
+B,P2,P2 price rule,18,kwh_per_tonne,10.034675168542705
+B,P2,P2 price rule,18,cost_per_tonne_lkr,262.0558331310313
+B,P2,P2 price rule,18,peak_share,0.1693606359700197
+B,P2,P2 price rule,18,batch_hours_out_band,0.0
+B,P2,P2 price rule,18,overrides,68.0
+B,P2,P2 price rule,18,stage_changes,321.0
+B,P2,P2 price rule,18,unmet_kg,635.8877591172496
+B,P2,P2 price rule,18,life_error_h,0.0
+B,P2,P2 price rule,18,spoilage_rate_after_arrival,0.00902048725777418
+B,P4,P4 CoolNest,18,spoilage_rate,0.0
+B,P4,P4 CoolNest,18,kwh_per_tonne,10.249403982410781
+B,P4,P4 CoolNest,18,cost_per_tonne_lkr,263.49478652747047
+B,P4,P4 CoolNest,18,peak_share,0.16143321334253827
+B,P4,P4 CoolNest,18,batch_hours_out_band,0.0
+B,P4,P4 CoolNest,18,overrides,5.0
+B,P4,P4 CoolNest,18,stage_changes,607.0
+B,P4,P4 CoolNest,18,unmet_kg,0.0
+B,P4,P4 CoolNest,18,life_error_h,0.0
+B,P4,P4 CoolNest,18,spoilage_rate_after_arrival,0.0
+B,P5,P5 look-ahead scheduler,18,spoilage_rate,0.002957531838232672
+B,P5,P5 look-ahead scheduler,18,kwh_per_tonne,10.03091900538225
+B,P5,P5 look-ahead scheduler,18,cost_per_tonne_lkr,265.4538213496797
+B,P5,P5 look-ahead scheduler,18,peak_share,0.170888980240924
+B,P5,P5 look-ahead scheduler,18,batch_hours_out_band,0.0
+B,P5,P5 look-ahead scheduler,18,overrides,8.0
+B,P5,P5 look-ahead scheduler,18,stage_changes,293.0
+B,P5,P5 look-ahead scheduler,18,unmet_kg,161.56342500341594
+B,P5,P5 look-ahead scheduler,18,life_error_h,0.0
+B,P5,P5 look-ahead scheduler,18,spoilage_rate_after_arrival,0.002957531838232672
+B,P2,P2 price rule,19,spoilage_rate,0.008446595578373255
+B,P2,P2 price rule,19,kwh_per_tonne,9.492090433444977
+B,P2,P2 price rule,19,cost_per_tonne_lkr,244.59525303204362
+B,P2,P2 price rule,19,peak_share,0.1593926237647428
+B,P2,P2 price rule,19,batch_hours_out_band,0.0
+B,P2,P2 price rule,19,overrides,52.0
+B,P2,P2 price rule,19,stage_changes,279.0
+B,P2,P2 price rule,19,unmet_kg,4623.347978011933
+B,P2,P2 price rule,19,life_error_h,0.0
+B,P2,P2 price rule,19,spoilage_rate_after_arrival,0.008446595578373255
+B,P4,P4 CoolNest,19,spoilage_rate,0.0
+B,P4,P4 CoolNest,19,kwh_per_tonne,9.623858708046088
+B,P4,P4 CoolNest,19,cost_per_tonne_lkr,245.6383525921933
+B,P4,P4 CoolNest,19,peak_share,0.16185192052640673
+B,P4,P4 CoolNest,19,batch_hours_out_band,0.0
+B,P4,P4 CoolNest,19,overrides,0.0
+B,P4,P4 CoolNest,19,stage_changes,544.0
+B,P4,P4 CoolNest,19,unmet_kg,4623.347978011933
+B,P4,P4 CoolNest,19,life_error_h,0.0
+B,P4,P4 CoolNest,19,spoilage_rate_after_arrival,0.0
+B,P5,P5 look-ahead scheduler,19,spoilage_rate,0.0
+B,P5,P5 look-ahead scheduler,19,kwh_per_tonne,9.396169075143119
+B,P5,P5 look-ahead scheduler,19,cost_per_tonne_lkr,249.40054562628367
+B,P5,P5 look-ahead scheduler,19,peak_share,0.16871048370852895
+B,P5,P5 look-ahead scheduler,19,batch_hours_out_band,0.0
+B,P5,P5 look-ahead scheduler,19,overrides,4.0
+B,P5,P5 look-ahead scheduler,19,stage_changes,235.0
+B,P5,P5 look-ahead scheduler,19,unmet_kg,4623.347978011933
+B,P5,P5 look-ahead scheduler,19,life_error_h,0.0
+B,P5,P5 look-ahead scheduler,19,spoilage_rate_after_arrival,0.0
+B,P2,P2 price rule,20,spoilage_rate,0.015617750667377242
+B,P2,P2 price rule,20,kwh_per_tonne,10.593607050942744
+B,P2,P2 price rule,20,cost_per_tonne_lkr,274.48222371484667
+B,P2,P2 price rule,20,peak_share,0.15508726174755796
+B,P2,P2 price rule,20,batch_hours_out_band,0.0
+B,P2,P2 price rule,20,overrides,96.0
+B,P2,P2 price rule,20,stage_changes,355.0
+B,P2,P2 price rule,20,unmet_kg,349.6486469509627
+B,P2,P2 price rule,20,life_error_h,0.0
+B,P2,P2 price rule,20,spoilage_rate_after_arrival,0.015617750667377242
+B,P4,P4 CoolNest,20,spoilage_rate,0.0022547954437969766
+B,P4,P4 CoolNest,20,kwh_per_tonne,10.867983109126744
+B,P4,P4 CoolNest,20,cost_per_tonne_lkr,280.1401816604344
+B,P4,P4 CoolNest,20,peak_share,0.1626880260528354
+B,P4,P4 CoolNest,20,batch_hours_out_band,0.0
+B,P4,P4 CoolNest,20,overrides,5.0
+B,P4,P4 CoolNest,20,stage_changes,613.0
+B,P4,P4 CoolNest,20,unmet_kg,349.6486469509629
+B,P4,P4 CoolNest,20,life_error_h,0.0
+B,P4,P4 CoolNest,20,spoilage_rate_after_arrival,0.0022547954437969766
+B,P5,P5 look-ahead scheduler,20,spoilage_rate,0.003387684962105224
+B,P5,P5 look-ahead scheduler,20,kwh_per_tonne,10.60877832190663
+B,P5,P5 look-ahead scheduler,20,cost_per_tonne_lkr,281.63935390007987
+B,P5,P5 look-ahead scheduler,20,peak_share,0.16756187632457345
+B,P5,P5 look-ahead scheduler,20,batch_hours_out_band,0.0
+B,P5,P5 look-ahead scheduler,20,overrides,14.0
+B,P5,P5 look-ahead scheduler,20,stage_changes,281.0
+B,P5,P5 look-ahead scheduler,20,unmet_kg,349.6486469509629
+B,P5,P5 look-ahead scheduler,20,life_error_h,0.0
+B,P5,P5 look-ahead scheduler,20,spoilage_rate_after_arrival,0.003387684962105224
+B-stress,P2,P2 price rule,1,spoilage_rate,0.032460870577727674
+B-stress,P2,P2 price rule,1,kwh_per_tonne,10.359250520096541
+B-stress,P2,P2 price rule,1,cost_per_tonne_lkr,303.8085984554198
+B-stress,P2,P2 price rule,1,peak_share,0.15338882556466474
+B-stress,P2,P2 price rule,1,batch_hours_out_band,0.0
+B-stress,P2,P2 price rule,1,overrides,68.0
+B-stress,P2,P2 price rule,1,stage_changes,315.0
+B-stress,P2,P2 price rule,1,unmet_kg,1352.824495984477
+B-stress,P2,P2 price rule,1,life_error_h,0.0
+B-stress,P2,P2 price rule,1,spoilage_rate_after_arrival,0.032460870577727674
+B-stress,P4,P4 CoolNest,1,spoilage_rate,0.032460870577727674
+B-stress,P4,P4 CoolNest,1,kwh_per_tonne,10.621176680730162
+B-stress,P4,P4 CoolNest,1,cost_per_tonne_lkr,307.11225415030543
+B-stress,P4,P4 CoolNest,1,peak_share,0.1476372517004475
+B-stress,P4,P4 CoolNest,1,batch_hours_out_band,0.0
+B-stress,P4,P4 CoolNest,1,overrides,53.0
+B-stress,P4,P4 CoolNest,1,stage_changes,493.0
+B-stress,P4,P4 CoolNest,1,unmet_kg,1352.824495984477
+B-stress,P4,P4 CoolNest,1,life_error_h,0.0
+B-stress,P4,P4 CoolNest,1,spoilage_rate_after_arrival,0.032460870577727674
+B-stress,P5,P5 look-ahead scheduler,1,spoilage_rate,0.032460870577727674
+B-stress,P5,P5 look-ahead scheduler,1,kwh_per_tonne,10.448401300448817
+B-stress,P5,P5 look-ahead scheduler,1,cost_per_tonne_lkr,320.83511181307824
+B-stress,P5,P5 look-ahead scheduler,1,peak_share,0.1769206232788419
+B-stress,P5,P5 look-ahead scheduler,1,batch_hours_out_band,0.0
+B-stress,P5,P5 look-ahead scheduler,1,overrides,14.0
+B-stress,P5,P5 look-ahead scheduler,1,stage_changes,260.0
+B-stress,P5,P5 look-ahead scheduler,1,unmet_kg,1352.824495984477
+B-stress,P5,P5 look-ahead scheduler,1,life_error_h,0.0
+B-stress,P5,P5 look-ahead scheduler,1,spoilage_rate_after_arrival,0.032460870577727674
+B-stress,P2,P2 price rule,2,spoilage_rate,0.027303080918586065
+B-stress,P2,P2 price rule,2,kwh_per_tonne,9.327828900382409
+B-stress,P2,P2 price rule,2,cost_per_tonne_lkr,276.3784498338419
+B-stress,P2,P2 price rule,2,peak_share,0.16458621270390236
+B-stress,P2,P2 price rule,2,batch_hours_out_band,0.0
+B-stress,P2,P2 price rule,2,overrides,62.0
+B-stress,P2,P2 price rule,2,stage_changes,281.0
+B-stress,P2,P2 price rule,2,unmet_kg,0.0
+B-stress,P2,P2 price rule,2,life_error_h,0.0
+B-stress,P2,P2 price rule,2,spoilage_rate_after_arrival,0.027303080918586065
+B-stress,P4,P4 CoolNest,2,spoilage_rate,0.02092579146667874
+B-stress,P4,P4 CoolNest,2,kwh_per_tonne,9.495375836799738
+B-stress,P4,P4 CoolNest,2,cost_per_tonne_lkr,271.47725924538844
+B-stress,P4,P4 CoolNest,2,peak_share,0.1419250164629774
+B-stress,P4,P4 CoolNest,2,batch_hours_out_band,0.0
+B-stress,P4,P4 CoolNest,2,overrides,50.0
+B-stress,P4,P4 CoolNest,2,stage_changes,482.0
+B-stress,P4,P4 CoolNest,2,unmet_kg,0.0
+B-stress,P4,P4 CoolNest,2,life_error_h,0.0
+B-stress,P4,P4 CoolNest,2,spoilage_rate_after_arrival,0.02092579146667874
+B-stress,P5,P5 look-ahead scheduler,2,spoilage_rate,0.022560955752079986
+B-stress,P5,P5 look-ahead scheduler,2,kwh_per_tonne,9.34513355145334
+B-stress,P5,P5 look-ahead scheduler,2,cost_per_tonne_lkr,286.00416801321484
+B-stress,P5,P5 look-ahead scheduler,2,peak_share,0.17176962346266914
+B-stress,P5,P5 look-ahead scheduler,2,batch_hours_out_band,0.0
+B-stress,P5,P5 look-ahead scheduler,2,overrides,9.0
+B-stress,P5,P5 look-ahead scheduler,2,stage_changes,237.0
+B-stress,P5,P5 look-ahead scheduler,2,unmet_kg,0.0
+B-stress,P5,P5 look-ahead scheduler,2,life_error_h,0.0
+B-stress,P5,P5 look-ahead scheduler,2,spoilage_rate_after_arrival,0.022560955752079986
+B-stress,P2,P2 price rule,3,spoilage_rate,0.09671921541294216
+B-stress,P2,P2 price rule,3,kwh_per_tonne,9.106152493546212
+B-stress,P2,P2 price rule,3,cost_per_tonne_lkr,270.77794699088184
+B-stress,P2,P2 price rule,3,peak_share,0.1659184564862043
+B-stress,P2,P2 price rule,3,batch_hours_out_band,0.0
+B-stress,P2,P2 price rule,3,overrides,56.0
+B-stress,P2,P2 price rule,3,stage_changes,307.0
+B-stress,P2,P2 price rule,3,unmet_kg,2482.200440040659
+B-stress,P2,P2 price rule,3,life_error_h,0.0
+B-stress,P2,P2 price rule,3,spoilage_rate_after_arrival,0.09671921541294216
+B-stress,P4,P4 CoolNest,3,spoilage_rate,0.08480865039984556
+B-stress,P4,P4 CoolNest,3,kwh_per_tonne,9.26302854107741
+B-stress,P4,P4 CoolNest,3,cost_per_tonne_lkr,269.4615615079621
+B-stress,P4,P4 CoolNest,3,peak_share,0.15074747118419116
+B-stress,P4,P4 CoolNest,3,batch_hours_out_band,0.0
+B-stress,P4,P4 CoolNest,3,overrides,56.0
+B-stress,P4,P4 CoolNest,3,stage_changes,479.0
+B-stress,P4,P4 CoolNest,3,unmet_kg,2482.200440040659
+B-stress,P4,P4 CoolNest,3,life_error_h,0.0
+B-stress,P4,P4 CoolNest,3,spoilage_rate_after_arrival,0.08480865039984556
+B-stress,P5,P5 look-ahead scheduler,3,spoilage_rate,0.08480865039984556
+B-stress,P5,P5 look-ahead scheduler,3,kwh_per_tonne,9.172016588928395
+B-stress,P5,P5 look-ahead scheduler,3,cost_per_tonne_lkr,279.0268593071291
+B-stress,P5,P5 look-ahead scheduler,3,peak_share,0.17274616590910669
+B-stress,P5,P5 look-ahead scheduler,3,batch_hours_out_band,0.0
+B-stress,P5,P5 look-ahead scheduler,3,overrides,21.0
+B-stress,P5,P5 look-ahead scheduler,3,stage_changes,268.0
+B-stress,P5,P5 look-ahead scheduler,3,unmet_kg,2482.200440040659
+B-stress,P5,P5 look-ahead scheduler,3,life_error_h,0.0
+B-stress,P5,P5 look-ahead scheduler,3,spoilage_rate_after_arrival,0.08480865039984556
+B-stress,P2,P2 price rule,4,spoilage_rate,0.016766709261576532
+B-stress,P2,P2 price rule,4,kwh_per_tonne,10.844091068979257
+B-stress,P2,P2 price rule,4,cost_per_tonne_lkr,322.8779921581657
+B-stress,P2,P2 price rule,4,peak_share,0.1646621256083631
+B-stress,P2,P2 price rule,4,batch_hours_out_band,0.0
+B-stress,P2,P2 price rule,4,overrides,69.0
+B-stress,P2,P2 price rule,4,stage_changes,283.0
+B-stress,P2,P2 price rule,4,unmet_kg,6131.147152070355
+B-stress,P2,P2 price rule,4,life_error_h,0.0
+B-stress,P2,P2 price rule,4,spoilage_rate_after_arrival,0.016766709261576532
+B-stress,P4,P4 CoolNest,4,spoilage_rate,0.0
+B-stress,P4,P4 CoolNest,4,kwh_per_tonne,10.921719682945591
+B-stress,P4,P4 CoolNest,4,cost_per_tonne_lkr,308.85900371149773
+B-stress,P4,P4 CoolNest,4,peak_share,0.13193548922154943
+B-stress,P4,P4 CoolNest,4,batch_hours_out_band,0.0
+B-stress,P4,P4 CoolNest,4,overrides,54.0
+B-stress,P4,P4 CoolNest,4,stage_changes,476.0
+B-stress,P4,P4 CoolNest,4,unmet_kg,6131.147152070355
+B-stress,P4,P4 CoolNest,4,life_error_h,0.0
+B-stress,P4,P4 CoolNest,4,spoilage_rate_after_arrival,0.0
+B-stress,P5,P5 look-ahead scheduler,4,spoilage_rate,0.0
+B-stress,P5,P5 look-ahead scheduler,4,kwh_per_tonne,10.854951265845056
+B-stress,P5,P5 look-ahead scheduler,4,cost_per_tonne_lkr,331.70425416363037
+B-stress,P5,P5 look-ahead scheduler,4,peak_share,0.1751900159041255
+B-stress,P5,P5 look-ahead scheduler,4,batch_hours_out_band,0.0
+B-stress,P5,P5 look-ahead scheduler,4,overrides,11.0
+B-stress,P5,P5 look-ahead scheduler,4,stage_changes,253.0
+B-stress,P5,P5 look-ahead scheduler,4,unmet_kg,6131.147152070355
+B-stress,P5,P5 look-ahead scheduler,4,life_error_h,0.0
+B-stress,P5,P5 look-ahead scheduler,4,spoilage_rate_after_arrival,0.0
+B-stress,P2,P2 price rule,5,spoilage_rate,0.04415910037330844
+B-stress,P2,P2 price rule,5,kwh_per_tonne,9.836493444602715
+B-stress,P2,P2 price rule,5,cost_per_tonne_lkr,293.5283877761824
+B-stress,P2,P2 price rule,5,peak_share,0.16652418725125778
+B-stress,P2,P2 price rule,5,batch_hours_out_band,0.0
+B-stress,P2,P2 price rule,5,overrides,61.0
+B-stress,P2,P2 price rule,5,stage_changes,311.0
+B-stress,P2,P2 price rule,5,unmet_kg,3367.953773030336
+B-stress,P2,P2 price rule,5,life_error_h,0.0
+B-stress,P2,P2 price rule,5,spoilage_rate_after_arrival,0.04415910037330844
+B-stress,P4,P4 CoolNest,5,spoilage_rate,0.01399958542581259
+B-stress,P4,P4 CoolNest,5,kwh_per_tonne,9.948901355347216
+B-stress,P4,P4 CoolNest,5,cost_per_tonne_lkr,286.30410849944576
+B-stress,P4,P4 CoolNest,5,peak_share,0.14661585956400036
+B-stress,P4,P4 CoolNest,5,batch_hours_out_band,0.0
+B-stress,P4,P4 CoolNest,5,overrides,46.0
+B-stress,P4,P4 CoolNest,5,stage_changes,499.0
+B-stress,P4,P4 CoolNest,5,unmet_kg,3367.953773030336
+B-stress,P4,P4 CoolNest,5,life_error_h,0.0
+B-stress,P4,P4 CoolNest,5,spoilage_rate_after_arrival,0.01399958542581259
+B-stress,P5,P5 look-ahead scheduler,5,spoilage_rate,0.015833759787533222
+B-stress,P5,P5 look-ahead scheduler,5,kwh_per_tonne,9.902985314198517
+B-stress,P5,P5 look-ahead scheduler,5,cost_per_tonne_lkr,303.039656008506
+B-stress,P5,P5 look-ahead scheduler,5,peak_share,0.1773655651509113
+B-stress,P5,P5 look-ahead scheduler,5,batch_hours_out_band,0.0
+B-stress,P5,P5 look-ahead scheduler,5,overrides,8.0
+B-stress,P5,P5 look-ahead scheduler,5,stage_changes,291.0
+B-stress,P5,P5 look-ahead scheduler,5,unmet_kg,3367.953773030336
+B-stress,P5,P5 look-ahead scheduler,5,life_error_h,0.0
+B-stress,P5,P5 look-ahead scheduler,5,spoilage_rate_after_arrival,0.015833759787533222
+B-stress,P2,P2 price rule,6,spoilage_rate,0.10236260353660083
+B-stress,P2,P2 price rule,6,kwh_per_tonne,9.976054351283535
+B-stress,P2,P2 price rule,6,cost_per_tonne_lkr,300.6028420639853
+B-stress,P2,P2 price rule,6,peak_share,0.17245181389336392
+B-stress,P2,P2 price rule,6,batch_hours_out_band,0.0
+B-stress,P2,P2 price rule,6,overrides,22.0
+B-stress,P2,P2 price rule,6,stage_changes,251.0
+B-stress,P2,P2 price rule,6,unmet_kg,1281.2257479943883
+B-stress,P2,P2 price rule,6,life_error_h,0.0
+B-stress,P2,P2 price rule,6,spoilage_rate_after_arrival,0.10236260353660083
+B-stress,P4,P4 CoolNest,6,spoilage_rate,0.07950059914949639
+B-stress,P4,P4 CoolNest,6,kwh_per_tonne,9.900102185163036
+B-stress,P4,P4 CoolNest,6,cost_per_tonne_lkr,287.1371658211745
+B-stress,P4,P4 CoolNest,6,peak_share,0.14933378173038236
+B-stress,P4,P4 CoolNest,6,batch_hours_out_band,0.0
+B-stress,P4,P4 CoolNest,6,overrides,28.0
+B-stress,P4,P4 CoolNest,6,stage_changes,364.0
+B-stress,P4,P4 CoolNest,6,unmet_kg,868.4090274415942
+B-stress,P4,P4 CoolNest,6,life_error_h,0.0
+B-stress,P4,P4 CoolNest,6,spoilage_rate_after_arrival,0.07950059914949639
+B-stress,P5,P5 look-ahead scheduler,6,spoilage_rate,0.07950059914949639
+B-stress,P5,P5 look-ahead scheduler,6,kwh_per_tonne,9.803569450567197
+B-stress,P5,P5 look-ahead scheduler,6,cost_per_tonne_lkr,301.80841480234466
+B-stress,P5,P5 look-ahead scheduler,6,peak_share,0.1837174387293635
+B-stress,P5,P5 look-ahead scheduler,6,batch_hours_out_band,0.0
+B-stress,P5,P5 look-ahead scheduler,6,overrides,16.0
+B-stress,P5,P5 look-ahead scheduler,6,stage_changes,236.0
+B-stress,P5,P5 look-ahead scheduler,6,unmet_kg,868.4090274415942
+B-stress,P5,P5 look-ahead scheduler,6,life_error_h,0.0
+B-stress,P5,P5 look-ahead scheduler,6,spoilage_rate_after_arrival,0.07950059914949639
+B-stress,P2,P2 price rule,7,spoilage_rate,0.0
+B-stress,P2,P2 price rule,7,kwh_per_tonne,10.132907458849786
+B-stress,P2,P2 price rule,7,cost_per_tonne_lkr,302.290062528863
+B-stress,P2,P2 price rule,7,peak_share,0.16306240626941726
+B-stress,P2,P2 price rule,7,batch_hours_out_band,0.0
+B-stress,P2,P2 price rule,7,overrides,96.0
+B-stress,P2,P2 price rule,7,stage_changes,365.0
+B-stress,P2,P2 price rule,7,unmet_kg,3753.2918578679637
+B-stress,P2,P2 price rule,7,life_error_h,0.0
+B-stress,P2,P2 price rule,7,spoilage_rate_after_arrival,0.0
+B-stress,P4,P4 CoolNest,7,spoilage_rate,0.0
+B-stress,P4,P4 CoolNest,7,kwh_per_tonne,10.335762236374208
+B-stress,P4,P4 CoolNest,7,cost_per_tonne_lkr,299.9076721716332
+B-stress,P4,P4 CoolNest,7,peak_share,0.1481413614150483
+B-stress,P4,P4 CoolNest,7,batch_hours_out_band,0.0
+B-stress,P4,P4 CoolNest,7,overrides,69.0
+B-stress,P4,P4 CoolNest,7,stage_changes,636.0
+B-stress,P4,P4 CoolNest,7,unmet_kg,3753.2918578679637
+B-stress,P4,P4 CoolNest,7,life_error_h,0.0
+B-stress,P4,P4 CoolNest,7,spoilage_rate_after_arrival,0.0
+B-stress,P5,P5 look-ahead scheduler,7,spoilage_rate,0.0
+B-stress,P5,P5 look-ahead scheduler,7,kwh_per_tonne,10.188414415561382
+B-stress,P5,P5 look-ahead scheduler,7,cost_per_tonne_lkr,311.46871775352554
+B-stress,P5,P5 look-ahead scheduler,7,peak_share,0.1703780406957682
+B-stress,P5,P5 look-ahead scheduler,7,batch_hours_out_band,0.0
+B-stress,P5,P5 look-ahead scheduler,7,overrides,9.0
+B-stress,P5,P5 look-ahead scheduler,7,stage_changes,325.0
+B-stress,P5,P5 look-ahead scheduler,7,unmet_kg,3753.2918578679637
+B-stress,P5,P5 look-ahead scheduler,7,life_error_h,0.0
+B-stress,P5,P5 look-ahead scheduler,7,spoilage_rate_after_arrival,0.0
+B-stress,P2,P2 price rule,8,spoilage_rate,0.03529223125517485
+B-stress,P2,P2 price rule,8,kwh_per_tonne,9.817075023980209
+B-stress,P2,P2 price rule,8,cost_per_tonne_lkr,292.0588948006143
+B-stress,P2,P2 price rule,8,peak_share,0.16544219359977658
+B-stress,P2,P2 price rule,8,batch_hours_out_band,0.0
+B-stress,P2,P2 price rule,8,overrides,48.0
+B-stress,P2,P2 price rule,8,stage_changes,261.0
+B-stress,P2,P2 price rule,8,unmet_kg,0.0
+B-stress,P2,P2 price rule,8,life_error_h,0.0
+B-stress,P2,P2 price rule,8,spoilage_rate_after_arrival,0.03529223125517485
+B-stress,P4,P4 CoolNest,8,spoilage_rate,0.021704069649328663
+B-stress,P4,P4 CoolNest,8,kwh_per_tonne,9.860395812714714
+B-stress,P4,P4 CoolNest,8,cost_per_tonne_lkr,275.19031866167313
+B-stress,P4,P4 CoolNest,8,peak_share,0.1252246904396277
+B-stress,P4,P4 CoolNest,8,batch_hours_out_band,0.0
+B-stress,P4,P4 CoolNest,8,overrides,45.0
+B-stress,P4,P4 CoolNest,8,stage_changes,427.0
+B-stress,P4,P4 CoolNest,8,unmet_kg,0.0
+B-stress,P4,P4 CoolNest,8,life_error_h,0.0
+B-stress,P4,P4 CoolNest,8,spoilage_rate_after_arrival,0.021704069649328663
+B-stress,P5,P5 look-ahead scheduler,8,spoilage_rate,0.022079836476844902
+B-stress,P5,P5 look-ahead scheduler,8,kwh_per_tonne,9.757501858158083
+B-stress,P5,P5 look-ahead scheduler,8,cost_per_tonne_lkr,292.98629190279416
+B-stress,P5,P5 look-ahead scheduler,8,peak_share,0.1549533917012948
+B-stress,P5,P5 look-ahead scheduler,8,batch_hours_out_band,0.0
+B-stress,P5,P5 look-ahead scheduler,8,overrides,5.0
+B-stress,P5,P5 look-ahead scheduler,8,stage_changes,225.0
+B-stress,P5,P5 look-ahead scheduler,8,unmet_kg,0.0
+B-stress,P5,P5 look-ahead scheduler,8,life_error_h,0.0
+B-stress,P5,P5 look-ahead scheduler,8,spoilage_rate_after_arrival,0.022079836476844902
+B-stress,P2,P2 price rule,9,spoilage_rate,0.06152704317367806
+B-stress,P2,P2 price rule,9,kwh_per_tonne,9.645366159798849
+B-stress,P2,P2 price rule,9,cost_per_tonne_lkr,285.29307819698033
+B-stress,P2,P2 price rule,9,peak_share,0.16546462322710304
+B-stress,P2,P2 price rule,9,batch_hours_out_band,0.25
+B-stress,P2,P2 price rule,9,overrides,44.0
+B-stress,P2,P2 price rule,9,stage_changes,243.0
+B-stress,P2,P2 price rule,9,unmet_kg,0.0
+B-stress,P2,P2 price rule,9,life_error_h,0.0
+B-stress,P2,P2 price rule,9,spoilage_rate_after_arrival,0.06152704317367806
+B-stress,P4,P4 CoolNest,9,spoilage_rate,0.034945378512496406
+B-stress,P4,P4 CoolNest,9,kwh_per_tonne,9.657677464457683
+B-stress,P4,P4 CoolNest,9,cost_per_tonne_lkr,273.31325567895976
+B-stress,P4,P4 CoolNest,9,peak_share,0.13472012290685897
+B-stress,P4,P4 CoolNest,9,batch_hours_out_band,0.0
+B-stress,P4,P4 CoolNest,9,overrides,44.0
+B-stress,P4,P4 CoolNest,9,stage_changes,389.0
+B-stress,P4,P4 CoolNest,9,unmet_kg,0.0
+B-stress,P4,P4 CoolNest,9,life_error_h,0.0
+B-stress,P4,P4 CoolNest,9,spoilage_rate_after_arrival,0.034945378512496406
+B-stress,P5,P5 look-ahead scheduler,9,spoilage_rate,0.03636496251451676
+B-stress,P5,P5 look-ahead scheduler,9,kwh_per_tonne,9.60950706662207
+B-stress,P5,P5 look-ahead scheduler,9,cost_per_tonne_lkr,296.0358221278196
+B-stress,P5,P5 look-ahead scheduler,9,peak_share,0.18145673245549418
+B-stress,P5,P5 look-ahead scheduler,9,batch_hours_out_band,0.0
+B-stress,P5,P5 look-ahead scheduler,9,overrides,14.0
+B-stress,P5,P5 look-ahead scheduler,9,stage_changes,216.0
+B-stress,P5,P5 look-ahead scheduler,9,unmet_kg,0.0
+B-stress,P5,P5 look-ahead scheduler,9,life_error_h,0.0
+B-stress,P5,P5 look-ahead scheduler,9,spoilage_rate_after_arrival,0.03636496251451676
+B-stress,P2,P2 price rule,10,spoilage_rate,0.05687702992744709
+B-stress,P2,P2 price rule,10,kwh_per_tonne,9.738810504677213
+B-stress,P2,P2 price rule,10,cost_per_tonne_lkr,289.10313330913885
+B-stress,P2,P2 price rule,10,peak_share,0.15810679981990422
+B-stress,P2,P2 price rule,10,batch_hours_out_band,0.0
+B-stress,P2,P2 price rule,10,overrides,85.0
+B-stress,P2,P2 price rule,10,stage_changes,387.0
+B-stress,P2,P2 price rule,10,unmet_kg,1407.0182265224157
+B-stress,P2,P2 price rule,10,life_error_h,0.0
+B-stress,P2,P2 price rule,10,spoilage_rate_after_arrival,0.05687702992744709
+B-stress,P4,P4 CoolNest,10,spoilage_rate,0.05375973900126716
+B-stress,P4,P4 CoolNest,10,kwh_per_tonne,9.949201828093322
+B-stress,P4,P4 CoolNest,10,cost_per_tonne_lkr,291.23879428142806
+B-stress,P4,P4 CoolNest,10,peak_share,0.15328136159334282
+B-stress,P4,P4 CoolNest,10,batch_hours_out_band,0.0
+B-stress,P4,P4 CoolNest,10,overrides,62.0
+B-stress,P4,P4 CoolNest,10,stage_changes,605.0
+B-stress,P4,P4 CoolNest,10,unmet_kg,1407.0182265224157
+B-stress,P4,P4 CoolNest,10,life_error_h,0.0
+B-stress,P4,P4 CoolNest,10,spoilage_rate_after_arrival,0.05375973900126716
+B-stress,P5,P5 look-ahead scheduler,10,spoilage_rate,0.05375973900126716
+B-stress,P5,P5 look-ahead scheduler,10,kwh_per_tonne,9.88268031855051
+B-stress,P5,P5 look-ahead scheduler,10,cost_per_tonne_lkr,304.79562663292774
+B-stress,P5,P5 look-ahead scheduler,10,peak_share,0.18366557086981378
+B-stress,P5,P5 look-ahead scheduler,10,batch_hours_out_band,0.0
+B-stress,P5,P5 look-ahead scheduler,10,overrides,13.0
+B-stress,P5,P5 look-ahead scheduler,10,stage_changes,363.0
+B-stress,P5,P5 look-ahead scheduler,10,unmet_kg,1407.0182265224157
+B-stress,P5,P5 look-ahead scheduler,10,life_error_h,0.0
+B-stress,P5,P5 look-ahead scheduler,10,spoilage_rate_after_arrival,0.05375973900126716
+B-stress,P2,P2 price rule,11,spoilage_rate,0.07717758775630541
+B-stress,P2,P2 price rule,11,kwh_per_tonne,9.316930912992484
+B-stress,P2,P2 price rule,11,cost_per_tonne_lkr,277.26319124581784
+B-stress,P2,P2 price rule,11,peak_share,0.17198211905824662
+B-stress,P2,P2 price rule,11,batch_hours_out_band,0.0
+B-stress,P2,P2 price rule,11,overrides,51.0
+B-stress,P2,P2 price rule,11,stage_changes,285.0
+B-stress,P2,P2 price rule,11,unmet_kg,0.0
+B-stress,P2,P2 price rule,11,life_error_h,0.0
+B-stress,P2,P2 price rule,11,spoilage_rate_after_arrival,0.07717758775630541
+B-stress,P4,P4 CoolNest,11,spoilage_rate,0.05516138342663485
+B-stress,P4,P4 CoolNest,11,kwh_per_tonne,9.380204727590838
+B-stress,P4,P4 CoolNest,11,cost_per_tonne_lkr,272.89563766105675
+B-stress,P4,P4 CoolNest,11,peak_share,0.15623150297558003
+B-stress,P4,P4 CoolNest,11,batch_hours_out_band,0.0
+B-stress,P4,P4 CoolNest,11,overrides,43.0
+B-stress,P4,P4 CoolNest,11,stage_changes,421.0
+B-stress,P4,P4 CoolNest,11,unmet_kg,0.0
+B-stress,P4,P4 CoolNest,11,life_error_h,0.0
+B-stress,P4,P4 CoolNest,11,spoilage_rate_after_arrival,0.05516138342663485
+B-stress,P5,P5 look-ahead scheduler,11,spoilage_rate,0.05516138342663485
+B-stress,P5,P5 look-ahead scheduler,11,kwh_per_tonne,9.268960980421323
+B-stress,P5,P5 look-ahead scheduler,11,cost_per_tonne_lkr,283.3994383026919
+B-stress,P5,P5 look-ahead scheduler,11,peak_share,0.180012127785483
+B-stress,P5,P5 look-ahead scheduler,11,batch_hours_out_band,0.0
+B-stress,P5,P5 look-ahead scheduler,11,overrides,13.0
+B-stress,P5,P5 look-ahead scheduler,11,stage_changes,242.0
+B-stress,P5,P5 look-ahead scheduler,11,unmet_kg,0.0
+B-stress,P5,P5 look-ahead scheduler,11,life_error_h,0.0
+B-stress,P5,P5 look-ahead scheduler,11,spoilage_rate_after_arrival,0.05516138342663485
+B-stress,P2,P2 price rule,12,spoilage_rate,0.018590898945787953
+B-stress,P2,P2 price rule,12,kwh_per_tonne,10.411404956856169
+B-stress,P2,P2 price rule,12,cost_per_tonne_lkr,307.77886016519204
+B-stress,P2,P2 price rule,12,peak_share,0.15458307731604295
+B-stress,P2,P2 price rule,12,batch_hours_out_band,0.25
+B-stress,P2,P2 price rule,12,overrides,95.0
+B-stress,P2,P2 price rule,12,stage_changes,361.0
+B-stress,P2,P2 price rule,12,unmet_kg,515.3980343525732
+B-stress,P2,P2 price rule,12,life_error_h,0.0
+B-stress,P2,P2 price rule,12,spoilage_rate_after_arrival,0.018590898945787953
+B-stress,P4,P4 CoolNest,12,spoilage_rate,0.009288111273323614
+B-stress,P4,P4 CoolNest,12,kwh_per_tonne,10.619443411633203
+B-stress,P4,P4 CoolNest,12,cost_per_tonne_lkr,306.0856458445513
+B-stress,P4,P4 CoolNest,12,peak_share,0.14303835780715377
+B-stress,P4,P4 CoolNest,12,batch_hours_out_band,0.0
+B-stress,P4,P4 CoolNest,12,overrides,66.0
+B-stress,P4,P4 CoolNest,12,stage_changes,598.0
+B-stress,P4,P4 CoolNest,12,unmet_kg,515.3980343525732
+B-stress,P4,P4 CoolNest,12,life_error_h,0.0
+B-stress,P4,P4 CoolNest,12,spoilage_rate_after_arrival,0.009288111273323614
+B-stress,P5,P5 look-ahead scheduler,12,spoilage_rate,0.010140755180297842
+B-stress,P5,P5 look-ahead scheduler,12,kwh_per_tonne,10.50143945834536
+B-stress,P5,P5 look-ahead scheduler,12,cost_per_tonne_lkr,318.7292839797732
+B-stress,P5,P5 look-ahead scheduler,12,peak_share,0.16746848150020457
+B-stress,P5,P5 look-ahead scheduler,12,batch_hours_out_band,0.0
+B-stress,P5,P5 look-ahead scheduler,12,overrides,10.0
+B-stress,P5,P5 look-ahead scheduler,12,stage_changes,309.0
+B-stress,P5,P5 look-ahead scheduler,12,unmet_kg,515.3980343525732
+B-stress,P5,P5 look-ahead scheduler,12,life_error_h,0.0
+B-stress,P5,P5 look-ahead scheduler,12,spoilage_rate_after_arrival,0.010140755180297842
+B-stress,P2,P2 price rule,13,spoilage_rate,0.10014839549734887
+B-stress,P2,P2 price rule,13,kwh_per_tonne,10.088550583157232
+B-stress,P2,P2 price rule,13,cost_per_tonne_lkr,306.49746949107947
+B-stress,P2,P2 price rule,13,peak_share,0.17806093583896357
+B-stress,P2,P2 price rule,13,batch_hours_out_band,0.0
+B-stress,P2,P2 price rule,13,overrides,59.0
+B-stress,P2,P2 price rule,13,stage_changes,303.0
+B-stress,P2,P2 price rule,13,unmet_kg,951.7817859682596
+B-stress,P2,P2 price rule,13,life_error_h,0.0
+B-stress,P2,P2 price rule,13,spoilage_rate_after_arrival,0.10014839549734887
+B-stress,P4,P4 CoolNest,13,spoilage_rate,0.08617252175248621
+B-stress,P4,P4 CoolNest,13,kwh_per_tonne,10.206500977864073
+B-stress,P4,P4 CoolNest,13,cost_per_tonne_lkr,303.0100681589403
+B-stress,P4,P4 CoolNest,13,peak_share,0.16472025021667253
+B-stress,P4,P4 CoolNest,13,batch_hours_out_band,0.0
+B-stress,P4,P4 CoolNest,13,overrides,47.0
+B-stress,P4,P4 CoolNest,13,stage_changes,541.0
+B-stress,P4,P4 CoolNest,13,unmet_kg,951.7817859682596
+B-stress,P4,P4 CoolNest,13,life_error_h,0.0
+B-stress,P4,P4 CoolNest,13,spoilage_rate_after_arrival,0.08617252175248621
+B-stress,P5,P5 look-ahead scheduler,13,spoilage_rate,0.09100251280995587
+B-stress,P5,P5 look-ahead scheduler,13,kwh_per_tonne,10.107221666826758
+B-stress,P5,P5 look-ahead scheduler,13,cost_per_tonne_lkr,313.87657729354794
+B-stress,P5,P5 look-ahead scheduler,13,peak_share,0.18374678713485074
+B-stress,P5,P5 look-ahead scheduler,13,batch_hours_out_band,0.0
+B-stress,P5,P5 look-ahead scheduler,13,overrides,15.0
+B-stress,P5,P5 look-ahead scheduler,13,stage_changes,287.0
+B-stress,P5,P5 look-ahead scheduler,13,unmet_kg,951.7817859682596
+B-stress,P5,P5 look-ahead scheduler,13,life_error_h,0.0
+B-stress,P5,P5 look-ahead scheduler,13,spoilage_rate_after_arrival,0.09100251280995587
+B-stress,P2,P2 price rule,14,spoilage_rate,0.0
+B-stress,P2,P2 price rule,14,kwh_per_tonne,9.145999400569774
+B-stress,P2,P2 price rule,14,cost_per_tonne_lkr,271.1841542581607
+B-stress,P2,P2 price rule,14,peak_share,0.15808366933077672
+B-stress,P2,P2 price rule,14,batch_hours_out_band,0.5
+B-stress,P2,P2 price rule,14,overrides,98.0
+B-stress,P2,P2 price rule,14,stage_changes,415.0
+B-stress,P2,P2 price rule,14,unmet_kg,358.5101293175848
+B-stress,P2,P2 price rule,14,life_error_h,0.0
+B-stress,P2,P2 price rule,14,spoilage_rate_after_arrival,0.0
+B-stress,P4,P4 CoolNest,14,spoilage_rate,0.0
+B-stress,P4,P4 CoolNest,14,kwh_per_tonne,9.33536644512396
+B-stress,P4,P4 CoolNest,14,cost_per_tonne_lkr,271.82556003844536
+B-stress,P4,P4 CoolNest,14,peak_share,0.15018368215508246
+B-stress,P4,P4 CoolNest,14,batch_hours_out_band,0.0
+B-stress,P4,P4 CoolNest,14,overrides,72.0
+B-stress,P4,P4 CoolNest,14,stage_changes,668.0
+B-stress,P4,P4 CoolNest,14,unmet_kg,358.5101293175848
+B-stress,P4,P4 CoolNest,14,life_error_h,0.0
+B-stress,P4,P4 CoolNest,14,spoilage_rate_after_arrival,0.0
+B-stress,P5,P5 look-ahead scheduler,14,spoilage_rate,0.0
+B-stress,P5,P5 look-ahead scheduler,14,kwh_per_tonne,9.28332970383712
+B-stress,P5,P5 look-ahead scheduler,14,cost_per_tonne_lkr,284.5197000439719
+B-stress,P5,P5 look-ahead scheduler,14,peak_share,0.17450439677743276
+B-stress,P5,P5 look-ahead scheduler,14,batch_hours_out_band,0.0
+B-stress,P5,P5 look-ahead scheduler,14,overrides,2.0
+B-stress,P5,P5 look-ahead scheduler,14,stage_changes,363.0
+B-stress,P5,P5 look-ahead scheduler,14,unmet_kg,358.5101293175848
+B-stress,P5,P5 look-ahead scheduler,14,life_error_h,0.0
+B-stress,P5,P5 look-ahead scheduler,14,spoilage_rate_after_arrival,0.0
+B-stress,P2,P2 price rule,15,spoilage_rate,0.12087881102807611
+B-stress,P2,P2 price rule,15,kwh_per_tonne,8.750186749514508
+B-stress,P2,P2 price rule,15,cost_per_tonne_lkr,263.34298511865467
+B-stress,P2,P2 price rule,15,peak_share,0.17416372114270298
+B-stress,P2,P2 price rule,15,batch_hours_out_band,0.0
+B-stress,P2,P2 price rule,15,overrides,32.0
+B-stress,P2,P2 price rule,15,stage_changes,275.0
+B-stress,P2,P2 price rule,15,unmet_kg,0.0
+B-stress,P2,P2 price rule,15,life_error_h,0.0
+B-stress,P2,P2 price rule,15,spoilage_rate_after_arrival,0.12087881102807611
+B-stress,P4,P4 CoolNest,15,spoilage_rate,0.10699170065297806
+B-stress,P4,P4 CoolNest,15,kwh_per_tonne,8.906412321022943
+B-stress,P4,P4 CoolNest,15,cost_per_tonne_lkr,263.2631439041808
+B-stress,P4,P4 CoolNest,15,peak_share,0.16030739603999722
+B-stress,P4,P4 CoolNest,15,batch_hours_out_band,0.0
+B-stress,P4,P4 CoolNest,15,overrides,28.0
+B-stress,P4,P4 CoolNest,15,stage_changes,450.0
+B-stress,P4,P4 CoolNest,15,unmet_kg,0.0
+B-stress,P4,P4 CoolNest,15,life_error_h,0.0
+B-stress,P4,P4 CoolNest,15,spoilage_rate_after_arrival,0.10699170065297806
+B-stress,P5,P5 look-ahead scheduler,15,spoilage_rate,0.10699170065297806
+B-stress,P5,P5 look-ahead scheduler,15,kwh_per_tonne,8.860777442543588
+B-stress,P5,P5 look-ahead scheduler,15,cost_per_tonne_lkr,270.24501660931924
+B-stress,P5,P5 look-ahead scheduler,15,peak_share,0.1730048123235683
+B-stress,P5,P5 look-ahead scheduler,15,batch_hours_out_band,0.0
+B-stress,P5,P5 look-ahead scheduler,15,overrides,5.0
+B-stress,P5,P5 look-ahead scheduler,15,stage_changes,303.0
+B-stress,P5,P5 look-ahead scheduler,15,unmet_kg,0.0
+B-stress,P5,P5 look-ahead scheduler,15,life_error_h,0.0
+B-stress,P5,P5 look-ahead scheduler,15,spoilage_rate_after_arrival,0.10699170065297806
+B-stress,P2,P2 price rule,16,spoilage_rate,0.08932436816053187
+B-stress,P2,P2 price rule,16,kwh_per_tonne,9.458799810509007
+B-stress,P2,P2 price rule,16,cost_per_tonne_lkr,278.27806471523655
+B-stress,P2,P2 price rule,16,peak_share,0.1602651272855374
+B-stress,P2,P2 price rule,16,batch_hours_out_band,0.0
+B-stress,P2,P2 price rule,16,overrides,42.0
+B-stress,P2,P2 price rule,16,stage_changes,241.0
+B-stress,P2,P2 price rule,16,unmet_kg,0.0
+B-stress,P2,P2 price rule,16,life_error_h,0.0
+B-stress,P2,P2 price rule,16,spoilage_rate_after_arrival,0.08932436816053187
+B-stress,P4,P4 CoolNest,16,spoilage_rate,0.07802331053926541
+B-stress,P4,P4 CoolNest,16,kwh_per_tonne,9.51798866662388
+B-stress,P4,P4 CoolNest,16,cost_per_tonne_lkr,267.7009281513192
+B-stress,P4,P4 CoolNest,16,peak_share,0.12958912428735841
+B-stress,P4,P4 CoolNest,16,batch_hours_out_band,0.0
+B-stress,P4,P4 CoolNest,16,overrides,45.0
+B-stress,P4,P4 CoolNest,16,stage_changes,380.0
+B-stress,P4,P4 CoolNest,16,unmet_kg,0.0
+B-stress,P4,P4 CoolNest,16,life_error_h,0.0
+B-stress,P4,P4 CoolNest,16,spoilage_rate_after_arrival,0.07802331053926541
+B-stress,P5,P5 look-ahead scheduler,16,spoilage_rate,0.07802331053926541
+B-stress,P5,P5 look-ahead scheduler,16,kwh_per_tonne,9.453145080117658
+B-stress,P5,P5 look-ahead scheduler,16,cost_per_tonne_lkr,287.2370956687455
+B-stress,P5,P5 look-ahead scheduler,16,peak_share,0.17101910214363505
+B-stress,P5,P5 look-ahead scheduler,16,batch_hours_out_band,0.0
+B-stress,P5,P5 look-ahead scheduler,16,overrides,20.0
+B-stress,P5,P5 look-ahead scheduler,16,stage_changes,215.0
+B-stress,P5,P5 look-ahead scheduler,16,unmet_kg,0.0
+B-stress,P5,P5 look-ahead scheduler,16,life_error_h,0.0
+B-stress,P5,P5 look-ahead scheduler,16,spoilage_rate_after_arrival,0.07802331053926541
+B-stress,P2,P2 price rule,17,spoilage_rate,0.07104440742264256
+B-stress,P2,P2 price rule,17,kwh_per_tonne,9.974039470076132
+B-stress,P2,P2 price rule,17,cost_per_tonne_lkr,297.99405390499595
+B-stress,P2,P2 price rule,17,peak_share,0.16696052994210286
+B-stress,P2,P2 price rule,17,batch_hours_out_band,0.0
+B-stress,P2,P2 price rule,17,overrides,74.0
+B-stress,P2,P2 price rule,17,stage_changes,342.0
+B-stress,P2,P2 price rule,17,unmet_kg,1847.312809208544
+B-stress,P2,P2 price rule,17,life_error_h,0.0
+B-stress,P2,P2 price rule,17,spoilage_rate_after_arrival,0.07104440742264256
+B-stress,P4,P4 CoolNest,17,spoilage_rate,0.06562077131231873
+B-stress,P4,P4 CoolNest,17,kwh_per_tonne,10.154573288971172
+B-stress,P4,P4 CoolNest,17,cost_per_tonne_lkr,299.61133687979265
+B-stress,P4,P4 CoolNest,17,peak_share,0.16122994255608486
+B-stress,P4,P4 CoolNest,17,batch_hours_out_band,0.0
+B-stress,P4,P4 CoolNest,17,overrides,50.0
+B-stress,P4,P4 CoolNest,17,stage_changes,536.0
+B-stress,P4,P4 CoolNest,17,unmet_kg,1847.312809208544
+B-stress,P4,P4 CoolNest,17,life_error_h,0.0
+B-stress,P4,P4 CoolNest,17,spoilage_rate_after_arrival,0.06562077131231873
+B-stress,P5,P5 look-ahead scheduler,17,spoilage_rate,0.06562077131231873
+B-stress,P5,P5 look-ahead scheduler,17,kwh_per_tonne,10.034699135088237
+B-stress,P5,P5 look-ahead scheduler,17,cost_per_tonne_lkr,309.08615051421947
+B-stress,P5,P5 look-ahead scheduler,17,peak_share,0.1770818123815423
+B-stress,P5,P5 look-ahead scheduler,17,batch_hours_out_band,0.0
+B-stress,P5,P5 look-ahead scheduler,17,overrides,14.0
+B-stress,P5,P5 look-ahead scheduler,17,stage_changes,285.0
+B-stress,P5,P5 look-ahead scheduler,17,unmet_kg,1847.312809208544
+B-stress,P5,P5 look-ahead scheduler,17,life_error_h,0.0
+B-stress,P5,P5 look-ahead scheduler,17,spoilage_rate_after_arrival,0.06562077131231873
+B-stress,P2,P2 price rule,18,spoilage_rate,0.00902048725777418
+B-stress,P2,P2 price rule,18,kwh_per_tonne,10.034675168542705
+B-stress,P2,P2 price rule,18,cost_per_tonne_lkr,301.4837451955203
+B-stress,P2,P2 price rule,18,peak_share,0.1693606359700197
+B-stress,P2,P2 price rule,18,batch_hours_out_band,0.0
+B-stress,P2,P2 price rule,18,overrides,68.0
+B-stress,P2,P2 price rule,18,stage_changes,321.0
+B-stress,P2,P2 price rule,18,unmet_kg,635.8877591172496
+B-stress,P2,P2 price rule,18,life_error_h,0.0
+B-stress,P2,P2 price rule,18,spoilage_rate_after_arrival,0.00902048725777418
+B-stress,P4,P4 CoolNest,18,spoilage_rate,0.002957531838232672
+B-stress,P4,P4 CoolNest,18,kwh_per_tonne,10.129311615173403
+B-stress,P4,P4 CoolNest,18,cost_per_tonne_lkr,290.59140052526266
+B-stress,P4,P4 CoolNest,18,peak_share,0.14070544901041637
+B-stress,P4,P4 CoolNest,18,batch_hours_out_band,0.0
+B-stress,P4,P4 CoolNest,18,overrides,64.0
+B-stress,P4,P4 CoolNest,18,stage_changes,585.0
+B-stress,P4,P4 CoolNest,18,unmet_kg,161.56342500341594
+B-stress,P4,P4 CoolNest,18,life_error_h,0.0
+B-stress,P4,P4 CoolNest,18,spoilage_rate_after_arrival,0.002957531838232672
+B-stress,P5,P5 look-ahead scheduler,18,spoilage_rate,0.002957531838232672
+B-stress,P5,P5 look-ahead scheduler,18,kwh_per_tonne,10.031585071251591
+B-stress,P5,P5 look-ahead scheduler,18,cost_per_tonne_lkr,305.118459090499
+B-stress,P5,P5 look-ahead scheduler,18,peak_share,0.17092104667073174
+B-stress,P5,P5 look-ahead scheduler,18,batch_hours_out_band,0.0
+B-stress,P5,P5 look-ahead scheduler,18,overrides,8.0
+B-stress,P5,P5 look-ahead scheduler,18,stage_changes,293.0
+B-stress,P5,P5 look-ahead scheduler,18,unmet_kg,161.56342500341594
+B-stress,P5,P5 look-ahead scheduler,18,life_error_h,0.0
+B-stress,P5,P5 look-ahead scheduler,18,spoilage_rate_after_arrival,0.002957531838232672
+B-stress,P2,P2 price rule,19,spoilage_rate,0.008446595578373255
+B-stress,P2,P2 price rule,19,kwh_per_tonne,9.492090433444977
+B-stress,P2,P2 price rule,19,cost_per_tonne_lkr,279.6961384534606
+B-stress,P2,P2 price rule,19,peak_share,0.1593926237647428
+B-stress,P2,P2 price rule,19,batch_hours_out_band,0.0
+B-stress,P2,P2 price rule,19,overrides,52.0
+B-stress,P2,P2 price rule,19,stage_changes,279.0
+B-stress,P2,P2 price rule,19,unmet_kg,4623.347978011933
+B-stress,P2,P2 price rule,19,life_error_h,0.0
+B-stress,P2,P2 price rule,19,spoilage_rate_after_arrival,0.008446595578373255
+B-stress,P4,P4 CoolNest,19,spoilage_rate,0.0
+B-stress,P4,P4 CoolNest,19,kwh_per_tonne,9.497886899512382
+B-stress,P4,P4 CoolNest,19,cost_per_tonne_lkr,269.62506579688466
+B-stress,P4,P4 CoolNest,19,peak_share,0.13885226240770376
+B-stress,P4,P4 CoolNest,19,batch_hours_out_band,0.0
+B-stress,P4,P4 CoolNest,19,overrides,54.0
+B-stress,P4,P4 CoolNest,19,stage_changes,492.0
+B-stress,P4,P4 CoolNest,19,unmet_kg,4623.347978011933
+B-stress,P4,P4 CoolNest,19,life_error_h,0.0
+B-stress,P4,P4 CoolNest,19,spoilage_rate_after_arrival,0.0
+B-stress,P5,P5 look-ahead scheduler,19,spoilage_rate,0.0
+B-stress,P5,P5 look-ahead scheduler,19,kwh_per_tonne,9.414126351660709
+B-stress,P5,P5 look-ahead scheduler,19,cost_per_tonne_lkr,288.4987597977912
+B-stress,P5,P5 look-ahead scheduler,19,peak_share,0.17313802612018855
+B-stress,P5,P5 look-ahead scheduler,19,batch_hours_out_band,0.0
+B-stress,P5,P5 look-ahead scheduler,19,overrides,3.0
+B-stress,P5,P5 look-ahead scheduler,19,stage_changes,237.0
+B-stress,P5,P5 look-ahead scheduler,19,unmet_kg,4623.347978011933
+B-stress,P5,P5 look-ahead scheduler,19,life_error_h,0.0
+B-stress,P5,P5 look-ahead scheduler,19,spoilage_rate_after_arrival,0.0
+B-stress,P2,P2 price rule,20,spoilage_rate,0.015617750667377242
+B-stress,P2,P2 price rule,20,kwh_per_tonne,10.593607050942744
+B-stress,P2,P2 price rule,20,cost_per_tonne_lkr,312.5982811366461
+B-stress,P2,P2 price rule,20,peak_share,0.15508726174755796
+B-stress,P2,P2 price rule,20,batch_hours_out_band,0.0
+B-stress,P2,P2 price rule,20,overrides,96.0
+B-stress,P2,P2 price rule,20,stage_changes,355.0
+B-stress,P2,P2 price rule,20,unmet_kg,349.6486469509627
+B-stress,P2,P2 price rule,20,life_error_h,0.0
+B-stress,P2,P2 price rule,20,spoilage_rate_after_arrival,0.015617750667377242
+B-stress,P4,P4 CoolNest,20,spoilage_rate,0.0022547954437969766
+B-stress,P4,P4 CoolNest,20,kwh_per_tonne,10.778649419588154
+B-stress,P4,P4 CoolNest,20,cost_per_tonne_lkr,311.7777262894946
+B-stress,P4,P4 CoolNest,20,peak_share,0.1471570636034728
+B-stress,P4,P4 CoolNest,20,batch_hours_out_band,0.0
+B-stress,P4,P4 CoolNest,20,overrides,62.0
+B-stress,P4,P4 CoolNest,20,stage_changes,582.0
+B-stress,P4,P4 CoolNest,20,unmet_kg,349.6486469509629
+B-stress,P4,P4 CoolNest,20,life_error_h,0.0
+B-stress,P4,P4 CoolNest,20,spoilage_rate_after_arrival,0.0022547954437969766
+B-stress,P5,P5 look-ahead scheduler,20,spoilage_rate,0.003387684962105223
+B-stress,P5,P5 look-ahead scheduler,20,kwh_per_tonne,10.606811763866851
+B-stress,P5,P5 look-ahead scheduler,20,cost_per_tonne_lkr,324.7924912800315
+B-stress,P5,P5 look-ahead scheduler,20,peak_share,0.1703398701572485
+B-stress,P5,P5 look-ahead scheduler,20,batch_hours_out_band,0.0
+B-stress,P5,P5 look-ahead scheduler,20,overrides,13.0
+B-stress,P5,P5 look-ahead scheduler,20,stage_changes,275.0
+B-stress,P5,P5 look-ahead scheduler,20,unmet_kg,349.6486469509629
+B-stress,P5,P5 look-ahead scheduler,20,life_error_h,0.0
+B-stress,P5,P5 look-ahead scheduler,20,spoilage_rate_after_arrival,0.003387684962105223
+E,P2,P2 price rule,1,spoilage_rate,0.12152594488384698
+E,P2,P2 price rule,1,kwh_per_tonne,103.89035488295777
+E,P2,P2 price rule,1,cost_per_tonne_lkr,3012.8202916057844
+E,P2,P2 price rule,1,peak_share,0.16557290694890162
+E,P2,P2 price rule,1,batch_hours_out_band,2.75
+E,P2,P2 price rule,1,overrides,356.0
+E,P2,P2 price rule,1,stage_changes,1214.0
+E,P2,P2 price rule,1,unmet_kg,7195.164355167223
+E,P2,P2 price rule,1,life_error_h,0.0
+E,P2,P2 price rule,1,spoilage_rate_after_arrival,0.12152594488384698
+E,P4,P4 CoolNest,1,spoilage_rate,0.11559125454689088
+E,P4,P4 CoolNest,1,kwh_per_tonne,105.28218761515708
+E,P4,P4 CoolNest,1,cost_per_tonne_lkr,3053.1834408395416
+E,P4,P4 CoolNest,1,peak_share,0.17420327954006404
+E,P4,P4 CoolNest,1,batch_hours_out_band,0.0
+E,P4,P4 CoolNest,1,overrides,34.0
+E,P4,P4 CoolNest,1,stage_changes,2390.0
+E,P4,P4 CoolNest,1,unmet_kg,7195.164355167223
+E,P4,P4 CoolNest,1,life_error_h,0.0
+E,P4,P4 CoolNest,1,spoilage_rate_after_arrival,0.11559125454689088
+E,P5,P5 look-ahead scheduler,1,spoilage_rate,0.11276582302197248
+E,P5,P5 look-ahead scheduler,1,kwh_per_tonne,105.62447176002222
+E,P5,P5 look-ahead scheduler,1,cost_per_tonne_lkr,3063.1096810406452
+E,P5,P5 look-ahead scheduler,1,peak_share,0.17293191379182465
+E,P5,P5 look-ahead scheduler,1,batch_hours_out_band,0.0
+E,P5,P5 look-ahead scheduler,1,overrides,125.0
+E,P5,P5 look-ahead scheduler,1,stage_changes,1101.0
+E,P5,P5 look-ahead scheduler,1,unmet_kg,7195.164355167223
+E,P5,P5 look-ahead scheduler,1,life_error_h,0.0
+E,P5,P5 look-ahead scheduler,1,spoilage_rate_after_arrival,0.11276582302197248
+E,P2,P2 price rule,2,spoilage_rate,0.09441419469246543
+E,P2,P2 price rule,2,kwh_per_tonne,93.95437485056115
+E,P2,P2 price rule,2,cost_per_tonne_lkr,2724.6768706662806
+E,P2,P2 price rule,2,peak_share,0.16303097639422795
+E,P2,P2 price rule,2,batch_hours_out_band,0.25
+E,P2,P2 price rule,2,overrides,372.0
+E,P2,P2 price rule,2,stage_changes,1245.0
+E,P2,P2 price rule,2,unmet_kg,2407.9279584323453
+E,P2,P2 price rule,2,life_error_h,0.0
+E,P2,P2 price rule,2,spoilage_rate_after_arrival,0.09441419469246543
+E,P4,P4 CoolNest,2,spoilage_rate,0.09194600519110913
+E,P4,P4 CoolNest,2,kwh_per_tonne,95.10534500255024
+E,P4,P4 CoolNest,2,cost_per_tonne_lkr,2758.055005073963
+E,P4,P4 CoolNest,2,peak_share,0.17228871026087303
+E,P4,P4 CoolNest,2,batch_hours_out_band,0.0
+E,P4,P4 CoolNest,2,overrides,18.0
+E,P4,P4 CoolNest,2,stage_changes,2511.0
+E,P4,P4 CoolNest,2,unmet_kg,2407.9279584323453
+E,P4,P4 CoolNest,2,life_error_h,0.0
+E,P4,P4 CoolNest,2,spoilage_rate_after_arrival,0.09194600519110913
+E,P5,P5 look-ahead scheduler,2,spoilage_rate,0.09194600519110913
+E,P5,P5 look-ahead scheduler,2,kwh_per_tonne,95.52761527092613
+E,P5,P5 look-ahead scheduler,2,cost_per_tonne_lkr,2770.3008428568633
+E,P5,P5 look-ahead scheduler,2,peak_share,0.1705618536126157
+E,P5,P5 look-ahead scheduler,2,batch_hours_out_band,0.0
+E,P5,P5 look-ahead scheduler,2,overrides,100.0
+E,P5,P5 look-ahead scheduler,2,stage_changes,1104.0
+E,P5,P5 look-ahead scheduler,2,unmet_kg,2407.9279584323453
+E,P5,P5 look-ahead scheduler,2,life_error_h,0.0
+E,P5,P5 look-ahead scheduler,2,spoilage_rate_after_arrival,0.09194600519110913
+E,P2,P2 price rule,3,spoilage_rate,0.12288664030376581
+E,P2,P2 price rule,3,kwh_per_tonne,91.07486589853251
+E,P2,P2 price rule,3,cost_per_tonne_lkr,2641.1711110574497
+E,P2,P2 price rule,3,peak_share,0.16644074938049713
+E,P2,P2 price rule,3,batch_hours_out_band,3.0
+E,P2,P2 price rule,3,overrides,348.0
+E,P2,P2 price rule,3,stage_changes,1228.0
+E,P2,P2 price rule,3,unmet_kg,6411.262577863947
+E,P2,P2 price rule,3,life_error_h,0.0
+E,P2,P2 price rule,3,spoilage_rate_after_arrival,0.12288664030376581
+E,P4,P4 CoolNest,3,spoilage_rate,0.11669434024111099
+E,P4,P4 CoolNest,3,kwh_per_tonne,92.05315556523054
+E,P4,P4 CoolNest,3,cost_per_tonne_lkr,2669.541511391691
+E,P4,P4 CoolNest,3,peak_share,0.17213850844753859
+E,P4,P4 CoolNest,3,batch_hours_out_band,0.0
+E,P4,P4 CoolNest,3,overrides,34.0
+E,P4,P4 CoolNest,3,stage_changes,2425.0
+E,P4,P4 CoolNest,3,unmet_kg,6411.262577863947
+E,P4,P4 CoolNest,3,life_error_h,0.0
+E,P4,P4 CoolNest,3,spoilage_rate_after_arrival,0.11669434024111099
+E,P5,P5 look-ahead scheduler,3,spoilage_rate,0.116694340241111
+E,P5,P5 look-ahead scheduler,3,kwh_per_tonne,92.5228463939866
+E,P5,P5 look-ahead scheduler,3,cost_per_tonne_lkr,2683.162545425613
+E,P5,P5 look-ahead scheduler,3,peak_share,0.17002006036673817
+E,P5,P5 look-ahead scheduler,3,batch_hours_out_band,0.0
+E,P5,P5 look-ahead scheduler,3,overrides,74.0
+E,P5,P5 look-ahead scheduler,3,stage_changes,1125.0
+E,P5,P5 look-ahead scheduler,3,unmet_kg,6411.262577863947
+E,P5,P5 look-ahead scheduler,3,life_error_h,0.0
+E,P5,P5 look-ahead scheduler,3,spoilage_rate_after_arrival,0.116694340241111
+E,P2,P2 price rule,4,spoilage_rate,0.07731636619560583
+E,P2,P2 price rule,4,kwh_per_tonne,108.6693795919407
+E,P2,P2 price rule,4,cost_per_tonne_lkr,3151.41200816629
+E,P2,P2 price rule,4,peak_share,0.164225854346132
+E,P2,P2 price rule,4,batch_hours_out_band,2.0
+E,P2,P2 price rule,4,overrides,383.0
+E,P2,P2 price rule,4,stage_changes,1262.0
+E,P2,P2 price rule,4,unmet_kg,6950.362872243822
+E,P2,P2 price rule,4,life_error_h,0.0
+E,P2,P2 price rule,4,spoilage_rate_after_arrival,0.07731636619560583
+E,P4,P4 CoolNest,4,spoilage_rate,0.07731636619560583
+E,P4,P4 CoolNest,4,kwh_per_tonne,110.2044565565524
+E,P4,P4 CoolNest,4,cost_per_tonne_lkr,3195.9292401400185
+E,P4,P4 CoolNest,4,peak_share,0.17306601571752642
+E,P4,P4 CoolNest,4,batch_hours_out_band,0.0
+E,P4,P4 CoolNest,4,overrides,19.0
+E,P4,P4 CoolNest,4,stage_changes,2515.0
+E,P4,P4 CoolNest,4,unmet_kg,6950.362872243822
+E,P4,P4 CoolNest,4,life_error_h,0.0
+E,P4,P4 CoolNest,4,spoilage_rate_after_arrival,0.07731636619560583
+E,P5,P5 look-ahead scheduler,4,spoilage_rate,0.07464673621934977
+E,P5,P5 look-ahead scheduler,4,kwh_per_tonne,110.68634825006039
+E,P5,P5 look-ahead scheduler,4,cost_per_tonne_lkr,3209.90409925175
+E,P5,P5 look-ahead scheduler,4,peak_share,0.17074915389453382
+E,P5,P5 look-ahead scheduler,4,batch_hours_out_band,0.0
+E,P5,P5 look-ahead scheduler,4,overrides,108.0
+E,P5,P5 look-ahead scheduler,4,stage_changes,1159.0
+E,P5,P5 look-ahead scheduler,4,unmet_kg,6751.8759781826375
+E,P5,P5 look-ahead scheduler,4,life_error_h,0.0
+E,P5,P5 look-ahead scheduler,4,spoilage_rate_after_arrival,0.07464673621934977
+E,P2,P2 price rule,5,spoilage_rate,0.07523744741229946
+E,P2,P2 price rule,5,kwh_per_tonne,98.580376038852
+E,P2,P2 price rule,5,cost_per_tonne_lkr,2858.830905126712
+E,P2,P2 price rule,5,peak_share,0.1657667862407699
+E,P2,P2 price rule,5,batch_hours_out_band,4.5
+E,P2,P2 price rule,5,overrides,365.0
+E,P2,P2 price rule,5,stage_changes,1258.0
+E,P2,P2 price rule,5,unmet_kg,4256.981175014479
+E,P2,P2 price rule,5,life_error_h,0.0
+E,P2,P2 price rule,5,spoilage_rate_after_arrival,0.07523744741229946
+E,P4,P4 CoolNest,5,spoilage_rate,0.05835149868051981
+E,P4,P4 CoolNest,5,kwh_per_tonne,99.79279531692981
+E,P4,P4 CoolNest,5,cost_per_tonne_lkr,2893.991064190967
+E,P4,P4 CoolNest,5,peak_share,0.17287485448612755
+E,P4,P4 CoolNest,5,batch_hours_out_band,0.0
+E,P4,P4 CoolNest,5,overrides,12.0
+E,P4,P4 CoolNest,5,stage_changes,2523.0
+E,P4,P4 CoolNest,5,unmet_kg,4256.981175014479
+E,P4,P4 CoolNest,5,life_error_h,0.0
+E,P4,P4 CoolNest,5,spoilage_rate_after_arrival,0.05835149868051981
+E,P5,P5 look-ahead scheduler,5,spoilage_rate,0.05835149868051981
+E,P5,P5 look-ahead scheduler,5,kwh_per_tonne,100.20805024367262
+E,P5,P5 look-ahead scheduler,5,cost_per_tonne_lkr,2906.033457066511
+E,P5,P5 look-ahead scheduler,5,peak_share,0.17201372883981508
+E,P5,P5 look-ahead scheduler,5,batch_hours_out_band,0.0
+E,P5,P5 look-ahead scheduler,5,overrides,102.0
+E,P5,P5 look-ahead scheduler,5,stage_changes,1188.0
+E,P5,P5 look-ahead scheduler,5,unmet_kg,4256.981175014479
+E,P5,P5 look-ahead scheduler,5,life_error_h,0.0
+E,P5,P5 look-ahead scheduler,5,spoilage_rate_after_arrival,0.05835149868051981
+E,P2,P2 price rule,6,spoilage_rate,0.10999479315590609
+E,P2,P2 price rule,6,kwh_per_tonne,96.73450741606734
+E,P2,P2 price rule,6,cost_per_tonne_lkr,2805.300715065956
+E,P2,P2 price rule,6,peak_share,0.16540192151988917
+E,P2,P2 price rule,6,batch_hours_out_band,2.0
+E,P2,P2 price rule,6,overrides,374.0
+E,P2,P2 price rule,6,stage_changes,1213.0
+E,P2,P2 price rule,6,unmet_kg,1165.1956813823986
+E,P2,P2 price rule,6,life_error_h,0.0
+E,P2,P2 price rule,6,spoilage_rate_after_arrival,0.10999479315590609
+E,P4,P4 CoolNest,6,spoilage_rate,0.09671037910704593
+E,P4,P4 CoolNest,6,kwh_per_tonne,98.07809890498135
+E,P4,P4 CoolNest,6,cost_per_tonne_lkr,2844.2648682444624
+E,P4,P4 CoolNest,6,peak_share,0.17499889242239058
+E,P4,P4 CoolNest,6,batch_hours_out_band,0.0
+E,P4,P4 CoolNest,6,overrides,31.0
+E,P4,P4 CoolNest,6,stage_changes,2379.0
+E,P4,P4 CoolNest,6,unmet_kg,679.8655482459021
+E,P4,P4 CoolNest,6,life_error_h,0.0
+E,P4,P4 CoolNest,6,spoilage_rate_after_arrival,0.09671037910704593
+E,P5,P5 look-ahead scheduler,6,spoilage_rate,0.09671037910704593
+E,P5,P5 look-ahead scheduler,6,kwh_per_tonne,98.3378644919138
+E,P5,P5 look-ahead scheduler,6,cost_per_tonne_lkr,2851.798070265502
+E,P5,P5 look-ahead scheduler,6,peak_share,0.1732780401681646
+E,P5,P5 look-ahead scheduler,6,batch_hours_out_band,0.0
+E,P5,P5 look-ahead scheduler,6,overrides,112.0
+E,P5,P5 look-ahead scheduler,6,stage_changes,1115.0
+E,P5,P5 look-ahead scheduler,6,unmet_kg,679.8655482459021
+E,P5,P5 look-ahead scheduler,6,life_error_h,0.0
+E,P5,P5 look-ahead scheduler,6,spoilage_rate_after_arrival,0.09671037910704593
+E,P2,P2 price rule,7,spoilage_rate,0.06979251099778758
+E,P2,P2 price rule,7,kwh_per_tonne,102.63510731169548
+E,P2,P2 price rule,7,cost_per_tonne_lkr,2976.4181120391763
+E,P2,P2 price rule,7,peak_share,0.1626048893718576
+E,P2,P2 price rule,7,batch_hours_out_band,4.0
+E,P2,P2 price rule,7,overrides,377.0
+E,P2,P2 price rule,7,stage_changes,1294.0
+E,P2,P2 price rule,7,unmet_kg,6816.726208550654
+E,P2,P2 price rule,7,life_error_h,0.0
+E,P2,P2 price rule,7,spoilage_rate_after_arrival,0.06979251099778758
+E,P4,P4 CoolNest,7,spoilage_rate,0.06979251099778758
+E,P4,P4 CoolNest,7,kwh_per_tonne,103.90917017781908
+E,P4,P4 CoolNest,7,cost_per_tonne_lkr,3013.365935156775
+E,P4,P4 CoolNest,7,peak_share,0.17155392958727164
+E,P4,P4 CoolNest,7,batch_hours_out_band,0.0
+E,P4,P4 CoolNest,7,overrides,17.0
+E,P4,P4 CoolNest,7,stage_changes,2580.0
+E,P4,P4 CoolNest,7,unmet_kg,6816.726208550654
+E,P4,P4 CoolNest,7,life_error_h,0.0
+E,P4,P4 CoolNest,7,spoilage_rate_after_arrival,0.06979251099778758
+E,P5,P5 look-ahead scheduler,7,spoilage_rate,0.06807767112847346
+E,P5,P5 look-ahead scheduler,7,kwh_per_tonne,104.46572219055716
+E,P5,P5 look-ahead scheduler,7,cost_per_tonne_lkr,3029.505943526163
+E,P5,P5 look-ahead scheduler,7,peak_share,0.17116488937728025
+E,P5,P5 look-ahead scheduler,7,batch_hours_out_band,0.0
+E,P5,P5 look-ahead scheduler,7,overrides,104.0
+E,P5,P5 look-ahead scheduler,7,stage_changes,1215.0
+E,P5,P5 look-ahead scheduler,7,unmet_kg,6681.991834177913
+E,P5,P5 look-ahead scheduler,7,life_error_h,0.0
+E,P5,P5 look-ahead scheduler,7,spoilage_rate_after_arrival,0.06807767112847346
+E,P2,P2 price rule,8,spoilage_rate,0.07880846929508761
+E,P2,P2 price rule,8,kwh_per_tonne,98.70308187694322
+E,P2,P2 price rule,8,cost_per_tonne_lkr,2862.3893744313614
+E,P2,P2 price rule,8,peak_share,0.16426701791525591
+E,P2,P2 price rule,8,batch_hours_out_band,3.5
+E,P2,P2 price rule,8,overrides,379.0
+E,P2,P2 price rule,8,stage_changes,1213.0
+E,P2,P2 price rule,8,unmet_kg,307.3558991318671
+E,P2,P2 price rule,8,life_error_h,0.0
+E,P2,P2 price rule,8,spoilage_rate_after_arrival,0.07880846929508761
+E,P4,P4 CoolNest,8,spoilage_rate,0.07239659029407686
+E,P4,P4 CoolNest,8,kwh_per_tonne,100.13644214991089
+E,P4,P4 CoolNest,8,cost_per_tonne_lkr,2903.9568223474107
+E,P4,P4 CoolNest,8,peak_share,0.17288191188579072
+E,P4,P4 CoolNest,8,batch_hours_out_band,0.0
+E,P4,P4 CoolNest,8,overrides,25.0
+E,P4,P4 CoolNest,8,stage_changes,2487.0
+E,P4,P4 CoolNest,8,unmet_kg,307.3558991318671
+E,P4,P4 CoolNest,8,life_error_h,0.0
+E,P4,P4 CoolNest,8,spoilage_rate_after_arrival,0.07239659029407686
+E,P5,P5 look-ahead scheduler,8,spoilage_rate,0.06948979508457331
+E,P5,P5 look-ahead scheduler,8,kwh_per_tonne,100.54243875915074
+E,P5,P5 look-ahead scheduler,8,cost_per_tonne_lkr,2915.730724015377
+E,P5,P5 look-ahead scheduler,8,peak_share,0.17111476656323155
+E,P5,P5 look-ahead scheduler,8,batch_hours_out_band,0.0
+E,P5,P5 look-ahead scheduler,8,overrides,105.0
+E,P5,P5 look-ahead scheduler,8,stage_changes,1095.0
+E,P5,P5 look-ahead scheduler,8,unmet_kg,306.1427867589562
+E,P5,P5 look-ahead scheduler,8,life_error_h,0.0
+E,P5,P5 look-ahead scheduler,8,spoilage_rate_after_arrival,0.06948979508457331
+E,P2,P2 price rule,9,spoilage_rate,0.12521669805600405
+E,P2,P2 price rule,9,kwh_per_tonne,96.26624176058888
+E,P2,P2 price rule,9,cost_per_tonne_lkr,2791.7210110570836
+E,P2,P2 price rule,9,peak_share,0.16713628372337655
+E,P2,P2 price rule,9,batch_hours_out_band,0.5
+E,P2,P2 price rule,9,overrides,360.0
+E,P2,P2 price rule,9,stage_changes,1199.0
+E,P2,P2 price rule,9,unmet_kg,1225.1333551757934
+E,P2,P2 price rule,9,life_error_h,0.0
+E,P2,P2 price rule,9,spoilage_rate_after_arrival,0.12521669805600405
+E,P4,P4 CoolNest,9,spoilage_rate,0.10621278215093359
+E,P4,P4 CoolNest,9,kwh_per_tonne,97.44826640694303
+E,P4,P4 CoolNest,9,cost_per_tonne_lkr,2825.9997258013445
+E,P4,P4 CoolNest,9,peak_share,0.1733685125637243
+E,P4,P4 CoolNest,9,batch_hours_out_band,0.0
+E,P4,P4 CoolNest,9,overrides,33.0
+E,P4,P4 CoolNest,9,stage_changes,2450.0
+E,P4,P4 CoolNest,9,unmet_kg,1225.1333551757934
+E,P4,P4 CoolNest,9,life_error_h,0.0
+E,P4,P4 CoolNest,9,spoilage_rate_after_arrival,0.10621278215093359
+E,P5,P5 look-ahead scheduler,9,spoilage_rate,0.10239204345228199
+E,P5,P5 look-ahead scheduler,9,kwh_per_tonne,97.75946284109267
+E,P5,P5 look-ahead scheduler,9,cost_per_tonne_lkr,2835.024422391691
+E,P5,P5 look-ahead scheduler,9,peak_share,0.16975952443924008
+E,P5,P5 look-ahead scheduler,9,batch_hours_out_band,0.0
+E,P5,P5 look-ahead scheduler,9,overrides,94.0
+E,P5,P5 look-ahead scheduler,9,stage_changes,1069.0
+E,P5,P5 look-ahead scheduler,9,unmet_kg,1225.1333551757934
+E,P5,P5 look-ahead scheduler,9,life_error_h,0.0
+E,P5,P5 look-ahead scheduler,9,spoilage_rate_after_arrival,0.10239204345228199
+E,P2,P2 price rule,10,spoilage_rate,0.09071682827581908
+E,P2,P2 price rule,10,kwh_per_tonne,98.34321906953623
+E,P2,P2 price rule,10,cost_per_tonne_lkr,2851.9533530165563
+E,P2,P2 price rule,10,peak_share,0.1638349730916137
+E,P2,P2 price rule,10,batch_hours_out_band,2.25
+E,P2,P2 price rule,10,overrides,373.0
+E,P2,P2 price rule,10,stage_changes,1285.0
+E,P2,P2 price rule,10,unmet_kg,4605.735502930842
+E,P2,P2 price rule,10,life_error_h,0.0
+E,P2,P2 price rule,10,spoilage_rate_after_arrival,0.09071682827581908
+E,P4,P4 CoolNest,10,spoilage_rate,0.09018327883864183
+E,P4,P4 CoolNest,10,kwh_per_tonne,99.49373668380305
+E,P4,P4 CoolNest,10,cost_per_tonne_lkr,2885.318363830294
+E,P4,P4 CoolNest,10,peak_share,0.1713193550058195
+E,P4,P4 CoolNest,10,batch_hours_out_band,0.0
+E,P4,P4 CoolNest,10,overrides,18.0
+E,P4,P4 CoolNest,10,stage_changes,2540.0
+E,P4,P4 CoolNest,10,unmet_kg,4561.879606921351
+E,P4,P4 CoolNest,10,life_error_h,0.0
+E,P4,P4 CoolNest,10,spoilage_rate_after_arrival,0.09018327883864183
+E,P5,P5 look-ahead scheduler,10,spoilage_rate,0.09018327883864183
+E,P5,P5 look-ahead scheduler,10,kwh_per_tonne,100.05803179575024
+E,P5,P5 look-ahead scheduler,10,cost_per_tonne_lkr,2901.682922076761
+E,P5,P5 look-ahead scheduler,10,peak_share,0.16930259767227648
+E,P5,P5 look-ahead scheduler,10,batch_hours_out_band,0.0
+E,P5,P5 look-ahead scheduler,10,overrides,97.0
+E,P5,P5 look-ahead scheduler,10,stage_changes,1197.0
+E,P5,P5 look-ahead scheduler,10,unmet_kg,4561.879606921351
+E,P5,P5 look-ahead scheduler,10,life_error_h,0.0
+E,P5,P5 look-ahead scheduler,10,spoilage_rate_after_arrival,0.09018327883864183
+E,P2,P2 price rule,11,spoilage_rate,0.13733701874076196
+E,P2,P2 price rule,11,kwh_per_tonne,92.29666839735056
+E,P2,P2 price rule,11,cost_per_tonne_lkr,2676.603383523166
+E,P2,P2 price rule,11,peak_share,0.16840898069772361
+E,P2,P2 price rule,11,batch_hours_out_band,1.0
+E,P2,P2 price rule,11,overrides,364.0
+E,P2,P2 price rule,11,stage_changes,1217.0
+E,P2,P2 price rule,11,unmet_kg,2495.482925658518
+E,P2,P2 price rule,11,life_error_h,0.0
+E,P2,P2 price rule,11,spoilage_rate_after_arrival,0.13733701874076196
+E,P4,P4 CoolNest,11,spoilage_rate,0.12139347047031232
+E,P4,P4 CoolNest,11,kwh_per_tonne,93.43119717399858
+E,P4,P4 CoolNest,11,cost_per_tonne_lkr,2709.504718045948
+E,P4,P4 CoolNest,11,peak_share,0.17271905543054594
+E,P4,P4 CoolNest,11,batch_hours_out_band,0.0
+E,P4,P4 CoolNest,11,overrides,22.0
+E,P4,P4 CoolNest,11,stage_changes,2422.0
+E,P4,P4 CoolNest,11,unmet_kg,2495.482925658518
+E,P4,P4 CoolNest,11,life_error_h,0.0
+E,P4,P4 CoolNest,11,spoilage_rate_after_arrival,0.12139347047031232
+E,P5,P5 look-ahead scheduler,11,spoilage_rate,0.12139347047031228
+E,P5,P5 look-ahead scheduler,11,kwh_per_tonne,93.68872279143689
+E,P5,P5 look-ahead scheduler,11,cost_per_tonne_lkr,2716.9729609516726
+E,P5,P5 look-ahead scheduler,11,peak_share,0.17212011079129433
+E,P5,P5 look-ahead scheduler,11,batch_hours_out_band,0.0
+E,P5,P5 look-ahead scheduler,11,overrides,97.0
+E,P5,P5 look-ahead scheduler,11,stage_changes,1139.0
+E,P5,P5 look-ahead scheduler,11,unmet_kg,2495.482925658518
+E,P5,P5 look-ahead scheduler,11,life_error_h,0.0
+E,P5,P5 look-ahead scheduler,11,spoilage_rate_after_arrival,0.12139347047031228
+E,P2,P2 price rule,12,spoilage_rate,0.1350124703731954
+E,P2,P2 price rule,12,kwh_per_tonne,105.18136269042346
+E,P2,P2 price rule,12,cost_per_tonne_lkr,3050.259518022289
+E,P2,P2 price rule,12,peak_share,0.16268398177102505
+E,P2,P2 price rule,12,batch_hours_out_band,1.25
+E,P2,P2 price rule,12,overrides,365.0
+E,P2,P2 price rule,12,stage_changes,1247.0
+E,P2,P2 price rule,12,unmet_kg,8637.370918808729
+E,P2,P2 price rule,12,life_error_h,0.0
+E,P2,P2 price rule,12,spoilage_rate_after_arrival,0.1350124703731954
+E,P4,P4 CoolNest,12,spoilage_rate,0.12576976711882604
+E,P4,P4 CoolNest,12,kwh_per_tonne,106.4954912027545
+E,P4,P4 CoolNest,12,cost_per_tonne_lkr,3088.3692448798743
+E,P4,P4 CoolNest,12,peak_share,0.17235007874655411
+E,P4,P4 CoolNest,12,batch_hours_out_band,0.0
+E,P4,P4 CoolNest,12,overrides,33.0
+E,P4,P4 CoolNest,12,stage_changes,2423.0
+E,P4,P4 CoolNest,12,unmet_kg,8309.651767394505
+E,P4,P4 CoolNest,12,life_error_h,0.0
+E,P4,P4 CoolNest,12,spoilage_rate_after_arrival,0.12576976711882604
+E,P5,P5 look-ahead scheduler,12,spoilage_rate,0.125769767118826
+E,P5,P5 look-ahead scheduler,12,kwh_per_tonne,106.91086800274174
+E,P5,P5 look-ahead scheduler,12,cost_per_tonne_lkr,3100.4151720795203
+E,P5,P5 look-ahead scheduler,12,peak_share,0.1705270994959305
+E,P5,P5 look-ahead scheduler,12,batch_hours_out_band,0.0
+E,P5,P5 look-ahead scheduler,12,overrides,110.0
+E,P5,P5 look-ahead scheduler,12,stage_changes,1161.0
+E,P5,P5 look-ahead scheduler,12,unmet_kg,8309.651767394505
+E,P5,P5 look-ahead scheduler,12,life_error_h,0.0
+E,P5,P5 look-ahead scheduler,12,spoilage_rate_after_arrival,0.125769767118826
+E,P2,P2 price rule,13,spoilage_rate,0.16911019986742182
+E,P2,P2 price rule,13,kwh_per_tonne,100.1297060216574
+E,P2,P2 price rule,13,cost_per_tonne_lkr,2903.761474628077
+E,P2,P2 price rule,13,peak_share,0.16402041022395275
+E,P2,P2 price rule,13,batch_hours_out_band,2.0
+E,P2,P2 price rule,13,overrides,353.0
+E,P2,P2 price rule,13,stage_changes,1209.0
+E,P2,P2 price rule,13,unmet_kg,6200.79822011078
+E,P2,P2 price rule,13,life_error_h,0.0
+E,P2,P2 price rule,13,spoilage_rate_after_arrival,0.16911019986742182
+E,P4,P4 CoolNest,13,spoilage_rate,0.16911019986742182
+E,P4,P4 CoolNest,13,kwh_per_tonne,101.4875369338018
+E,P4,P4 CoolNest,13,cost_per_tonne_lkr,2943.1385710802515
+E,P4,P4 CoolNest,13,peak_share,0.1711175220590432
+E,P4,P4 CoolNest,13,batch_hours_out_band,0.0
+E,P4,P4 CoolNest,13,overrides,42.0
+E,P4,P4 CoolNest,13,stage_changes,2317.0
+E,P4,P4 CoolNest,13,unmet_kg,6200.79822011078
+E,P4,P4 CoolNest,13,life_error_h,0.0
+E,P4,P4 CoolNest,13,spoilage_rate_after_arrival,0.16911019986742182
+E,P5,P5 look-ahead scheduler,13,spoilage_rate,0.16911019986742182
+E,P5,P5 look-ahead scheduler,13,kwh_per_tonne,101.70256282318974
+E,P5,P5 look-ahead scheduler,13,cost_per_tonne_lkr,2949.374321872502
+E,P5,P5 look-ahead scheduler,13,peak_share,0.16905106185139526
+E,P5,P5 look-ahead scheduler,13,batch_hours_out_band,0.0
+E,P5,P5 look-ahead scheduler,13,overrides,125.0
+E,P5,P5 look-ahead scheduler,13,stage_changes,1125.0
+E,P5,P5 look-ahead scheduler,13,unmet_kg,6200.79822011078
+E,P5,P5 look-ahead scheduler,13,life_error_h,0.0
+E,P5,P5 look-ahead scheduler,13,spoilage_rate_after_arrival,0.16911019986742182
+E,P2,P2 price rule,14,spoilage_rate,0.06514815144999905
+E,P2,P2 price rule,14,kwh_per_tonne,92.71720764336769
+E,P2,P2 price rule,14,cost_per_tonne_lkr,2688.7990216576695
+E,P2,P2 price rule,14,peak_share,0.16301562375569395
+E,P2,P2 price rule,14,batch_hours_out_band,1.25
+E,P2,P2 price rule,14,overrides,380.0
+E,P2,P2 price rule,14,stage_changes,1259.0
+E,P2,P2 price rule,14,unmet_kg,4090.2835301799996
+E,P2,P2 price rule,14,life_error_h,0.0
+E,P2,P2 price rule,14,spoilage_rate_after_arrival,0.06514815144999905
+E,P4,P4 CoolNest,14,spoilage_rate,0.06094788321222857
+E,P4,P4 CoolNest,14,kwh_per_tonne,93.87874588552535
+E,P4,P4 CoolNest,14,cost_per_tonne_lkr,2722.483630680245
+E,P4,P4 CoolNest,14,peak_share,0.17271619892303264
+E,P4,P4 CoolNest,14,batch_hours_out_band,0.0
+E,P4,P4 CoolNest,14,overrides,16.0
+E,P4,P4 CoolNest,14,stage_changes,2594.0
+E,P4,P4 CoolNest,14,unmet_kg,4090.2835301799996
+E,P4,P4 CoolNest,14,life_error_h,0.0
+E,P4,P4 CoolNest,14,spoilage_rate_after_arrival,0.06094788321222857
+E,P5,P5 look-ahead scheduler,14,spoilage_rate,0.06094788321222857
+E,P5,P5 look-ahead scheduler,14,kwh_per_tonne,94.29784240218913
+E,P5,P5 look-ahead scheduler,14,cost_per_tonne_lkr,2734.637429663493
+E,P5,P5 look-ahead scheduler,14,peak_share,0.1722383139757468
+E,P5,P5 look-ahead scheduler,14,batch_hours_out_band,0.0
+E,P5,P5 look-ahead scheduler,14,overrides,110.0
+E,P5,P5 look-ahead scheduler,14,stage_changes,1169.0
+E,P5,P5 look-ahead scheduler,14,unmet_kg,4090.2835301799996
+E,P5,P5 look-ahead scheduler,14,life_error_h,0.0
+E,P5,P5 look-ahead scheduler,14,spoilage_rate_after_arrival,0.06094788321222857
+E,P2,P2 price rule,15,spoilage_rate,0.14523954921109783
+E,P2,P2 price rule,15,kwh_per_tonne,86.06288716289936
+E,P2,P2 price rule,15,cost_per_tonne_lkr,2495.8237277240864
+E,P2,P2 price rule,15,peak_share,0.1659080981472588
+E,P2,P2 price rule,15,batch_hours_out_band,1.0
+E,P2,P2 price rule,15,overrides,342.0
+E,P2,P2 price rule,15,stage_changes,1161.0
+E,P2,P2 price rule,15,unmet_kg,443.05980467224254
+E,P2,P2 price rule,15,life_error_h,0.0
+E,P2,P2 price rule,15,spoilage_rate_after_arrival,0.14523954921109783
+E,P4,P4 CoolNest,15,spoilage_rate,0.1344461519904596
+E,P4,P4 CoolNest,15,kwh_per_tonne,86.91460003324941
+E,P4,P4 CoolNest,15,cost_per_tonne_lkr,2520.5234009642327
+E,P4,P4 CoolNest,15,peak_share,0.17607527540223974
+E,P4,P4 CoolNest,15,batch_hours_out_band,0.0
+E,P4,P4 CoolNest,15,overrides,34.0
+E,P4,P4 CoolNest,15,stage_changes,2258.0
+E,P4,P4 CoolNest,15,unmet_kg,443.05980467224254
+E,P4,P4 CoolNest,15,life_error_h,0.0
+E,P4,P4 CoolNest,15,spoilage_rate_after_arrival,0.1344461519904596
+E,P5,P5 look-ahead scheduler,15,spoilage_rate,0.13444615199045956
+E,P5,P5 look-ahead scheduler,15,kwh_per_tonne,86.93289941941968
+E,P5,P5 look-ahead scheduler,15,cost_per_tonne_lkr,2521.0540831631747
+E,P5,P5 look-ahead scheduler,15,peak_share,0.1773304665574572
+E,P5,P5 look-ahead scheduler,15,batch_hours_out_band,0.0
+E,P5,P5 look-ahead scheduler,15,overrides,111.0
+E,P5,P5 look-ahead scheduler,15,stage_changes,1047.0
+E,P5,P5 look-ahead scheduler,15,unmet_kg,443.05980467224254
+E,P5,P5 look-ahead scheduler,15,life_error_h,0.0
+E,P5,P5 look-ahead scheduler,15,spoilage_rate_after_arrival,0.13444615199045956
+E,P2,P2 price rule,16,spoilage_rate,0.1496362235744108
+E,P2,P2 price rule,16,kwh_per_tonne,94.21227270571842
+E,P2,P2 price rule,16,cost_per_tonne_lkr,2732.1559084658415
+E,P2,P2 price rule,16,peak_share,0.16674932433353531
+E,P2,P2 price rule,16,batch_hours_out_band,1.75
+E,P2,P2 price rule,16,overrides,363.0
+E,P2,P2 price rule,16,stage_changes,1249.0
+E,P2,P2 price rule,16,unmet_kg,653.198241661139
+E,P2,P2 price rule,16,life_error_h,0.0
+E,P2,P2 price rule,16,spoilage_rate_after_arrival,0.1496362235744108
+E,P4,P4 CoolNest,16,spoilage_rate,0.1405976649858497
+E,P4,P4 CoolNest,16,kwh_per_tonne,95.5591629906597
+E,P4,P4 CoolNest,16,cost_per_tonne_lkr,2771.2157267291304
+E,P4,P4 CoolNest,16,peak_share,0.1721940870217435
+E,P4,P4 CoolNest,16,batch_hours_out_band,0.0
+E,P4,P4 CoolNest,16,overrides,33.0
+E,P4,P4 CoolNest,16,stage_changes,2410.0
+E,P4,P4 CoolNest,16,unmet_kg,653.198241661139
+E,P4,P4 CoolNest,16,life_error_h,0.0
+E,P4,P4 CoolNest,16,spoilage_rate_after_arrival,0.1405976649858497
+E,P5,P5 look-ahead scheduler,16,spoilage_rate,0.14009937430852334
+E,P5,P5 look-ahead scheduler,16,kwh_per_tonne,96.02798737698828
+E,P5,P5 look-ahead scheduler,16,cost_per_tonne_lkr,2784.8116339326616
+E,P5,P5 look-ahead scheduler,16,peak_share,0.17188770178235885
+E,P5,P5 look-ahead scheduler,16,batch_hours_out_band,0.0
+E,P5,P5 look-ahead scheduler,16,overrides,80.0
+E,P5,P5 look-ahead scheduler,16,stage_changes,1168.0
+E,P5,P5 look-ahead scheduler,16,unmet_kg,653.198241661139
+E,P5,P5 look-ahead scheduler,16,life_error_h,0.0
+E,P5,P5 look-ahead scheduler,16,spoilage_rate_after_arrival,0.14009937430852334
+E,P2,P2 price rule,17,spoilage_rate,0.10960378669304781
+E,P2,P2 price rule,17,kwh_per_tonne,99.6317553366967
+E,P2,P2 price rule,17,cost_per_tonne_lkr,2889.320904764214
+E,P2,P2 price rule,17,peak_share,0.1650980858483877
+E,P2,P2 price rule,17,batch_hours_out_band,0.25
+E,P2,P2 price rule,17,overrides,356.0
+E,P2,P2 price rule,17,stage_changes,1244.0
+E,P2,P2 price rule,17,unmet_kg,6266.901647382749
+E,P2,P2 price rule,17,life_error_h,0.0
+E,P2,P2 price rule,17,spoilage_rate_after_arrival,0.10960378669304781
+E,P4,P4 CoolNest,17,spoilage_rate,0.10802905778002654
+E,P4,P4 CoolNest,17,kwh_per_tonne,100.81985060203601
+E,P4,P4 CoolNest,17,cost_per_tonne_lkr,2923.7756674590432
+E,P4,P4 CoolNest,17,peak_share,0.17438025619999678
+E,P4,P4 CoolNest,17,batch_hours_out_band,0.0
+E,P4,P4 CoolNest,17,overrides,24.0
+E,P4,P4 CoolNest,17,stage_changes,2487.0
+E,P4,P4 CoolNest,17,unmet_kg,6266.901647382749
+E,P4,P4 CoolNest,17,life_error_h,0.0
+E,P4,P4 CoolNest,17,spoilage_rate_after_arrival,0.10802905778002654
+E,P5,P5 look-ahead scheduler,17,spoilage_rate,0.10802905778002654
+E,P5,P5 look-ahead scheduler,17,kwh_per_tonne,101.40501833420278
+E,P5,P5 look-ahead scheduler,17,cost_per_tonne_lkr,2940.745531691883
+E,P5,P5 look-ahead scheduler,17,peak_share,0.1715801863995873
+E,P5,P5 look-ahead scheduler,17,batch_hours_out_band,0.0
+E,P5,P5 look-ahead scheduler,17,overrides,77.0
+E,P5,P5 look-ahead scheduler,17,stage_changes,1158.0
+E,P5,P5 look-ahead scheduler,17,unmet_kg,6266.901647382749
+E,P5,P5 look-ahead scheduler,17,life_error_h,0.0
+E,P5,P5 look-ahead scheduler,17,spoilage_rate_after_arrival,0.10802905778002654
+E,P2,P2 price rule,18,spoilage_rate,0.09829239717292074
+E,P2,P2 price rule,18,kwh_per_tonne,100.46699275154302
+E,P2,P2 price rule,18,cost_per_tonne_lkr,2913.5427897947534
+E,P2,P2 price rule,18,peak_share,0.1624927336318407
+E,P2,P2 price rule,18,batch_hours_out_band,3.5
+E,P2,P2 price rule,18,overrides,388.0
+E,P2,P2 price rule,18,stage_changes,1223.0
+E,P2,P2 price rule,18,unmet_kg,3087.57316748606
+E,P2,P2 price rule,18,life_error_h,0.0
+E,P2,P2 price rule,18,spoilage_rate_after_arrival,0.09829239717292074
+E,P4,P4 CoolNest,18,spoilage_rate,0.09498489158903045
+E,P4,P4 CoolNest,18,kwh_per_tonne,101.87106292034287
+E,P4,P4 CoolNest,18,cost_per_tonne_lkr,2954.260824689944
+E,P4,P4 CoolNest,18,peak_share,0.17318658179589494
+E,P4,P4 CoolNest,18,batch_hours_out_band,0.0
+E,P4,P4 CoolNest,18,overrides,30.0
+E,P4,P4 CoolNest,18,stage_changes,2416.0
+E,P4,P4 CoolNest,18,unmet_kg,2820.7753475794243
+E,P4,P4 CoolNest,18,life_error_h,0.0
+E,P4,P4 CoolNest,18,spoilage_rate_after_arrival,0.09498489158903045
+E,P5,P5 look-ahead scheduler,18,spoilage_rate,0.08971395771401086
+E,P5,P5 look-ahead scheduler,18,kwh_per_tonne,102.27127728049017
+E,P5,P5 look-ahead scheduler,18,cost_per_tonne_lkr,2965.867041134218
+E,P5,P5 look-ahead scheduler,18,peak_share,0.17446528560252586
+E,P5,P5 look-ahead scheduler,18,batch_hours_out_band,0.0
+E,P5,P5 look-ahead scheduler,18,overrides,117.0
+E,P5,P5 look-ahead scheduler,18,stage_changes,1140.0
+E,P5,P5 look-ahead scheduler,18,unmet_kg,2820.7753475794243
+E,P5,P5 look-ahead scheduler,18,life_error_h,0.0
+E,P5,P5 look-ahead scheduler,18,spoilage_rate_after_arrival,0.08971395771401086
+E,P2,P2 price rule,19,spoilage_rate,0.11154441178689595
+E,P2,P2 price rule,19,kwh_per_tonne,95.24629701106245
+E,P2,P2 price rule,19,cost_per_tonne_lkr,2762.142613320817
+E,P2,P2 price rule,19,peak_share,0.16591342634822806
+E,P2,P2 price rule,19,batch_hours_out_band,3.5
+E,P2,P2 price rule,19,overrides,375.0
+E,P2,P2 price rule,19,stage_changes,1231.0
+E,P2,P2 price rule,19,unmet_kg,9604.715490906226
+E,P2,P2 price rule,19,life_error_h,0.0
+E,P2,P2 price rule,19,spoilage_rate_after_arrival,0.11154441178689595
+E,P4,P4 CoolNest,19,spoilage_rate,0.11154441178689592
+E,P4,P4 CoolNest,19,kwh_per_tonne,96.58939184673082
+E,P4,P4 CoolNest,19,cost_per_tonne_lkr,2801.0923635551935
+E,P4,P4 CoolNest,19,peak_share,0.17160169276445034
+E,P4,P4 CoolNest,19,batch_hours_out_band,0.0
+E,P4,P4 CoolNest,19,overrides,34.0
+E,P4,P4 CoolNest,19,stage_changes,2401.0
+E,P4,P4 CoolNest,19,unmet_kg,9604.715490906226
+E,P4,P4 CoolNest,19,life_error_h,0.0
+E,P4,P4 CoolNest,19,spoilage_rate_after_arrival,0.11154441178689592
+E,P5,P5 look-ahead scheduler,19,spoilage_rate,0.11154441178689592
+E,P5,P5 look-ahead scheduler,19,kwh_per_tonne,97.04817801467682
+E,P5,P5 look-ahead scheduler,19,cost_per_tonne_lkr,2814.3971624256355
+E,P5,P5 look-ahead scheduler,19,peak_share,0.17117539566901346
+E,P5,P5 look-ahead scheduler,19,batch_hours_out_band,0.0
+E,P5,P5 look-ahead scheduler,19,overrides,126.0
+E,P5,P5 look-ahead scheduler,19,stage_changes,1145.0
+E,P5,P5 look-ahead scheduler,19,unmet_kg,9604.715490906226
+E,P5,P5 look-ahead scheduler,19,life_error_h,0.0
+E,P5,P5 look-ahead scheduler,19,spoilage_rate_after_arrival,0.11154441178689592
+E,P2,P2 price rule,20,spoilage_rate,0.08189464881267185
+E,P2,P2 price rule,20,kwh_per_tonne,107.44455015318894
+E,P2,P2 price rule,20,cost_per_tonne_lkr,3115.8919544424853
+E,P2,P2 price rule,20,peak_share,0.16589837384528802
+E,P2,P2 price rule,20,batch_hours_out_band,1.25
+E,P2,P2 price rule,20,overrides,397.0
+E,P2,P2 price rule,20,stage_changes,1287.0
+E,P2,P2 price rule,20,unmet_kg,4811.528048949
+E,P2,P2 price rule,20,life_error_h,0.0
+E,P2,P2 price rule,20,spoilage_rate_after_arrival,0.08189464881267185
+E,P4,P4 CoolNest,20,spoilage_rate,0.07352530209813103
+E,P4,P4 CoolNest,20,kwh_per_tonne,109.01054644668551
+E,P4,P4 CoolNest,20,cost_per_tonne_lkr,3161.305846953884
+E,P4,P4 CoolNest,20,peak_share,0.17377637279563618
+E,P4,P4 CoolNest,20,batch_hours_out_band,0.0
+E,P4,P4 CoolNest,20,overrides,22.0
+E,P4,P4 CoolNest,20,stage_changes,2526.0
+E,P4,P4 CoolNest,20,unmet_kg,4713.645377951216
+E,P4,P4 CoolNest,20,life_error_h,0.0
+E,P4,P4 CoolNest,20,spoilage_rate_after_arrival,0.07352530209813103
+E,P5,P5 look-ahead scheduler,20,spoilage_rate,0.07857014292438894
+E,P5,P5 look-ahead scheduler,20,kwh_per_tonne,109.46754198412896
+E,P5,P5 look-ahead scheduler,20,cost_per_tonne_lkr,3174.5587175397436
+E,P5,P5 look-ahead scheduler,20,peak_share,0.17213027597923417
+E,P5,P5 look-ahead scheduler,20,batch_hours_out_band,0.0
+E,P5,P5 look-ahead scheduler,20,overrides,100.0
+E,P5,P5 look-ahead scheduler,20,stage_changes,1156.0
+E,P5,P5 look-ahead scheduler,20,unmet_kg,4713.645377951216
+E,P5,P5 look-ahead scheduler,20,life_error_h,0.0
+E,P5,P5 look-ahead scheduler,20,spoilage_rate_after_arrival,0.07857014292438894

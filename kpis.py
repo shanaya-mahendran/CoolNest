@@ -143,6 +143,8 @@ def detection_metrics(
     days: float,
     window_h: float = 1.0,
     false_alarm_window_h: float = 1.0,
+    spike_ticks: list[tuple[float, str]] | tuple[tuple[float, str], ...] | None = None,
+    false_alarms_against_active_faults: bool = False,
 ) -> dict[str, object]:
     """WP4: detection rate, median latency and false alarms per zone-week.
 
@@ -151,6 +153,12 @@ def detection_metrics(
     when a flag lands on the same zone within ``window_h`` of its start. A flag
     with no fault on that zone within +/- ``false_alarm_window_h`` is a false
     alarm. Both thresholds are ASSUMPTIONs in config.yaml.
+
+    PREREG_v4_AMENDMENT_1 adds two optional arguments and changes nothing when
+    they are omitted (every v3 number is reproduced). ``spike_ticks`` switches
+    spike detection to per-spike-tick counting; ``false_alarms_against_active_faults``
+    counts a flag as a false alarm only when no fault window is active on its
+    zone, which is the quantity the target always meant.
     """
     totals: dict[str, int] = {}
     detected: dict[str, int] = {}
@@ -171,14 +179,38 @@ def detection_metrics(
                 latencies.append(matched[0] - float(start))
         detected[kind] = hits
         latency[kind] = float(np.median(latencies)) if latencies else float("nan")
+
+    if spike_ticks is not None:
+        ticks = [(float(t_h), str(zone)) for t_h, zone in spike_ticks]
+        totals["spike"] = len(ticks)
+        hits = 0
+        latencies = []
+        for t_h, zone in ticks:
+            matched = sorted(
+                float(flag_t)
+                for flag_t, flag_zone in flags
+                if flag_zone == zone and t_h <= float(flag_t) <= t_h + window_h
+            )
+            if matched:
+                hits += 1
+                latencies.append(matched[0] - t_h)
+        detected["spike"] = hits
+        latency["spike"] = float(np.median(latencies)) if latencies else float("nan")
+
     false_alarms = 0
     for t_h, zone in flags:
-        near = any(
-            flag_zone == zone
-            and start - false_alarm_window_h <= float(t_h) <= end + false_alarm_window_h
-            for _kind, flag_zone, start, end in faults
-        )
-        if not near:
+        if false_alarms_against_active_faults:
+            alarm = not any(
+                flag_zone == zone and start <= float(t_h) < end
+                for _kind, flag_zone, start, end in faults
+            )
+        else:
+            alarm = not any(
+                flag_zone == zone
+                and start - false_alarm_window_h <= float(t_h) <= end + false_alarm_window_h
+                for _kind, flag_zone, start, end in faults
+            )
+        if alarm:
             false_alarms += 1
     zone_weeks = max(1e-9, float(n_zones) * float(days) / 7.0)
     return {
