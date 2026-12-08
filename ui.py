@@ -60,17 +60,48 @@ h3 {font-size: 1.08rem; color: #17324D; margin: 1.1rem 0 0.3rem 0;}
 p, li {font-size: 15px; line-height: 1.55;}
 [data-testid="stCaptionContainer"] p {font-size: 13.5px; line-height: 1.5;}
 [data-testid="stSidebar"] {background: #0B1F33;}
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] {padding-top: 0.6rem;}
 [data-testid="stSidebar"] * {color: #E6F4FA;}
 [data-testid="stSidebar"] label {color: #B9CEDC; font-size: 13.5px;}
 [data-testid="stSidebarNav"] ul li:first-child a span:last-child {display: none;}
 [data-testid="stSidebarNav"] ul li:first-child a::after {content: "Dashboard";
   color: #E6F4FA; font-size: 14px;}
-[data-testid="stSidebar"] [data-baseweb="select"] div,
-[data-testid="stSidebar"] [data-baseweb="select"] span,
-[data-testid="stSidebar"] [data-baseweb="select"] input,
-[data-testid="stSidebar"] [data-baseweb="slider"] div,
+/* Selects are react-aria comboboxes here, not BaseWeb: the control is a
+   role="group" wrapper around an input[role="combobox"]. Every rule below is
+   matched against that markup, verified in the running app. */
+[data-testid="stSidebar"] [data-testid="stSelectbox"] div[role="group"] {
+  background: #FFFFFF; border: 1px solid #334F68; border-radius: 8px;
+  min-height: 38px;}
+[data-testid="stSidebar"] [data-testid="stSelectbox"] input[role="combobox"] {
+  color: #0B1F33 !important; background: transparent !important;
+  caret-color: #0B1F33;}
+[data-testid="stSidebar"] [data-testid="stSelectbox"] input[role="combobox"]::placeholder {
+  color: #5B6F66 !important; opacity: 1;}
+[data-testid="stSidebar"] [data-testid="stSelectbox"] button {color: #0B1F33 !important;}
+[data-testid="stSidebar"] [data-testid="stSelectbox"] button svg {fill: #0B1F33 !important;
+  color: #0B1F33 !important;}
+/* The options list is portalled outside the sidebar, so it is keyed on roles. */
+div:has(> [role="listbox"]) {background: #FFFFFF; border: 1px solid #D5E0DB;
+  border-radius: 8px; box-shadow: 0 6px 18px rgba(11,31,51,0.12);}
+[role="listbox"] {background: #FFFFFF;}
+[role="listbox"] [role="option"] {color: #0B1F33 !important; background-color: #FFFFFF;}
+[role="listbox"] [role="option"]:hover,
+[role="listbox"] [role="option"][data-hovered],
+[role="listbox"] [role="option"][data-focused] {background-color: #E6F4FA !important;
+  color: #0B1F33 !important;}
+[role="listbox"] [role="option"][aria-selected="true"] {background-color: #1F6B45 !important;
+  color: #FFFFFF !important;}
+/* Slider unchanged: label and tick values stay light on the navy surface. */
+[data-testid="stSidebar"] [data-baseweb="slider"] div {color: #E6F4FA !important;}
 [data-testid="stSidebar"] [data-baseweb="input"] input {color: #E6F4FA !important;}
-[data-testid="stSidebar"] [data-baseweb="select"] svg {fill: #E6F4FA;}
+/* One rhythm for the sidebar: 16px between elements, no doubled margins. */
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap: 16px;}
+[data-testid="stSidebar"] [data-testid="stElementContainer"] {margin: 0;}
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] {margin-bottom: 2px;}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {margin: 0;}
+[data-testid="stSidebar"] [data-testid="stSelectbox"],
+[data-testid="stSidebar"] [data-testid="stSlider"] {margin-bottom: 0;}
+[data-testid="stSidebar"] hr {margin: 0; border-color: #1E3A55;}
 [data-testid="stSidebar"] [data-testid="stPageLink"] a {color: #E6F4FA; padding: 1px 0;}
 [data-testid="stSidebar"] [data-testid="stPageLink"] a p {font-size: 14px;}
 [data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {color: #FFFFFF;}
@@ -94,7 +125,7 @@ p, li {font-size: 15px; line-height: 1.55;}
 .cn-bar {height:8px;border-radius:999px;background:#E3F1E9;overflow:hidden;}
 .cn-slot {border-radius:6px;padding:7px 0;text-align:center;font-size:12px;font-weight:600;}
 .cn-side-title {font-size:22px;font-weight:700;letter-spacing:-0.02em;}
-.cn-side-sub {font-size:13px;color:#B9CEDC;margin-bottom:16px;line-height:1.45;}
+.cn-side-sub {font-size:13px;color:#B9CEDC;margin-bottom:0;line-height:1.45;}
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {color:#B9CEDC;font-size:13px;}
 .cn-zone-head {font-size:14px;color:#12261E;margin:0 0 8px 0;line-height:1.4;}
 .cn-zone-meta {font-size:13px;color:#5B6F66;margin-top:2px;}
